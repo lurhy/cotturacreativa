@@ -62,6 +62,7 @@
     RewriteCond %{REQUEST_FILENAME} !/modules/.*/(assets|resources)/.*
     RewriteCond %{REQUEST_FILENAME} !/robots.txt$
     RewriteCond %{REQUEST_FILENAME} !/ads.txt$
+    RewriteCond %{REQUEST_FILENAME} !/favicon.ico$
     RewriteRule !^index.php index.php [L,NC]
 
     ##
