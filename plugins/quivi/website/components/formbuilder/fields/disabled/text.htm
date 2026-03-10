@@ -1,0 +1,18 @@
+{# <div class="flex flex-wrap w-full">
+
+    <div class="space-y-4 pb-4">
+        <h3 class="uppercase">{{field.field_label}}{% if field.field_required == 1 %}<span class="text-custom-softRed">*</span>{% endif %}</h3>
+        <p class="text-13 ml-12">{{field.field_description}}</p>
+    </div>
+
+    <input 
+        type="text" 
+        name="form{{form.id}}[{{ field.field_code }}]" 
+        id="form{{form.id}}_{{ field.field_code }}" 
+        placeholder="{{field.field_placeholder}}" 
+        class="block outline-none border-b border-black mb-4 w-full ml-12" 
+        {% if field.field_required == 1 %} required {% endif %}
+    >
+    <p class="ml-12 text-13 text-custom-white bg-custom-softRed w-content text-white px-2 py-1 errorMessage hidden" >Questo campo è obbligatorio</p>
+
+</div> #}

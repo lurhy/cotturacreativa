@@ -1,0 +1,152 @@
+fields:
+    published:
+        label: Pubblica
+        span: auto
+        type: switch
+    highlight:
+        label: 'In evidenza'
+        span: auto
+        type: switch
+    _draft:
+        label: ''
+        span: full
+        context:
+            - update
+            - preview
+        path: ~/plugins/quivi/spaghettiboost/models/call/_draft.htm
+        type: partial
+    title:
+        label: Titolo
+        span: full
+        type: text
+    categories:
+        label: Categorie
+        span: full
+        select: name
+        type: relation
+    date_from:
+        label: Da
+        span: auto
+        type: datepicker
+    date_to:
+        label: A
+        span: auto
+        type: datepicker
+
+tabs:
+    icons:
+        Layout:  icon-object-group
+        CTA: icon-link
+        Hero: icon-image
+        Seo: icon-bar-chart
+        Info: icon-info
+
+    cssClass: height-100vh
+
+    fields:
+        boxes_contents:
+            label: ''
+            span: adaptive
+            type: boxes
+            size: huge
+            tab: Layout
+            partialContexts:
+                - call
+
+        cover:
+            label: 'Immagine di copertina della focus-call'
+            span: auto
+            mode: image
+            type: fileupload
+            tab: Hero
+        cover_thumbnail:
+            label: 'Immagine visibile nella pagina Calls'
+            span: auto
+            mode: image
+            type: fileupload
+            tab: Hero
+        images:
+            label: 'Immagini carosello'
+            span: full
+            mode: image
+            type: fileupload
+            tab: Hero
+
+        links[call][email]:
+            label:  'URL: candidatura via email'
+            comment: 'Lasciare vuoto per disattivare la CTA'
+            span: auto
+            type: text
+            tab: CTA
+        links[call][form_online]:
+            label:  'URL: candidatura form online'
+            comment: 'Lasciare vuoto per disattivare la CTA'
+            span: auto
+            type: text
+            tab: CTA
+
+
+        links[apply]:
+            label: 'CTA Candidature'
+            span: full
+            prompt: 'Aggiungi CTA'
+            type: repeater
+            tab: CTA
+            form:
+                fields:
+                    label:
+                        label: 'Etichetta'
+                        span: auto
+                        type: text
+                    link:
+                        label: 'Link'
+                        span: auto
+                        type: text
+
+        links[others]:
+            label: 'CTA Altre informazioni'
+            span: full
+            prompt: 'Aggiungi CTA'
+            type: repeater
+            tab: CTA
+            form:
+                fields:
+                    label:
+                        label: 'Etichetta'
+                        span: auto
+                        type: text
+                    link:
+                        label: 'Link'
+                        span: auto
+                        type: text
+
+        spaghetti_meta_title:
+            label: 'Meta title'
+            span: auto
+            type: text
+            tab: Seo
+        spaghetti_meta_description:
+            label: 'Meta description'
+            span: auto
+            type: textarea
+            tab: Seo
+        spaghetti_keywords:
+            label: 'Keywords'
+            span: auto
+            type: textarea
+            tab: Seo
+        seo_cover:
+            label: 'Cover'
+            span: auto
+            type: fileupload
+            tab: Seo
+            
+        slug:
+            label: Slug
+            span: auto
+            preset:
+                field: title
+                type: slug
+            readOnly: 1
+            type: text
+            tab: Info

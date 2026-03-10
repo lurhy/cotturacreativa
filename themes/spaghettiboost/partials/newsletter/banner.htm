@@ -1,0 +1,11 @@
+<section x-data="{ shown : false }">
+
+    <div @click="shown = !shown" class="py-5 bg-black text-white flex space-x-8 overflow-x-hidden" 
+    x-marquee data-words="Iscriviti alla newsletter di Cottura Creativa per rimanere sempre aggiornato"></div>
+
+    <div x-show="shown" x-transition:enter="translate-y-full"  x-transition:leave="translate-y-full" class="z-[999] fixed bottom-0 left-0 w-full transition-transform duration-300 bg-white">
+        <button class="absolute text-c-green lg:right-[15px] right-2.5 lg:top-4 top-2.5 text-13" @click="shown = false">{{'Chiudi'|_}}</button>
+        {% partial 'newsletter/form' %}
+    </div>
+
+</section>

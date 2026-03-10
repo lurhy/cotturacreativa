@@ -1,0 +1,15 @@
+<div x-show="$store.StoreGlobal.showNewsletterBanner" 
+    x-cloak 
+    x-transition:enter="translate-y-full" 
+    x-transition:leave="translate-y-full" 
+    class="z-[999] fixed bottom-0 left-0 w-full transition-transform duration-300 bg-white">
+
+    <button 
+        class="z-10 absolute text-c-green lg:right-[15px] right-2.5 lg:top-4 top-2.5 text-13" 
+        @click="$store.StoreGlobal.showNewsletterBanner = false">
+        {{'Chiudi'|_}}
+    </button>
+
+    {% partial 'newsletter/form' %}
+    
+</div>

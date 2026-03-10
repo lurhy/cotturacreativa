@@ -1,0 +1,10 @@
+name: Preventivo
+form: $/quivi/spaghettiboost/models/ticket/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Ticket
+defaultRedirect: quivi/spaghettiboost/tickets
+# create:
+#     redirect: 'quivi/spaghettiboost/tickets/update/:id'
+#     redirectClose: quivi/spaghettiboost/tickets
+update:
+    redirect: quivi/spaghettiboost/tickets
+    redirectClose: quivi/spaghettiboost/tickets

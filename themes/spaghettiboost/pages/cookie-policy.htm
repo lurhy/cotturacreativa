@@ -1,0 +1,15 @@
+url = "/cookie-policy"
+layout = "default"
+title = "Cookie policy"
+
+[viewBag]
+activeMenu=cookie-policy
+
+[spaghetti_settings]
+==
+
+<div id="privacy-format">
+    <div class="q_spaghetti-container mb-20 max-w-4xl oc-box" >
+        {{ cookie_content|raw }}
+    </div>
+</div>

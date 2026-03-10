@@ -1,0 +1,12 @@
+<a href="{{link}}" class="{{colorCta}} block">
+    <div class="q_spaghetti-container relative h-full">
+        <div class="relative flex flex-col justify-between h-full">
+            <span>{{ text|_ }}</span>
+            {% if svg %}<img src="{{svg|theme}}" alt="" class="lg:hidden w-full h-full {{svg_class}}">{% endif %}
+            {% if partialSvg %}
+                {% partial partialSvg %}
+            {% endif %}
+            <div class="lg:hidden inline-block mx-auto {{btn_color}}">{{btn_text|_}}</div>
+        </div>
+    </div>
+</a>

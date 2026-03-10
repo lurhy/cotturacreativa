@@ -1,0 +1,9 @@
+layout = 'fondazione'
+==
+<br /><br />
+{{ text|raw }}
+<br /><br />
+{% if booking_at %}
+<p>Prenotazione evento/sportello <strong>#{{ booking_id }}: {{ booking_at|date('d/m/Y H:i')}}</p>
+<br /><br />
+{% endif %}

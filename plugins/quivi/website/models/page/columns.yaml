@@ -1,0 +1,16 @@
+columns:
+    id:
+        label: ID
+        type: number
+    name:
+        label: 'Nome Pagina'
+        type: text
+        searchable: true
+    parent_page:
+        label: 'Pagina padre'
+        type: text
+        select: slug
+        relation: parent_page
+    slug:
+        label: Slug
+        type: text

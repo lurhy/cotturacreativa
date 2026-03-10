@@ -1,0 +1,15 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+products:
+    label: Prodotti
+    view:
+        list: $/quivi/spaghettiboost/models/product/columns.yaml
+        toolbarButtons: add|remove
+        emptyMessage: 'Nessun prodotto'
+        recordUrl: quivi/spaghettiboost/products/update/:id
+    manage:
+        form: ~/plugins/quivi/spaghettiboost/models/product/fields_edit.yaml
+        list: $/quivi/spaghettiboost/models/product/columns.yaml
+        showSearch: true

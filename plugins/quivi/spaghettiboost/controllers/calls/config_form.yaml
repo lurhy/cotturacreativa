@@ -1,0 +1,10 @@
+name: Call
+form: $/quivi/spaghettiboost/models/call/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Call
+defaultRedirect: quivi/spaghettiboost/calls
+create:
+    redirect: 'quivi/spaghettiboost/calls/update/:id'
+    redirectClose: quivi/spaghettiboost/calls
+update:
+    redirect: quivi/spaghettiboost/calls
+    redirectClose: quivi/spaghettiboost/calls

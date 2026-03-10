@@ -1,0 +1,19 @@
+[spaghetti_settings]
+==
+
+{% if call_panel %}
+    {% set call=spaghetti_calls.getCallBypass(call_panel.call_panel_call_site_root_id, this.site.id) %}
+
+    {% if call_panel.call_panel_checkAvailable == 0 or ("now"|date("Y-m-d") <= call.date_to and call_panel.call_panel_checkAvailable == 1) %}
+
+        {% if call_panel.type == '1' %}
+            {% partial 'panels/sidebar-base' %}
+        {% elseif call_panel.type == '2' %}
+            {% partial 'panels/sidebar-sintentica' %}
+        {% elseif call_panel.type == '3' %}
+            {% partial 'panels/sidebar-completa' %}  
+        {% endif %}
+
+    {% endif %}
+
+{% endif %}

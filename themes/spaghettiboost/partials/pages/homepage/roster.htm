@@ -1,0 +1,22 @@
+{# Non più utlizzato ma lo terrei nel caso cambiassero idea #}
+
+{# <section class="lg:py-[200px] py-[100px]">
+    <div class="q_spaghetti-container text-center">
+        
+        <span class="text-13 uppercase mb-2 inline-block">{{'il roster'|_}}</span>
+
+        {% if roster_artists|length > 1 %}
+
+         <div class="lg:text-80 text-38 lg:mb-[50px] mb-[40px]">
+            {% for artist in roster_artists %}
+                <a href="{{ 'artists/focus-artist'|page({ artist_slug: artist.slug}) }}" class="hover:text-c-darkGray break-words">{{ artist.firstname }} {{ artist.lastname }}</a>{% if not loop.last %},&nbsp;{% endif %}
+            {% endfor %}
+
+        {% endif %}
+
+        <div class="flex flex-col lg:space-y-4 space-y-5">
+            <a href="{{ 'artists/artists'|page }}" class="q_btn-black w-max mx-auto">{{ 'Scopri tutti'|_}}</a>
+            <a href="" class="inline-block underline-offset-2 underline uppercase text-13 hover:text-c-darkGray">{{ 'entra nella community'|_ }}</a>
+        </div>
+    </div>
+</section> #}

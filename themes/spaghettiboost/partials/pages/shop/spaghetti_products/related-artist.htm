@@ -1,0 +1,9 @@
+<section id='artists_products_list' class="border-t border-black">
+    <div class="q_spaghetti-container">
+        <div class="flex justify-between items-center lg:py-5 py-4">
+            <h4 class="lg:text-34 text-26">{{ title|_ }}</h4>
+            <a href="{{ cta_url }}" class="q_btn-black">{{ cta_title|_ }}</a>
+        </div>
+        {% partial 'pages/shop/spaghetti_products/products-list' results=results hide_price=hide_price %}
+    </div>
+</section>

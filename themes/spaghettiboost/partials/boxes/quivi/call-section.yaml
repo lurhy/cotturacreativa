@@ -1,0 +1,23 @@
+handle: call-section
+name: Sezione call
+section: QUIVI
+contexts:
+    - call
+form:
+    fields:
+        sections:
+            label: ''
+            span: full
+            prompt: "Aggiungi una sezione"
+            type: repeater
+            form:
+                fields:
+                    title:
+                        label: "Titoletto"
+                        span: full
+                        type: text
+                    pararaph:
+                        label: Paragrafo
+                        span: full
+                        toolbarButtons: paragraphFormat|formatUL|underline|insertLink
+                        type: richeditor

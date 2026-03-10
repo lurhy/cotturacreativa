@@ -1,0 +1,11 @@
+<div x-data="DateForm" class="text-white cursor-pointer">
+    <input 
+        id="{{ field.field_code }}" 
+        name="form{{form.id}}[{{ field.field_code }}]" 
+        x-ref="dateInput" 
+        type="text" 
+        placeholder="{{field.field_label}}"
+        class="w-full" 
+        {% if field.field_required == 1 %} required {% endif %}
+    />
+</div>

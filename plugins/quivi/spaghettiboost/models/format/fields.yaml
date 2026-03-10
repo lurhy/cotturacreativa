@@ -1,0 +1,10 @@
+fields:
+    name:
+        label: Text
+        span: full
+        type: text
+    products:
+        label: 'Prodotti associati'
+        span: full
+        select: name
+        type: relation

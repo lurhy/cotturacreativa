@@ -1,0 +1,12 @@
+<?php
+    echo "<h3 style='color: #506052;'>";
+
+    if($model->categories) {
+        echo ucfirst($model->categories->first()->name);
+    }
+    if($model->is_virtual) {
+        echo " (virtuale)";
+    }
+    
+    echo "</h3>";
+?>

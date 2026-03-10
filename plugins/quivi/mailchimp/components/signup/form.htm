@@ -1,0 +1,41 @@
+{% set random = random(99999) %}
+
+<section class="q_spaghetti-container lg:pt-4 pt-2 lg:pb-20 pb-10 z-[1] relative">
+    <div id="{{ __SELF__.id }}container" class="text-c-green w-full">
+        <form class="h-full" x-data="{ valid : false }"
+            data-request="{{ __SELF__ }}::onSignup"
+            data-request-update="'{{ __SELF__ }}::result': '#{{ __SELF__.id }}container'">
+
+            <input type="hidden" name="lang" value="{{ this.site.code }}">
+            <input type="hidden" name="origin" value="newsletter">
+
+            <div class="lg:mb-[30px] mb-10 max-w-lg">
+                <h3 class="lg:text-80 text-38 lg:mb-2.5 uppercase pt-2.5" style="color: #C879FF;">À la carte</h3>
+                <p class="lg:text-18 text-13 lg_mt-0 mt-1" style="color: #C879FF;">
+                    {{'Iscriviti qui per ricevere un servizio personalizzato di news concierge dal mondo dell\'arte, in esclusiva per la comunità di artisti di Cottura Creativa, che offre approfondimenti e informazioni uniche e personalizzate con una prospettiva d\'autore.'|_}}
+                </p>
+            </div>
+
+
+            <div class="input-group lg:pb-[30px] pb-[50px]  max-w-lg">
+
+                <input required name="email" type="text" class="block mb-2 text-20 lg:pb-0 pb-1 lg:text-34 border-b border-c-heliotrope w-full bg-transparent placeholder:text-c-heliotrope focus:outline-none" placeholder="{{'Digita qui il tuo indirizzo email'|_}}"/>
+
+                <div class="q_custom-input q_custom-input-green">
+                    <div>
+                        <input required value="1" type="checkbox" id="privacy-{{random}}" name="privacy-{{random}}"  class="hidden" @change="valid = $el.checked">
+                        <label for="privacy-{{random}}" class="cursor-pointer">
+                            <span class="text-13 relative -top-0.5" style="color: #C879FF;">{{'Acconsento ai termini di privacy policy di Cottura Creativa.'|_}}</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button class="q_btn-green validate-btn cursor-pointer" type="submit" :class="!valid && 'invalidate-btn' ">{{'Iscriviti'|_}}</button>
+            </div>
+
+        </form>
+    </div>
+</section>

@@ -1,0 +1,25 @@
+<div class="border-b border-[#9ca3af] relative pb-2" x-data="InputFiles()">
+
+    <input 
+		type="file" 
+		name="form{{ form.id }}[files][{{ field.field_code }}]" 
+		id="form{{ form.id }}-{{ field.field_code }}"
+		x-bind="inputfiles"
+		{% if field.field_required == 1 %} required="required" {% endif %}
+	>
+
+    <template x-if="!isUploaded">
+        <label for="form{{form.id}}-{{ field.field_code }}" class="cursor-pointer text-13 q_btn-white text-black absolute lg:bottom-[13.5px] bottom-2 right-0">{{'Carica'|_}}</label>
+    </template>
+    <template x-if="isUploaded">
+        <div @click="removeFile()" for="form{{form.id}}-{{ field.field_code }}" class="cursor-pointer text-13 q_btn-white text-black absolute lg:bottom-[13.5px] bottom-2 right-0">{{ 'Rimuovi'|_ }}</div>
+    </template>
+
+    <div class="flex space-x-4">
+        <p class="text-c-lightGray">{{ field.field_label }}</p>
+        <template x-if="isUploaded">
+            <span x-text="isUploaded" class="text-13 mt-auto cursor"></span>
+        </template>
+    </div>
+
+</div>

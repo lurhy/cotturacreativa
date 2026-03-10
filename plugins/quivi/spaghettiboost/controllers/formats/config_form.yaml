@@ -1,0 +1,10 @@
+name: Medium
+form: $/quivi/spaghettiboost/models/format/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Format
+defaultRedirect: quivi/spaghettiboost/formats
+create:
+    redirect: 'quivi/spaghettiboost/formats/update/:id'
+    redirectClose: quivi/spaghettiboost/formats
+update:
+    redirect: quivi/spaghettiboost/formats
+    redirectClose: quivi/spaghettiboost/formats

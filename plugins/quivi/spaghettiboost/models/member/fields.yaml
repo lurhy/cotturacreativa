@@ -1,0 +1,128 @@
+fields:
+    highlight:
+        label: 'In evidenza'
+        comment: 'Se attivo, viene mostrato in homepage'
+        span: auto
+        type: switch
+    _draft:
+        label: ''
+        span: auto
+        context:
+            - update
+            - preview
+        path: ~/plugins/quivi/spaghettiboost/models/member/_draft.htm
+        type: partial
+    firstname:
+        label: Nome
+        span: auto
+        type: text
+    lastname:
+        label: Cognome
+        span: auto
+        type: text
+    subtitle:
+        label: Abstract
+        span: full
+        type: textarea
+    # role:
+    #     label: Ruolo
+    #     span: auto
+    #     type: text
+
+tabs:
+
+    cssClass: height-100vh
+    
+    icons:
+        Bio: icon-user
+        Cover: icon-image
+        Social: icon-users
+        Seo: icon-bar-chart
+        Info: icon-info
+
+    fields:
+
+        boxes_bio:
+            label: ''
+            span: adaptive         # Give the Editor enough room!
+            type: boxes            # This loads the Boxes Editor
+            size: huge
+            partialContexts:
+                - post
+            tab: Bio
+        
+        cover:
+            label: Immagine del profilo
+            span: auto
+            mode: image
+            type: fileupload
+            tab: Cover
+
+        social:
+            label: ''
+            prompt: 'Aggiungi link'
+            displayMode: accordion
+            span: full
+            type: repeater
+            tab: Social
+            form:
+                fields:
+                    social_platform:
+                        label: Etichetta
+                        showSearch: true
+                        span: auto
+                        type: text
+                    social_url:
+                        label: URL
+                        span: auto
+                        type: text
+            
+        spaghetti_meta_title:
+            label: 'Meta title'
+            span: auto
+            type: text
+            tab: Seo
+        spaghetti_meta_description:
+            label: 'Meta description'
+            span: auto
+            type: textarea
+            tab: Seo
+        spaghetti_keywords:
+            label: 'Keywords'
+            span: auto
+            type: textarea
+            tab: Seo
+        seo_cover:
+            label: 'Cover'
+            span: auto
+            type: fileupload
+            tab: Seo
+        
+        slug:
+            label: Slug
+            span: auto
+            context:
+                - create
+                - update
+                - preview
+            type: text
+            tab: Info
+
+        created_at:
+                label: 'Data di creazione'
+                span: full
+                type: datepicker
+                context:
+                    - update
+                    - preview
+                disabled: true
+                tab: Info
+        updated_at:
+            label: 'Ultima modifica'
+            span: full
+            type: datepicker
+            context:
+                - update
+                - preview
+            disabled: true
+            tab: Info

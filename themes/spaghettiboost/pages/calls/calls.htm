@@ -1,0 +1,33 @@
+title = "Calls"
+url = "/calls"
+layout = "default"
+
+[spaghetti_calls]
+search_results=12
+
+[viewBag]
+activeMenu=calls
+
+[spaghetti_settings]
+==
+
+{% put page_title %}
+    {{ 'CALLS' }}
+{% endput %}
+
+<div class="lg:pt-0 pt-4">
+
+    {# Hero #}
+    <section class="q_spaghetti-container lg:mb-10 mb-20 flex flex-col">
+        <h1 class="uppercase lg:text-80 text-38">{{ 'call per artisti'|_ }}</h1>
+        <p class="flg:text-34 text-26 inline-block pt-1 max-w-[830px]">{{ 'Promuoviamo Open Call per artisti e creativi. Le Call sono curate da critici d’arte nazionali e internazionali, e hanno di solito come output una mostra evento in una location unconventional, accompagnate da un testo curatoriale.  I vincitori della Call avranno anche l’opportunità di vedere realizzati alcuni progetti o prototipi in modalità capsule “limited edition”.'|_ }}</p>
+        <a href="{{ 'calls/rules'|page }}" class="q_btn-black w-max mt-10" >{{ 'Scopri il metodo di selezione'|_ }}</a>
+    </section>
+
+    {# filter + contents #}
+    <section class="q_spaghetti-container">
+        {% partial 'pages/calls/filters' %}
+        {% partial 'pages/calls/grid' %}
+    </section> 
+
+</div>

@@ -1,0 +1,13 @@
+columns:
+    email:
+        label: Email
+        type: text
+        sortable: true
+    product_id:
+        label: Prodotto
+        type: text
+        relation: product
+        select: name
+    created_at:
+        label: Data ricezione
+        type: datetime

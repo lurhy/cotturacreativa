@@ -1,0 +1,93 @@
+<div class="z-[101] h-full w-full absolute top-0 -left-[530px] lg:w-[530px] transition-all duration-300 " x-show="$store.StoreGlobal.isFilterOpen">
+
+    <div class="sticky top-0 bg-white">
+
+        <div class="q_spaghetti-container lg:py-4 py-2">
+            <div class="flex justify-between text-13">
+                <span>{{ 'Filtri'|_ }}</span>
+                <button @click="$store.StoreGlobal.isFilterOpen = false">{{'Chiudi'|_}}</button>
+            </div>
+        </div>
+
+        {% if artist_years or artists_birthplace_countries %}
+            <form data-request="spaghetti_artists::onFilterArtists" class="q_spaghetti-container overflow-auto lg:mt-[130px] mt-20 lg:h-[calc(100vh-130px)] h-[calc(100vh-80px)]">
+
+                <div class="space-y-6" x-data="{ shownPlace : false, shownYears : false }">
+
+                    {# Paese di origine #}
+                    {% if artists_birthplace_countries|length > 0 %}
+                        
+                        <div>
+                            <input type="checkbox" name="categories" id="categories-filter" class="hidden">
+                            <label for="categories-filter">
+
+                                <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                                    <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Paese'|_ }}</span>
+                                </div>
+
+                                <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                    {% for country in artists_birthplace_countries %}
+                                        <div {% if loop.index > 6 %}x-show="shownPlace" x-transition.opacity{% endif %}>
+                                            <input id="{{ country }}" 
+                                                type="checkbox" 
+                                                class="hidden" 
+                                                name="birthplace_countries[]" 
+                                                value="{{ country }}" 
+                                                onchange="document.querySelector('#submit-hidden-btn').click();" 
+                                                {% if search.birthplace_countries is not empty and category in search.birthplace_countries %}checked="checked"{% endif %}>
+                                            <label for="{{ country }}" class="capitalize cursor-pointer">{{ country }}</label>
+                                        </div>
+                                    {% endfor %}
+                                    {% if artists_birthplace_countries|length > 6  %}
+                                        <span class="inline-block opacity-50 hover:opacity-100 !mt-5" @click="shownPlace = true" x-show="!shownPlace">{{'Mostra altri'|_}}</span>
+                                    {% endif %}
+                                </div>
+
+                            </label>
+                        </div>
+                        
+                    {% endif %}
+
+                    {# FILTRO ANNI #}
+                    {% if artist_years|length > 0 %}
+                        <div>
+                            <input type="checkbox" name="categories" id="categories-filter" class="hidden">
+                            <label for="categories-filter">
+
+                                <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                                    <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Anno'|_ }}</span>
+                                </div>
+
+                                <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                    {% for year in artist_years %}
+                                        <div {% if loop.index > 6 %}x-show="shownYears" x-transition.opacity{% endif %}>
+                                            <input id="{{ year }}" 
+                                                type="checkbox" 
+                                                class="hidden" 
+                                                name="years[]" 
+                                                value="{{ year }}" 
+                                                onchange="document.querySelector('#submit-hidden-btn').click();" 
+                                                {% if search.years is not empty and category in search.years %}checked="checked"{% endif %}>
+                                            <label for="{{ year }}" class="capitalize cursor-pointer">{{ year }}</label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                                {% if artist_years|length > 6  %}
+                                    <span class="inline-block opacity-50 hover:opacity-100 !mt-5" @click="shownYears = true" x-show="!shownYears">{{'Mostra altri'|_}}</span>
+                                {% endif %}
+                            </label>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <input class="hidden" id="submit-hidden-btn" type="submit" value="SUBMIT">
+
+            </form>
+            {% else %}
+            Nessun filtro disponibile
+        {% endif %}
+
+    </div>
+
+</div>

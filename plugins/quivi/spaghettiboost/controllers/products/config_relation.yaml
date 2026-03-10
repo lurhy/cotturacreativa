@@ -1,0 +1,126 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+custom_fields:
+    label: 'offline.mall::lang.common.custom_fields'
+    view:
+        list: $/quivi/spaghettiboost/models/customfield/columns.yaml
+        toolbarButtons: add|create|remove
+    manage:
+        form: $/quivi/spaghettiboost/models/customfield/fields.yaml
+        recordsPerPage: 10
+        showSearch: true
+    deferredBinding: true
+
+files:
+    label: 'offline.mall::lang.product.product_file_version'
+    view:
+        list: $/offline/mall/models/productfile/columns.yaml
+        toolbarButtons: create|delete
+        showSorting: false
+        defaultSort: 'created_at DESC'
+        scope: sortLatest
+    manage:
+        form: $/offline/mall/models/productfile/fields.yaml
+        recordsPerPage: 10
+    deferredBinding: true
+
+services:
+    label: 'offline.mall::lang.common.services'
+    view:
+        list: $/quivi/spaghettiboost/models/service/columns.yaml
+        toolbarButtons: add|remove
+    manage:
+        form: $/quivi/spaghettiboost/models/service/fields.yaml
+        recordsPerPage: 10
+        showSearch: true
+    pivot:
+        form: $/quivi/spaghettiboost/models/service/fields_pivot.yaml
+    deferredBinding: true
+
+variants:
+    label: 'offline.mall::lang.common.variant'
+    view:
+        list: $/quivi/spaghettiboost/models/variant/columns.yaml
+        toolbarPartial: variants_toolbar
+    manage:
+        form: $/quivi/spaghettiboost/models/variant/fields.yaml
+        recordsPerPage: 10
+    deferredBinding: true
+
+accessories:
+    label: 'offline.mall::lang.common.accessories'
+    view:
+        list: $/quivi/spaghettiboost/models/product/columns.yaml
+        recordUrl: quivi/spaghettiboost/products/update/:id
+        toolbarButtons: add|remove
+    manage:
+        form: $/quivi/spaghettiboost/models/product/fields_create.yaml
+        recordsPerPage: 10
+        showSearch: true
+    deferredBinding: true
+
+taxes:
+    label: 'offline.mall::lang.common.taxes'
+    view:
+        list: $/quivi/spaghettiboost/models/tax/columns.yaml
+        toolbarButtons: add|create|remove
+    manage:
+        form: $/quivi/spaghettiboost/models/tax/fields.yaml
+        recordsPerPage: 10
+        showSearch: true
+    deferredBinding: true
+
+brand:
+    label: 'offline.mall::lang.common.brand'
+    view:
+        form: $/quivi/spaghettiboost/models/brand/fields_relation_manager.yaml
+        toolbarButtons: add|create|update|remove
+    manage:
+        form: $/quivi/spaghettiboost/models/brand/fields.yaml
+        list: $/quivi/spaghettiboost/models/brand/columns.yaml
+        showSearch: true
+        recordsPerPage: 10
+
+image_sets:
+    label: 'offline.mall::lang.common.images'
+    view:
+        list: $/offline/mall/models/imageset/columns.yaml
+        toolbarButtons: create|delete
+    manage:
+        list: $/offline/mall/models/imageset/columns.yaml
+        form: $/offline/mall/models/imageset/fields.yaml
+
+reviews:
+    label: 'offline.mall::lang.common.review'
+    view:
+        list: $/quivi/spaghettiboost/models/review/columns.yaml
+        toolbarButtons: create|delete
+    manage:
+        list: $/quivi/spaghettiboost/models/review/columns.yaml
+        form: $/quivi/spaghettiboost/models/review/fields.yaml
+
+artists:
+    label: Artisti
+    view:
+        list: $/quivi/spaghettiboost/models/artist/columns.yaml
+        toolbarButtons: add|remove
+        emptyMessage: 'Nessun artista'
+        recordUrl: quivi/spaghettiboost/artists/update/:id
+    manage:
+        form: ~/plugins/quivi/spaghettiboost/models/artist/fields.yaml
+        list: $/quivi/spaghettiboost/models/artist/columns.yaml
+        showSearch: true
+
+materials:
+    label: Materiali
+    view:
+        list: $/quivi/spaghettiboost/models/material/columns.yaml
+        toolbarButtons: add|remove
+        emptyMessage: 'Nessun materiale'
+        recordUrl: quivi/spaghettiboost/materials/update/:id
+    manage:
+        form: ~/plugins/quivi/spaghettiboost/models/material/fields.yaml
+        list: $/quivi/spaghettiboost/models/material/columns.yaml
+        showSearch: true

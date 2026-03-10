@@ -1,0 +1,36 @@
+<section class="!mt-0 z-[101] h-full w-full fixed top-0 -right-[530px] lg:w-[530px] transition-all duration-300 text-13" 
+    x-show="$store.StoreGlobal.openTicketRequest">
+
+    <div class="q_spaghetti-container sticky top-2.5 flex flex-col w-full">
+
+        <div class="flex justify-end">
+            <button x-data="OpenTicketRequest();">{{'Chiudi'|_}}</button>
+        </div>
+
+        <div id="form_container" class="mt-24">
+
+            <form data-request="spaghetti_tickets::onTicketSubmit" data-request-data="product_id: '{{ item.id }}'" class="flex flex-col">
+
+                <div class="mb-10">
+                    <span class="text-13 uppercase pb-2.5 block">{{'Richiedi prezzo'|_}}</span>{#{{ customLabel }}#}
+                    <input required name="email" type="email" placeholder="{{'Digita qui il tuo indirizzo email'|_}}" class="outline-none text-18 border-black border-b pb-1 w-full placeholder-black">
+                </div>
+                
+                <div class="border-black border-b mb-6">
+                    <span class="text-13 uppercase pb-2.5 block">{{'lascia un messaggio'|_}}</span>
+                    <textarea name="content" class="outline-none pt-2 pb-6 w-full border-t border-black placeholder-black text-18">{{'Sono interessato ad avere maggiori informazioni riguardo  questo prodotto'|_}}</textarea>
+                </div>
+                
+                
+                <div class="flex justify-start text-13">
+                    <input class="q_btn-black" type="submit" value="{{'Invia richiesta'|_}}">
+                </div>
+
+            </form>
+
+        </div>
+        
+        
+    </div>
+    
+</section>

@@ -1,0 +1,33 @@
+{# <div class="w-full" x-data="opacityForms()">
+
+    <div class="space-y-4 pb-4">
+
+        <h3 class="uppercase">{{field.field_label}}{% if field.field_required == 1 %}<span class="text-custom-softRed">*</span>{% endif %}</h3>
+        <p class="text-13  ml-12">{{field.field_description}}</p>
+        
+    </div>
+    
+    <div class="select w-content pr-8 border-b border-black ml-12">
+
+        <select 
+            name="form{{form.id}}[{{field.field_code}}]" 
+            id="form{{form.id}}_{{field.field_code}}" 
+            class="cursor-pointer outline-none opacity-50" 
+            style="border-bottom:0px!important" 
+            x-bind="checkOpacity" 
+            {% if field.field_required == 1 %} required {% endif %}
+        >
+            {% for value in field.values %}
+            
+                {% if loop.first %}
+                    <option value="">--</option>
+                {% endif %}
+                <option value="{% if value.value_code %}{{ value.value_code }}{% else %}{{ value.value_label }}{% endif %}">{{ value.value_label }}</option>
+            {% endfor %}
+        </select>
+
+        <p class="text-13 text-custom-white bg-custom-softRed w-content text-white px-2 py-1 errorMessage hidden absolute" style="bottom:-2rem;">Questo campo è obbligatorio</p>
+
+    </div>
+
+</div> #}

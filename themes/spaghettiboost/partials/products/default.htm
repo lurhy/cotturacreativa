@@ -1,0 +1,41 @@
+<div class="mall-products">
+    {% partial __SELF__ ~ '::entries' %}
+</div>
+
+{# TODO: Paginazione #}
+<div class="flex justify-center space-x-3 py-[110px]">
+    {% for link in results.toArray.links %}
+    
+        {% if link.label == 'pagination.previous'%}
+            <a href="{{ link.url }}" class="lg:inline-block #hidden {% if results.toArray.prev_page_url is null %} !pointer-events-none !opacity-10{% else %} opacity-40 hover:opacity-100{% endif %}">
+                    {{"precedente"|_}}
+            </a>
+        {% endif %}
+        
+        {% if link.label != 'pagination.previous' and link.label != 'pagination.next' %}
+            <a href="{{ link.url }}" 
+                class="hover:opacity-100 {% if link.active %} pointer-events-none !opacity-10 {% endif %}">{{ link.label }}</a>
+        {% endif %}
+
+        {% if link.label == 'pagination.next'%}
+            <a href="{{ link.url }}" 
+                class="lg:inline-block #hidden 
+                    {% if results.toArray.next_page_url is null %} !pointer-events-none !opacity-10
+                    {% else %} opacity-40 hover:opacity-100
+                    {% endif %}
+                ">
+                    {{"successiva"|_}}
+            </a>
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+{# {% if __SELF__.paginate %}
+    <div class="mall-pagination mall-pagination--products">
+        {{ items|raw }}
+    </div>
+{% endif %} #}
+
+{% partial __SELF__ ~ '::scripts' %}

@@ -1,0 +1,42 @@
+[spaghetti_settings]
+==
+
+{% if highlights_items|length > 1 %}
+
+    <section class="q_spaghetti-container pb-[100px]">
+
+        <div class="q_clearfix" x-data="MasonryFeaturesArticles();">
+
+            {% for item in highlights_items %}
+
+                {% if item.type == "post" %}
+                
+                    {% set entry = spaghetti_posts.getPostBypass(item.post_site_root_id, this.site.id).toArray %}
+
+                    {% set isCall = false %}
+
+                {% elseif item.type == 'call' %}
+
+                    {% set entry = spaghetti_calls.getCallBypass(item.call_site_root_id, this.site.id).toArray %}
+                    
+                    {% set isCall = true %}
+
+                    {% set entryCategory = 'call' %}
+
+                    {% if entry.categories is not null %}
+                        {% set entryTags = entry.categories %}
+                    {% else %}
+                        {% set entryTags = '' %}
+                    {% endif %}
+
+                {% endif %}
+
+                {% partial 'pages/homepage/features_article_entry' entry=entry isCall=isCall entryTitle=entry.title entryCategory=entryCategory entryTags=entryTags %}
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+{% endif %}

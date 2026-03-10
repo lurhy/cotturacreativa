@@ -1,0 +1,19 @@
+<br>
+<table cellpadding="10" cellspacing="10" width="100%">
+
+<?php 
+$count = 0;
+if ($value) foreach ($value as $k => $v){
+    print "<tr ".($count%2 ? 'bgcolor="#fff"' : '')."><td>{$k}</td><td>";
+	if (is_array($v)){
+		foreach ($v as $kk => $vv){
+			print $vv. " - ";
+		}
+	} else {
+		print $v;
+	}
+	print "</td></tr>";
+    $count++;
+}
+?>
+</table>

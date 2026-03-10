@@ -1,0 +1,14 @@
+{# <div class="w-full flex flex-wrap pb-20">
+    <h3></h3>
+    <div class="w-auto flex flex-col custom-checkbox text-16">
+        <input class="gdpr-component hidden single-checkbox" type="checkbox" name="form{{form.id}}[privacy]" id="gdpr-{{form.id}}" value="1" required>
+        <label for="gdpr-{{form.id}}" class="cursor-pointer">
+        <span class="pt-1" style="max-width:50vw;">
+            {% if (field.field_text|trim) %}{{ field.field_text|raw }}{% else %}
+            Iscrivendoti, accetti l'<a href="{% if (field.field_privacy_link) %}{{field.field_privacy_link}}{% else %}/it/privacy{% endif %}" class="underline" target="_blank">Informativa sulla privacy</a>
+                e le Condizioni d'uso dell'Ordine degli Architetti, Pianificatori, Paesaggisti e Conservatori della Provincia di Milano e della sua Fondazione.<span class="text-custom-softRed">*</span>
+            {% endif %}
+        </span>
+        </label>
+    </div>
+</div> #}

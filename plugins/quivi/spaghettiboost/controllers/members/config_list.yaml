@@ -1,0 +1,17 @@
+title: Scientific unit
+list: $/quivi/spaghettiboost/models/member/columns.yaml
+modelClass: Quivi\Spaghettiboost\Models\Member
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'quivi/spaghettiboost/members/update/:id'
+defaultSort:
+    column: updated_at
+    direction: desc
+
+filter: $/quivi/spaghettiboost/models/member/scopes.yaml

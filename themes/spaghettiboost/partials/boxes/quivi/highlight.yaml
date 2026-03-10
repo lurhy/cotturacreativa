@@ -1,0 +1,12 @@
+handle: highlight
+name: highlight
+section: QUIVI
+contexts:
+    - post
+form:
+    fields:
+        highlight:
+            label: 'highlight'
+            span: full
+            prompt: 'Aggiungi'
+            type: textarea

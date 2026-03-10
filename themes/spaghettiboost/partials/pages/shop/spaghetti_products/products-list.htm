@@ -1,0 +1,15 @@
+[items]
+==
+
+<div class="grid lg:grid-cols-4 grid-cols-2 lg:gap-x-2.5 gap-x-[6px] gap-y-[50px]">
+    {% for item in results %}
+        {% partial 'components/product' %}
+        {% if loop.index == 20 %}
+            <div class="lg:col-span-4 col-span-2 my-4 -mx-[15px]" @click="$store.StoreGlobal.showNewsletterBanner = true">
+                <div class="bg-black py-10">
+                    <div class="lg:text-18 text-13 flex overflow-hidden w-max #mix-blend-difference text-white #absolute my-auto top-0 left-0 bottom-0 h-max" x-data x-marquee data-words="{{'Iscriviti alla newsletter di Cottura Creativa per rimanere sempre aggiornato'|_}}"></div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>

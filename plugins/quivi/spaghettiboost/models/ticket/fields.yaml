@@ -1,0 +1,26 @@
+fields:
+    created_at:
+        label: 'Data ricezione'
+        span: auto
+        readOnly: 1
+        type: text
+    goto_product:
+        span: auto
+        path: $/quivi/spaghettiboost/models/ticket/goto_product.htm
+        type: partial
+    email:
+        label: Email
+        span: auto
+        readOnly: 1
+        type: text
+    content:
+        label: Contenuto
+        span: full
+        readOnly: 1
+        size: tiny
+        type: textarea
+    notes:
+        label: Note ad uso interno
+        span: full
+        size: tiny
+        type: textarea

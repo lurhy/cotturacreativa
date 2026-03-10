@@ -1,0 +1,162 @@
+title = "The Sauce"
+url = "/magazine/posts/:filter?/:slug?"
+layout = "default"
+
+[spaghetti_posts]
+filter = {{ :filter }}
+slug = "{{ :slug }}"
+search_results=9
+# numero di risultati di ricerca da mostrare in pagina
+
+[viewBag]
+activeMenu=magazine
+==
+
+<div class="lg:pb-40 pb-20"> {#   x-data="FiltersPosts();" {% if author %}x-init="filtersActive['authors'].push('{{author.id}}'); submitForm();"{% endif %} #}
+
+    {# Hero #}
+    <section :class="$store.StoreGlobal.isFilterOpen && 'pointer-events-none' ">
+
+        <div class="lg:-mt-4 lg:mb-12">
+
+            <h1 class="q_spaghetti-container 2xl:text-[18.4vw] sm:text-[18vw] text-[17.4vw] text-38 uppercase text-center leading-none">{{'The sauce'|_}}</h1>
+            
+            <div class="sticky top-0 bg-white flex flex-wrap lg:space-x-10 space-x-2.5 lg:text-34 justify-center lg:py-0 py-4">
+                <a href="{{ 'posts/posts'|page({'section':'', 'filter':'','slug': ''}) }}" class="{% if page_filter_slug %}text-c-darkGray lg:hover:text-black {% else %}pointer-events-none{% endif %}flex shrink-0">{{'Tutti gli articoli'|_}}</a>
+                {% for category in post_categories %}
+                    {% if page_filter_slug != category.slug %}
+                        <a href="{{ 'posts/posts'|page({'section':'categories','filter':'categories','slug': category.slug}) }}" class="text-c-darkGray lg:hover:text-black flex shrink-0">{{category.name}}</a>
+                    {% else %}
+                        <a href="{{ 'posts/posts'|page({'section':'','filter':'','slug': '' }) }}">{{ category.name }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            {% if author %}
+                <div class="q_spaghetti-container text-13 mt-8 mb-7" x-data="{ shown : false }">
+                    <div class="uppercase text-center">{{ author.firstname }} {{ author.lastname }}</div>
+                    <div class="lg:line-clamp-none" :class="!shown && 'line-clamp-4' ">{{ author.description|striptags }}</div>
+                    <button class="lg:hidden #mx-auto flex underline" @click="shown = true" x-show="!shown" x-cloak>{{'Leggi di più'|_}}</button>
+                </div>
+            {% endif %}
+
+        </div>
+
+        {# Filtri #}
+        <div class="lg:pb-3 pb-1.5 q_spaghetti-container">
+            <button class="text-13 lg:hover:opacity-30" @click="$store.StoreGlobal.isFilterOpen = !$store.StoreGlobal.isFilterOpen">{{ 'Filtra'|_ }}+</button>
+            {% if page_filter_slug %}
+                <div class="lg:pt-3 pt-1.5 !text-13 flex space-x-2.5 items-center overflow-x-auto">
+
+                    {% if page_filter_slug == media.slug %}
+                        <a class="q_btn-lightGray capitalize cursor-pointer !py-1.5 flex" href="{{ 'posts/posts'|page({'section':'','filter':'','slug': '' }) }}">{{ media.name }}&nbsp;&nbsp;X</a>
+                    {% endif %}
+
+                    {% if page_filter_slug == author.slug %}
+                        <a class="q_btn-lightGray capitalize cursor-pointer !py-1.5 flex" href="{{ 'posts/posts'|page({'section':'','filter':'','slug': '' }) }}">{{ author.firstname }} {{ author.lastname }}&nbsp;&nbsp;X</a>
+                    {% endif %}
+
+                    {% if page_filter_slug == partner.slug %}
+                        <a class="q_btn-lightGray capitalize cursor-pointer !py-1.5 flex" href="{{ 'posts/posts'|page({'section':'','filter':'','slug': '' }) }}">{{'Partnership con'|_}}&nbsp;{{ partner.name }}&nbsp;&nbsp;X</a>
+                    {% endif %}
+
+                    {% if page_filter_slug == tag.slug %}
+                        <a class="q_btn-lightGray capitalize cursor-pointer !py-1.5 flex" href="{{ 'posts/posts'|page({'section':'','filter':'','slug': '' }) }}">{{ tag.name }}&nbsp;&nbsp;X</a>
+                    {% endif %}
+
+                    {% if page_filter_slug == category.slug %}
+                        <a class="q_btn-lightGray capitalize cursor-pointer !py-1.5 flex" href="{{ 'posts/posts'|page({'section':'','filter':'','slug': '' }) }}">{{ category.name }}&nbsp;&nbsp;X</a>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+        </div>
+
+        
+
+        {# In evidenza #}
+        {% if highlight_posts|length > 0 and not page_filter_slug %}
+            <div class="q_spaghetti-container lg:mb-20 mb-10"> {#  id="c-magazine-contenuti-evidenza"  x-cloak x-transition.duration.500ms x-show="shownHighlightPosts" #}
+                <div class="grid lg:grid-cols-2 grid-cols-1 lg:gap-x-2.5 gap-y-5" >
+                    {% for post in highlight_posts %}
+                        <div x-data="{ hover : false }">
+
+                            <a href="{{ 'posts/focus-post'|page({'post_slug': post.slug}) }}" @mouseenter="hover = true" @mouseleave=" hover = false">
+                                {% if post.thumbnail.path %}
+                                    <img src="{{ post.thumbnail.path }}" alt="{{ post.title }} cover" class="w-full">
+                                {% else %}
+                                    <div class="aspect-square w-full object-cover bg-c-green"></div>
+                                {% endif %}
+                            </a>
+
+                            <h3 class="lg:text-55 text-38 pt-2">
+
+                                {% for category in post.categories %}
+                                    <a href="{{ 'posts/posts'|page({'section':'categories','filter':'categories','slug': category.slug}) }}"class="lg:text-18 text-13 inline-block capitalize hover:text-c-darkGray relative z-[1]">{{category.name}}{% if not loop.last %},{% endif %}</a>
+                                {% endfor %}
+
+                                {% for partner in post.partners %}
+                                    <a href="{{ 'posts/posts'|page({'section':'partners','filter':'partners','slug': partner.slug}) }}" class="lg:text-18 text-13 inline-block hover:text-c-darkGray relative z-[1]">{{'Partnership con'|_}}&nbsp;{{partner.name}}{% if not loop.last %},{% endif %}</a>
+                                {% endfor %}
+
+                                <a href="{{ 'posts/focus-post'|page({'post_slug': post.slug}) }}" class="uppercase" :class="hover && 'text-c-darkGray' " @mouseenter="hover = true" @mouseleave=" hover = false">{{post.title}}</a>
+                            
+                            </h3>
+
+                            {% if post.author.firstname or post.author.lastname %}
+                                <h4 class="block lg:text-18 text-13 mb-2">{{'Di'|_}}&nbsp;<i><a href="{{ 'posts/posts'|page({'section':'authors','slug': post.author.slug, 'filter': 'authors'}) }}" class="lg:hover:opacity-30">{{ post.author.firstname }}&nbsp;{{ post.author.lastname }}</a></i></h4>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}    
+    
+    </section>
+
+    {# Contents #}
+    <section>
+
+        {% if results|length > 0 %}
+
+            {% partial 'pages/posts/posts_filters' %}
+
+            <div :class="$store.StoreGlobal.isFilterOpen && 'pointer-events-none'">
+            
+                <div class="relative">
+
+                    {# <div x-show="isLoadingPosts" x-cloak class="absolute inset-0 min-h-screen w-full min-w-screen h-full bg-white z-[1]">
+                        <svg aria-hidden="true" class="mx-auto mt-20 w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-c-green" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"></path>
+                            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"></path>
+                        </svg>
+                    </div> #}
+
+                    <div class="relative q_spaghetti-container">
+
+                        <div id="post_magazine">
+                            {% partial 'pages/posts/items' %}
+                        </div>
+        
+                        <div id="post_pagination">
+                            {% partial 'pages/posts/posts_pagination' results=results %}
+                        </div>
+        
+                    </div>
+                </div>
+
+    
+            </div>
+        
+        {% else %}
+
+            <div class="lg:mt-[110px] mt-[100px] q_spaghetti-container">
+                {{'Nessun risultato'|_}}
+            </div>
+
+        {% endif %}
+
+    </section>
+    
+</div>

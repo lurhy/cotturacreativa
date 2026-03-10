@@ -1,0 +1,24 @@
+columns:
+    title:
+        label: Titolo
+        type: text
+        searchable: true
+        sortable: true
+    published:
+        label: Pubblicato
+        type: switch
+        sortable: true
+    highlight:
+        label: 'In evidenza'
+        type: switch
+        sortable: true
+    created_at:
+        label: 'Creazione'
+        type: datetime
+        format: 'd/m/Y H:i'
+        sortable: true
+    updated_at:
+        label: 'Ultimo aggiornamento'
+        type: datetime
+        format: 'd/m/Y H:i'
+        sortable: true

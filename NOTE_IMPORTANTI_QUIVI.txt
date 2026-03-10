@@ -1,0 +1,9 @@
+*IMPORTANTE*
+Per far funzionare il plugin mall con docker:
+
+> docker-compose exec web bash
+> docker-php-ext-install bcmath
+> Riavviare il container
+
+> composer require hashids/hashids
+> composer require nztim/mailchimp

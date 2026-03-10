@@ -1,0 +1,17 @@
+title: Artisti
+list: $/quivi/spaghettiboost/models/artist/columns.yaml
+modelClass: Quivi\Spaghettiboost\Models\Artist
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'quivi/spaghettiboost/artists/update/:id'
+defaultSort:
+    column: updated_at
+    direction: desc
+    
+filter: $/quivi/spaghettiboost/models/artist/scopes.yaml

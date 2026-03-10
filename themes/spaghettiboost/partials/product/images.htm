@@ -1,0 +1,28 @@
+{% if images|default(null) %}
+    <section class="lg:col-span-8 col-span-4">
+        <div class="swiper" x-data="SliderProducts()">
+            <div class="swiper-wrapper">
+                {% for image in images %}
+                    <div class="swiper-slide">
+                        <img src="{{ image.thumb(1280, null) }}" alt="{{ image.title }}" class="object-contain mx-auto lg:h-[80dvh] h-[70dvh]">
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="q_product-pagination justify-center lg:block flex lg:text-center"></div>
+        </div>
+    </section>
+{% endif %}
+
+
+{# OLD #}
+{# {% if images|default(null) %}
+    <div class="mall-product__images">
+        {% for image in images %}
+            <a class="mall-product__image" href="{{ image.path }}"
+               data-fancybox="product"
+               data-caption="{{ image.title }}">
+                <img src="{{ image.thumb(240, null) }}" alt="{{ image.title }}"/>
+            </a>
+        {% endfor %}
+    </div>
+{% endif %} #}

@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Artista
+
+# Model Form Field configuration
+form: $/quivi/spaghettiboost/models/artist/fields.yaml
+
+# Model Class name
+modelClass: Quivi\Spaghettiboost\Models\Artist
+
+# Default redirect location
+defaultRedirect: quivi/spaghettiboost/artists
+
+# Create page
+create:
+    title: backend::lang.form.create_title
+    redirect: quivi/spaghettiboost/artists/update/:id
+    redirectClose: quivi/spaghettiboost/artists
+
+# Update page
+update:
+    title: backend::lang.form.update_title
+    redirect: quivi/spaghettiboost/artists
+    redirectClose: quivi/spaghettiboost/artists
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

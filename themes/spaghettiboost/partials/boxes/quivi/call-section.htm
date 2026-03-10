@@ -1,0 +1,11 @@
+{% for item in box.sections %}
+    <div class="lg:-mx-[15px] -mx-2.5">
+        <hr class="border-black">
+        <div class="q_spaghetti-container grid lg:grid-cols-2 grid-cols-1 lg:py-2.5 py-10">
+            <span class="text-13 uppercase pb-5">{{item.title}}</span>
+            <div class="space-y-4">
+                {{item.pararaph|raw}}
+            </div>
+        </div>
+    </div>
+{% endfor %}

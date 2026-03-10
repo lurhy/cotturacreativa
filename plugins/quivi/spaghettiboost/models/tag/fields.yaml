@@ -1,0 +1,21 @@
+fields:
+    name:
+        label: Nome
+        span: full
+        type: text
+    slug:
+        label: Slug
+        span: auto
+        preset:
+            field: name
+            type: slug
+        type: text
+        
+    # posts: # TODO - RISOLVERE PROBLEMA SE NON ASSOCIATO A NESSUN POST
+    #     label: 'Tag aggiunto ai seguenti articoli:'
+    #     span: full
+    #     path: ~/plugins/quivi/spaghettiboost/models/tag/_posts.htm
+    #     context:
+    #         - update
+    #         - preview
+    #     type: partial

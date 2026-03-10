@@ -1,0 +1,100 @@
+{# 
+<div class="oami-container py-32">
+ 
+    QUESTI INPUT SONO GENERICI E SERVONO PER LE ALTRE FORM (QUINDI SONO DA CANCELLARE UNA VOLTA COPIATI)<br><br><br>
+
+    <br> <br>INPUT TEXT/email <br> <br>
+    <input class="outline-none border-b border-black w-full js_required" type="email" name="ok" id="ok" placeholder="{{'Email*'|_}}" required>
+
+    <br> <br>INPUT NUMBER euro <br> <br>
+    <div class="relative">
+        <input class="outline-none border-b border-black w-full mb-4 js_required remove-arrow-input-number" type="number" name="" id="" placeholder="{{'Valore stimato del quadro economico*'|_}}" required>
+        <p class="absolute right-0 top-0">€</p>
+    </div>
+
+    <br> <br>INPUT TEXT stile ripetitore <br> <br>
+    <div class="relative">
+        <input class="outline-none border-b border-black w-full mb-4 js_required" type="text" name="" id="" placeholder="{{'Valore stimato del quadro economico*'|_}}" required>
+        <button class="absolute right-0 top-0 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                <g id="Raggruppa_4308" data-name="Raggruppa 4308" transform="translate(-657.672 -1071.672)">
+                    <g id="Raggruppa_4306" data-name="Raggruppa 4306" transform="translate(658 1072)">
+                        <path id="Sottrazione_150" data-name="Sottrazione 150" d="M10,0A10,10,0,1,1,0,10,10,10,0,0,1,10,0Z" transform="translate(19.672 -0.328) rotate(90)" fill="#191919"/>
+                    </g>
+                    <g id="Raggruppa_4307" data-name="Raggruppa 4307" transform="translate(664.011 1078.011)">
+                        <line id="Linea_1997" data-name="Linea 1997" y2="7.65" transform="translate(3.825)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1"/>
+                        <line id="Linea_1998" data-name="Linea 1998" y2="7.65" transform="translate(7.65 3.825) rotate(90)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1"/>
+                    </g>
+                </g>
+            </svg>              
+        </button>
+    </div>
+
+    <br> <br>SELECT BOX <br> <br>
+    <div x-data="opacityForms()">
+        {# <label for="" class="block pb-4">LABEL</label> #}
+        {# <div class="select w-content pr-8 border-b border-black">
+            <select name="" id="" class="cursor-pointer outline-none" style="border-bottom:0px!important"  x-bind="checkOpacity">
+                <option value="">Uno</option>
+                <option value="">Due</option>
+            </select>
+        </div>
+    </div>
+
+    <br> <br>SELECT BOX 100% width<br> <br>
+    <div x-data="opacityForms()">
+        {# <label for="" class="block pb-4">LABEL</label> #}
+        {# <div class="select select-big w-full pr-8 border-b border-black">
+            <select name="" id="" class="cursor-pointer outline-none" style="border-bottom:0px!important"  x-bind="checkOpacity">
+                <option value="">Uno</option>
+                <option value="">Due</option>
+            </select>
+        </div>
+    </div>
+
+    <br> <br>CHECKBOX QUADRATA <br> <br>
+    <div class="w-auto flex custom-checkbox space-y-4 text-16 ">
+        <input class="hidden single-checkbox" type="radio" name="newsletter" id="yes" value="1">
+        <label for="yes" class="cursor-pointer">
+            <span class="mt-1">
+                <strong>{{'Acconsento'|_}}</strong>
+            </span>
+        </label>
+        <input class="hidden single-checkbox" type="radio" name="newsletter" id="not" value="0">
+        <label for="not" class="cursor-pointer ml-32">
+            <span class="mt-1">
+                <strong>{{'Non acconsento'|_}}</strong>
+            </span>
+        </label>
+    </div>
+
+    <br> <br>CHECKBOX TONDA <br> <br>
+    <div class="w-auto flex flex-col custom-checkbox space-y-4 text-16 ">
+        <input class="hidden single-checkbox" type="radio" name="newsletter" id="yesR" value="1">
+        <label for="yesR" class="cursor-pointer rounded-full">
+            <span class="mt-1">
+                <strong>{{'Acconsento'|_}}</strong>
+            </span>
+        </label>
+        <input class="hidden single-checkbox" type="radio" name="newsletter" id="notR" value="0">
+        <label for="notR" class="cursor-pointer rounded-full">
+            <span class="mt-1">
+                <strong>{{'Non acconsento'|_}}</strong>
+            </span>
+        </label>
+    </div>
+
+    <div class="pt-8" x-data="opacityForms()"> #}
+        {# <h4 class="w-full">{{'Quando è stato fondato il tuo studio/società/ente?'|_}}</h3> #}
+        {# <div class="select-date select-date-small" x-bind="checkOpacity">
+            <select class="mt-2 outline-none border-b border-black" id='date-dropdown' name="foundation_year">
+                {% for year in __SELF__.year .. 1900 %}
+                    <option value="{{ year }}">{{ year }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+</div> #}
+
+

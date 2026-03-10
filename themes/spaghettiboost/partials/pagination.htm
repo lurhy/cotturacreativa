@@ -1,0 +1,35 @@
+<div class="flex justify-center lg:py-[90px] py-[35px]">
+
+    {% set totalPages = results.lastPage %}
+    {% set currentPage = results.currentPage %}
+
+    {# Link "precedente" #}
+    {% if results.previousPageUrl %}
+        <a href="{{ results.previousPageUrl }}" class="lg:inline-block hidden opacity-10 hover:opacity-100 mx-1.5 ">{{ "precedente"|_ }}</a>
+    {% endif %}
+
+    {# Prima pagina sempre visibile #}
+    {% if currentPage > 2 %}
+        <span class="pointer-events-none opacity-10">...</span>
+    {% endif %}
+
+    {# Pagine centrali dinamiche #}
+    {% for page in (currentPage - 1)..(currentPage + 1) %}
+        {% if page > 0 and page <= totalPages %}
+            <a href="{{ results.url(page) }}" 
+                class="hover:opacity-100  mx-1.5 {% if page == currentPage %}pointer-events-none{% else %}opacity-10{% endif %}">
+                {{ page }}
+            </a>
+        {% endif %}
+    {% endfor %}
+    {# Ellissi e ultima pagina se necessaria #}
+    {% if currentPage < totalPages - 1 %}
+        <span class="pointer-events-none opacity-10">...</span>
+    {% endif %}
+
+    {# Link "successivo" #}
+    {% if results.nextPageUrl %}
+        <a href="{{ results.nextPageUrl }}" class="lg:inline-block hidden opacity-10 hover:opacity-100 mx-1.5 ">{{ "successivo"|_ }}</a>
+    {% endif %}
+
+</div>

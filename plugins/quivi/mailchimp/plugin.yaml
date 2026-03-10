@@ -1,0 +1,6 @@
+plugin:
+    name: 'quivi.mailchimp::lang.plugin.name'
+    description: 'quivi.mailchimp::lang.plugin.description'
+    author: Quivi
+    icon: oc-icon-envelope
+    homepage: ''

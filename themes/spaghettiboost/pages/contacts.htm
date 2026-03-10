@@ -1,0 +1,49 @@
+url = "/contacts"
+layout = "default"
+title = "Contatti"
+
+[viewBag]
+activeMenu = "contacts"
+==
+<script>
+    document.body.classList.add("bg-white");
+</script>
+
+<div class="q_spaghetti-container lg:pt-0 pt-4 flex flex-col justify-between q_h-screen-header">
+
+    {# <div class="lg:block hidden fixed top-32 mix-blend-multiply z-[104]">
+        <img src="{{'assets/images/svg/sketch-05.svg'|theme}}" class="lg:hidden mx-auto sticky top-0" alt="svg cover">
+    </div> #}
+
+    <h1 class="uppercase lg:text-80 text-38 z-[1]">{{'contatti'|_}}</h1>
+
+    <img src="{{'assets/images/contatti/sketch_desktop.png'|theme}}" class="lg:block hidden fixed top-32 -mt-16 px-8 left-0 z-[999] pointer-events-none" alt="sketch desktop">
+    <img src="{{'assets/images/contatti/sketch_mobile.png'|theme}}" class="px-2.5 lg:hidden fixed top-36 w-full left-0 z-[1] max-w-xl mx-auto right-0 pointer-events-none" alt="sketch mobile">
+
+    <div class="mix-blend-difference text-white grid lg:grid-cols-12 lg:gap-y-0 gap-y-2.5 grid-cols-2 lg:text-18 text-13 w-full lg:pb-4 lg:z-[1000] z-[1] lg:justify-items-end">
+        
+        <div class="lg:col-span-3 mr-auto">
+            <span class="uppercase">{{'headquarters'|_}}</span> <br>
+            <span>Cottura Creativa s.r.l.</span><br>
+            <span>{{'Societa Benefit'|_}}</span><br>
+            <span>Via Cosimo del fante, 16</span><br>
+            <span>20122, Milano</span><br>
+        </div>
+
+        <div class="lg:col-span-3 lg:-mr-[175px]">
+            <span class="uppercase">{{'contatti'|_}}</span> <br>
+            <a href="mailto:info.collab@cotturacreativa.com" class="hover:underline" target="_blank">info.collab@cotturacreativa.com</a><br>
+        </div>
+
+        <div class="lg:col-span-3 lg:-mr-2.5">
+            <span class="uppercase">{{'seguici'|_}}</span> <br>
+            <a href="https://www.instagram.com/cotturacreativa/" class="hover:underline" target="_blank">Instagram</a> <br>
+            <a href="https://www.linkedin.com/company/cotturacreativa/" class="hover:underline" target="_blank">Linkedin</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="pb-[300px]"></div>

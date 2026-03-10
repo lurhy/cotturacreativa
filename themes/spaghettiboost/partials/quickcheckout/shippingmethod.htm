@@ -1,0 +1,77 @@
+<div class="border-t border-black pt-4" :class="[(step < 2 && storeStep < 2) && 'opacity-30', step == 2 && 'pb-8' ]">
+
+    <h3 class="text-34">{{'Metodo di spedizione'|_}}</h3>
+
+    <div x-show="step > 2 || (step != 2 && storeStep >= 2)" class="text-13">
+        <p x-text="user.shippingMethod"></p>
+        <div role="button" @click="handleStep(2);" class="uppercase underline lg:hover:opacity-30">{{'Modifica'|_}}</div>
+    </div>
+
+    {# Spedizione #}
+    <section class="mall-quick-checkout__collapsible-content" :class="(step != 2) ?  'pointer-events-none opacity-0 h-0 w-0 mt-4' : 'mt-6' ">
+        <div class="mall-quick-checkout__collapsible-inner">
+
+
+            <div class="max-w-xl">
+                {% for method in __SELF__.shippingMethods %}
+                    {% set isActiveMethod = cart.shipping_method.id == method.id %}
+                    <a href="javascript:;" 
+                        class="lg:text-20 text-13 mall-quick-checkout__toggle-option flex mb-2.5 border border-black p-2 rounded-[3px] {{ isActiveMethod ? 'mall-quick-checkout__toggle-option--active' : '' }}"
+                        data-request="onChangeShippingMethodSpaghetti"
+                        data-request-data="id: '{{ method.id }}'"
+                        data-request-success="$.publish('mall.cart.shippingMethodChanged', data)"
+                        {% if isActiveMethod %} x-init="user.shippingMethod = '{{ method.name }}'"{% endif %}  
+                    >
+                        <div class="mall-quick-checkout__toggle-option-selection flex items-center space-x-2">
+                            <span class="shrink-0 h-3 w-3 rounded-full border inline-block border-black {% if isActiveMethod %}bg-black{% endif %}"></span>
+                            <div class="mall-selection-indicator {{ isActiveMethod ? 'mall-selection-indicator--active' : '' }}"></div>
+                        </div>
+                        <div class="mall-quick-checkout__toggle-option-text flex w-full justify-between">
+                            <h4 class="mall-quick-checkout__toggle-option-name">{{ method.name|_ }}</h4>
+                            <div class="mall-quick-checkout__toggle-option-meta">
+                                {% if method.guaranteed_delivery_days|default(null) %}
+                                    <p>
+                                        {% set days = method.guaranteed_delivery_days %}
+                                        {{ 'offline.mall::frontend.shipping_method.guaranteed_delivery_days'|transchoice(days, {days: days}) }}
+                                    </p>
+                                {% endif %}
+                            </div>
+                            <div class="mall-quick-checkout__toggle-option-price">
+                                {#
+                                If a shipping method has rates, we only display the price once it is selected.
+                                This way we can re-use the TotalCalculator's logic and display the effective
+                                price the user has to pay including the special rates.
+                                #}
+                                {% if method.rates.count|default(0) > 0 %}
+                                    {{ isActiveMethod
+                                    ? (__SELF__.cart.totals.shippingTotal.totalPostTaxes|money )
+                                    : ( 'offline.mall::frontend.select_for_shipping_total'|trans ) }}
+                                {% else %}
+                                    {{ method.price().integer > 0
+                                    ? (method.price().string|raw)
+                                    : ('offline.mall::frontend.no_additional_charges'|trans) }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        {# {% if method.logo|default(null) %}
+                            <div class="mall-quick-checkout__toggle-option-logo">
+                                <img class="mall-quick-checkout__toggle-option-image"
+                                    src="{{ method.logo.thumb(75, 75) }}" alt=""/>
+                            </div>
+                        {% endif %} #}
+                    </a>
+                {% else %}
+                    <p>{{ 'offline.mall::frontend.no_shipping_method_available'|trans }} </p>
+                {% endfor %}
+
+                <div role="button" class="q_btn-black w-full text-center mt-6"
+                    @click="handleStep(3);">
+                    {{'Avanti'|_}}
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    
+</div>

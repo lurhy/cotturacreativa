@@ -1,0 +1,29 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+    category:
+        label: Categoria
+        modelClass: Quivi\Spaghettiboost\Models\Productcategory
+        scope: inCategories
+
+    created_at:
+        label: Data di creazione
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+
+    published:
+        label: Pubblicati
+        type: checkbox
+        conditions: published <> true
+
+    is_virtual:
+        label: Virtuali
+        type: checkbox
+        conditions: is_virtual = true
+
+    is_preorder:
+        label: Preorder
+        type: checkbox
+        conditions: spaghetti_is_preorder = true

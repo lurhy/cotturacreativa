@@ -1,0 +1,40 @@
+{# <div class="w-full">
+    <div class="space-y-4 pb-4">
+
+        <h3 class="uppercase">{{field.field_label}}{% if field.field_required == 1 %}<span class="text-custom-softRed">*</span>{% endif %}</h3>
+        <p class="text-13 ml-12">{{field.field_description}}</p>
+        
+    </div>
+    
+    <div class="w-auto grid grid-cols-checkbox gap-x-4 custom-checkbox space-y-4 ml-12">
+
+        {% for value in field.values %}
+            {% if value.value_code %}
+                {% set code=value.value_code|slug %}
+            {% else %}
+                {% set code=value.value_label|slug %}
+            {% endif %}
+        
+            <input 
+                class="hidden single-checkbox" 
+                type="radio" 
+                name="form{{form.id}}[{{ field.field_code }}]" 
+                id="{{ field.field_code |slug }}-{{ loop.index }}" 
+                value="{% if value.value_code %}{{ value.value_code }}{% else %}{{ value.value_label }}{% endif %}" 
+                {% if field.field_required == 1 %} required {% endif %} 
+            >
+
+            <label for="{{ field.field_code |slug }}-{{ loop.index }}" class="cursor-pointer uppercase rounded-full"></label>
+            <span class="uppercase ">{{ value.value_label }}</span>
+        {% endfor %}
+            <p class="text-13 text-custom-white bg-custom-softRed w-content text-white px-2 py-1 errorMessage hidden col-span-7" >Questo campo è obbligatorio</p>
+
+    </div>
+    {% if field.field_text %}
+    <div class="space-y-4 pb-4">
+        <p class="text-13 ml-12">{{field.field_text|raw}}</p>
+    </div>
+    {% endif %}
+    
+
+</div> #}

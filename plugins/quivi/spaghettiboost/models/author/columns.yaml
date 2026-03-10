@@ -1,0 +1,11 @@
+columns:
+    firstname:
+        label: Nome
+        type: text
+        searchable: true
+        sortable: true
+    lastname:
+        label: Cognome
+        type: text
+        searchable: true
+        sortable: true

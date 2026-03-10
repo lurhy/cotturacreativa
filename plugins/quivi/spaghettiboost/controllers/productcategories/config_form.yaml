@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Categoria
+
+# Model Form Field configuration
+form: $/quivi/spaghettiboost/models/productcategory/fields.yaml
+
+# Model Class name
+modelClass: Quivi\Spaghettiboost\Models\Productcategory
+
+# Default redirect location
+defaultRedirect: quivi/spaghettiboost/productcategories
+
+# Create page
+create:
+    title: backend::lang.form.create_title
+    redirect: quivi/spaghettiboost/productcategories/update/:id
+    redirectClose: quivi/spaghettiboost/productcategories
+
+# Update page
+update:
+    title: backend::lang.form.update_title
+    redirect: quivi/spaghettiboost/productcategories
+    redirectClose: quivi/spaghettiboost/productcategories
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

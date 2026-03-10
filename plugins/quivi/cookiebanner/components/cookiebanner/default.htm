@@ -1,0 +1,29 @@
+
+<div id="quivi-cookie-banner" data-cookies-policy-setted="{% if __SELF__.is_cookies_consent_setted == 1 %}1{% else %}0{% endif %}">
+
+    <div>
+
+        <h1>{{ 'Informativa Cookie Policy'|_ }}</h1>
+        
+        <p>
+            {{ 'Noi e terze parti selezionate utilizziamo cookie o tecnologie simili per finalità tecniche e, con il tuo consenso, anche per altre finalità come specificato nella'|_ }} <a href="/cookie-policy" class="hover:opacity-70 underline">cookie policy</a>.
+        </p>
+   
+        <hr>
+
+        <div>
+            <div class="grid">
+                <a data-request="onEnableAnalytics" data-request-success="quivi_cookiebanner_close(); location.reload();" class="bg-gray-200">{{ 'Accetta tutti'|_ }}</a>
+                <a data-request="onDisableAnalytics" data-request-success="quivi_cookiebanner_close(); location.reload();" class="border">{{ 'Rifiuta tutti'|_ }}</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+

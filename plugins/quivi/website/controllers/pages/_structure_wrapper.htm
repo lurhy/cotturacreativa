@@ -1,0 +1,53 @@
+<div class="">
+
+
+    <div class="flex-layout-row">
+
+            <div class="w-full m-r">
+
+                <input type="hidden" name="page_id" value="<?= $model->id; ?>">
+
+                <select id="partial_block_id" name="partial_block_id" class="form-control custom-select ">
+                    <?php
+                    if (isset($blocks)) {
+                        foreach ($blocks as $i => $block) {
+                            ?>
+                            <option value="<?= $block["id"]; ?>"><?= $block["info"]->name; ?></option>
+                            <?php
+                        }
+                    }
+                    ?>
+                </select>
+            </div>
+
+            <a
+                id="addBlockBtn"
+                class="btn btn-primary btn-lg">
+                Add Block
+            </a>
+
+    </div>
+
+    <div id="structure-blocks" class="w-full">
+        <?= $this->makePartial('structure_blocks', [
+            'blocks' => $model->blocks
+        ]); ?>
+    </div>
+
+
+</div>
+<script>
+
+
+    $('a#addBlockBtn').click(() => {
+        $('a#addBlockBtn').popup({
+            handler: 'onBlockAddPopup',
+            size: 'huge',
+            extraData: {
+                page_id: <?= $model->id; ?>,
+                partial_block_id: document.querySelector('#partial_block_id').value
+            }
+        })
+    });
+
+</script>

@@ -1,0 +1,17 @@
+<div class="mall-product grid lg:grid-cols-12 grid-cols-4 gap-x-2.5 lg:my-8 mb-8">
+    
+    <div class="mall-product__info lg:col-span-8 col-span-4">
+        {% partial __SELF__ ~ '::info' %}
+    </div>
+
+    <div class="mall-product__cart col-span-4">
+        {% partial __SELF__ ~ '::cart' %}
+    </div>
+
+</div>
+
+{% partial __SELF__ ~ '::scripts' %}
+
+{% if dataLayer|default(false) %}
+    {% partial __SELF__ ~ '::datalayer' %}
+{% endif %}

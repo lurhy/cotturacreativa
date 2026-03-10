@@ -1,0 +1,13 @@
+name: Brands
+modelClass: OFFLINE\Mall\Models\Brand
+form: $/quivi/spaghettiboost/models/brand/fields.yaml
+defaultRedirect: quivi/spaghettiboost/brands
+create:
+    title: 'offline.mall::lang.titles.brands.create'
+    redirect: 'quivi/spaghettiboost/brands/update/:id'
+    redirectClose: quivi/spaghettiboost/brands
+update:
+    title: 'offline.mall::lang.titles.brands.edit'
+    redirect: offline/mall/brands
+    redirectClose: quivi/spaghettiboost/brands
+preview: {  }

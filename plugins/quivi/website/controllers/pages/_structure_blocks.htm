@@ -1,0 +1,155 @@
+<div class="p-t-lg">
+
+
+<ol id="builder-blocks">
+<?php
+
+    if (isset($blocks)) {
+
+        $sorted_blocks = $blocks->sortBy('sort_order')->toArray();
+
+        if (count($sorted_blocks) > 0) {
+
+
+            foreach($sorted_blocks as $block) {
+                if (isset($block["info"])) {
+
+            ?>
+
+                <li class="card flex" data-block-id="<?= $block["id"]; ?>" data-block-name="<?= $block["info"]->name; ?>">
+                    <div class="m-r-md sort-handle">
+                        <i class="icon-ellipsis-v"></i>
+                    </div>
+                    <div class="">
+                        <h4><?= $block["description"]; ?></h4>
+                        <p>
+                            <strong><?= $block["info"]->name; ?></strong><?php
+
+                                if ($block["info"]->description && strlen($block["info"]->description) > 0) {
+
+                            ?> | <?php
+
+                                }
+
+                            ?><?= $block["info"]->description; ?>
+                        </p>
+                    </div>
+                    <div class="actions">
+
+                        <button class="btn btn-primary edit-block-btn"
+
+                                data-block-id="<?= $block["id"]; ?>"
+                                data-page-id="<?= $block["page_id"]; ?>"
+                                data-partial="<?= $block["partial"]; ?>"
+
+                                data-control="popup"
+                                data-handler="onBlockAddPopup"
+                                data-extra-data="page_id: <?= $block["page_id"]; ?>, block_id: <?= $block["id"]; ?>, partial_block_id: '<?= $block["partial"]; ?>'"
+                                data-size="huge"
+                        >Edit</button>
+
+                        <button class="btn btn-danger edit-block-btn" data-request="onDeleteBlock" data-request-confirm="Are you sure?" data-request-data="page_id: <?= $block["page_id"]; ?>, block_id: <?= $block["id"]; ?>">
+                            Delete
+                        </button>
+
+
+                    </div>
+
+                </li>
+
+            <?php
+
+                }
+            }
+
+        }
+
+    }
+?>
+</ol>
+</div>
+<script>
+
+    var sortables = $('#builder-blocks').sortable({
+        useAnimation: true,
+
+        handle: '.sort-handle'
+
+    })
+
+    function updateBlocks() {
+        var ids = [];
+        document.querySelectorAll('#builder-blocks li[data-block-id]').forEach(function (el) {
+            var id = el.getAttribute('data-block-id');
+            if (id) ids.push(id);
+        })
+
+        $.request('onSaveBlocksOrder', {
+            data : {
+                ids:ids
+            }
+        });
+
+    }
+
+</script>
+
+<style>
+
+    body.dragging, body.dragging * {
+        cursor: move !important
+    }
+    .dragged {
+        position: absolute; opacity: 0.5; z-index: 2000;
+    }
+
+    #builder-blocks {
+        list-style-type: none;
+        margin-left: 0;
+        padding-left: 0;
+    }
+
+    #builder-blocks li.placeholder {
+        position: relative;
+    }
+
+
+
+    .flex {
+        display: flex;
+        align-items: center;
+    }
+    .card {
+        background: #fff;
+        padding: 1rem;
+        margin-bottom:1rem;
+        border: 1px solid #ccc;
+
+    }
+
+    .card .actions {
+        margin-left: auto;
+    }
+
+    .sort-handle {
+        cursor: grabbing;
+        padding-left: 1rem;
+        padding-right: 0;
+    }
+
+    .block-aspect-columns {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .block-aspect-columns .column {
+        flex-grow: 1;
+        margin-right: 2rem;
+        margin-left: 2rem;
+
+    }
+
+
+
+
+</style>

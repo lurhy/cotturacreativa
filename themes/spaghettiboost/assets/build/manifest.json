@@ -1,0 +1,14 @@
+{
+  "themes/spaghettiboost/resources/main.css": {
+    "file": "main.css",
+    "src": "themes/spaghettiboost/resources/main.css"
+  },
+  "themes/spaghettiboost/resources/main.js": {
+    "css": [
+      "main.css"
+    ],
+    "file": "main.js",
+    "isEntry": true,
+    "src": "themes/spaghettiboost/resources/main.js"
+  }
+}

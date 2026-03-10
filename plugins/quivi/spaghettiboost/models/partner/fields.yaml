@@ -1,0 +1,42 @@
+fields:
+    name:
+        label: Nome
+        span: auto
+        type: text
+    slug:
+        label: Slug
+        span: auto
+        preset:
+            field: name
+            type: slug
+        type: text
+    logo:
+        label: Logo
+        mode: image
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        type: mediafinder
+    descr:
+        label: 'Testo descrittivo'
+        size: ''
+        span: auto
+        type: textarea
+    social:
+        label: Social
+        prompt: 'Aggiungi Social'
+        displayMode: accordion
+        span: full
+        type: repeater
+        form:
+            fields:
+                social_platform:
+                    label: Piattaforma
+                    showSearch: true
+                    span: auto
+                    type: text
+                social_url:
+                    label: URL
+                    span: auto
+                    type: text

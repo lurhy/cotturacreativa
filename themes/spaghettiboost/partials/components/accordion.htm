@@ -1,0 +1,41 @@
+{# <div class="{{classAccordion}}" x-data="Accordion(false, true);">
+
+    <div class="text-13 mb-1 flex justify-between w-full items-center lg:pb-0 pb-1.5" x-bind="click">
+        <span class="inline-block">{{title}}</span>
+        <div class="lg:hidden transition-transform duration-300" :class="initValue ? '' : 'rotate-180' ">
+            {% partial 'svg/accordion_icon.htm' %}
+        </div>
+    </div>
+
+    <div x-cloak x-collapse x-bind="content">
+        <p class="lg:pb-3 pb-1.5">{{description}}</p>
+    </div>
+
+    <hr class="border-b-1 border-black lg:pt-3 pt-1.5 lg:hidden">
+
+</div> #}
+
+<div class="{{classAccordion}}">
+
+    <input type="radio" name="{{name}}" id="{{name}}-{{index}}" class="hidden" data-accordion-input>
+
+    <label for="{{name}}-{{index}}">
+
+        <div class="text-13 mb-1 flex justify-between w-full items-center lg:pb-0 pb-0.5">
+            {% if title %}<span class="inline-block">{{title}}</span>{% endif %}
+            <div class="lg:hidden" data-accordion-icon>
+                {% partial 'svg/accordion_icon.htm' %}
+            </div>
+        </div>
+
+        <div data-accordion-content>
+            <div class="overflow-hidden">
+                <p class="lg:pb-3 pb-1.5">{{description}}</p>
+            </div>
+        </div>
+
+        <hr class="border-b-1 border-black lg:pt-3 pt-1.5 lg:hidden">
+
+    </label>
+
+</div>

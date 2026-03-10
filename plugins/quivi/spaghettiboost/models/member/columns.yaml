@@ -1,0 +1,23 @@
+columns:
+    firstname:
+        label: Nome
+        type: text
+        searchable: true
+    lastname:
+        label: Cognome
+        type: text
+        searchable: true
+    highlight:
+        label: Evidenza
+        sortable: true
+        type: switch
+    created_at:
+        label: 'Creazione'
+        type: datetime
+        format: 'd/m/Y H:i'
+        sortable: true
+    updated_at:
+        label: 'Ultimo aggiornamento'
+        type: datetime
+        format: 'd/m/Y H:i'
+        sortable: true

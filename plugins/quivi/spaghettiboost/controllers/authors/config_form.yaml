@@ -1,0 +1,10 @@
+name: Autore
+form: $/quivi/spaghettiboost/models/author/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Author
+defaultRedirect: quivi/spaghettiboost/authors
+create:
+    redirect: 'quivi/spaghettiboost/authors/update/:id'
+    redirectClose: quivi/spaghettiboost/authors
+update:
+    redirect: quivi/spaghettiboost/authors
+    redirectClose: quivi/spaghettiboost/authors

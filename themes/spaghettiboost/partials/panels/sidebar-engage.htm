@@ -1,0 +1,30 @@
+[spaghetti_settings]
+==
+
+{% if engage_bar and not call_panel %}
+    {% if viewBag.activeMenu in ['homepage', 'artists', 'join-us'] %}
+        {% if viewBag.activeMenu in engage_bar.engage_bar_pages %}
+            <div x-data="BannerCall()" class="w-full z-[101] lg:text-18 text-13 pointer-events-auto fixed bottom-0">
+                <div class="bg-c-green w-full lg:h-[50px] h-[35px] flex items-center overflow-hidden" x-show="isOpen">
+                    <div class="q_spaghetti-container w-full">
+                        <div class="flex lg:justify-between justify-center">
+                            <a href="{{ engage_bar.engage_bar_link }}">
+                                <div class="hidden lg:flex lg:space-x-12 space-x-4">
+                                    <h3 class="flex-auto w-max uppercase">{{ engage_bar.engage_bar_title|_ }}</h3>
+                                    <div class="flex space-x-4">
+                                        <h4 class="lg:whitespace-normal whitespace-nowrap">{{ engage_bar.engage_bar_subtitle|_ }}</h4>
+                                        {% partial 'svg/right-arrow.htm' class="-mt-1 lg:inline-block hidden" %}
+                                    </div>
+                                </div>
+                                <div class="lg:hidden">
+                                    <h3 class="uppercase">{{ 'Entra nella community'|_ }}</h3>
+                                </div>
+                            </a>
+                            <button class="text-13 lg:block hidden capitalize" x-bind="button">{{ 'chiudi'|_ }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+{% endif %}

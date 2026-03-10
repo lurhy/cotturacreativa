@@ -1,0 +1,10 @@
+name: Materiale
+form: $/quivi/spaghettiboost/models/material/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Material
+defaultRedirect: quivi/spaghettiboost/materials
+create:
+    redirect: 'quivi/spaghettiboost/materials/update/:id'
+    redirectClose: quivi/spaghettiboost/materials
+update:
+    redirect: quivi/spaghettiboost/materials
+    redirectClose: quivi/spaghettiboost/materials

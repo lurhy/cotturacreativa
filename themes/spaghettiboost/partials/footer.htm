@@ -1,0 +1,96 @@
+<footer class="bg-c-green text-13 z-[102] relative {{classFooter}}">
+
+    <div class="q_spaghetti-container lg:py-2.5 py-4">
+
+        <div class="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:gap-y-0 gap-y-4 flex flex-wrap lg:mb-40 mb-6">
+                
+            <div class="lg:col-span-4 order-1">
+                <p>{{"Cottura Creativa è un’art e media factory che facilita sinergie tra artisti e nuove committenze mediante l’attivazione di collaborazioni valoriali. La nostra missione è rendere l’arte accessibile a tutti."|_ }}</p>
+            </div>
+
+            <div class="lg:col-span-3 lg:col-start-6 lg:order-2 order-4 lg:mt-0 mt-40">    
+
+                {# Rivenditore verificato Mobile #}
+                {% if enable_artsy %}
+                    <div class="space-x-3 lg:hidden flex lg:pb-0 pb-4">
+                        <svg id="Livello_1" width="60" height="60" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1795 1797">
+                            <path d="M0-.1v1797.3h1795V-.1H0ZM129.5,130.5h1536v1536h-272.5v-351.7h-128.4v351.7H129.5V130.5h0ZM581.7,315.2l-263.9,680.2h136.5l71.3-191.4h255.8l70.2,191.4h136.5l-263.9-680.2h-142.5ZM647.4,452.6l86.6,236.5h-174.3l87.7-236.5h0Z"/>
+                          </svg>
+                        <span class="mt-auto">{{'Rivenditore'|_}}<br>{{'verificato'|_}}</span>               
+                    </div>
+                {% endif %}
+
+               <a href="mailto:info.collab@cotturacreativa.com" target="_blank">{{'Stage e esperienze lavorative: inviaci il tuo portfolio, CV e una breve lettera di presentazione a'|_}} <span class="hover:underline">info.collab@cotturacreativa.com</span></a>
+            </div>
+
+            <div class="lg:col-span-2 space-y-4 order-3 lg:w-full w-1/2">
+                <div>
+                    <a href="{{ 'calls/calls'|page }}" class="hover:underline">{{ 'Call per artisti'|_ }}</a> <br>
+                    <a href="{{ 'join-us'|page }}" class="hover:underline">{{ 'Join us'|_ }}</a>
+                </div>
+                <div>
+                    <span>{{'Seguici su'|_ }}:</span><br>
+                    <a href="https://www.linkedin.com/company/cotturacreativa/" target="_blank" class="hover:underline">Linkedin</a> <br>
+                    <a href="https://www.instagram.com/cotturacreativa/" target="_blank" class="hover:underline">Instagram</a><br>
+                    <a href="https://www.youtube.com/@cotturacreativa" target="_blank" class="hover:underline">Youtube</a><br>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 lg:flex lg:items-start lg:justify-end lg:order-4 order-2 lg:w-full w-1/2 lg:pr-0 pr-4">
+                <button @click="Alpine.store('StoreGlobal').showNewsletterBanner = true" class="c-circle-black hover:underline lg:text-end text-start">{{ 'Iscriviti alla newsletter'|_ }}</button>
+            </div>
+
+        </div>
+
+        <div class="lg:grid lg:grid-cols-12 lg:gap-12">
+
+            <div class="lg:col-span-5 grid lg:grid-cols-1 grid-cols-2 lg:gap-0 gap-6 lg:mb-0 mb-6 relative">
+                <div>
+                    <span>Cottura Creativa s.r.l.</span><br>
+                    <span>{{'Societa Benefit'|_}}</span><br>
+                    <a href="mailto:info.collab@cotturacreativa.com" target="_blank" class="lg:hidden hover:underline lg:break-all">info.collab@cotturacreativa.com</a>
+                </div>
+                <div>
+                    <span>Via Cosimo del fante, 16</span><br>
+                    <span>20122, Milano</span><br>
+                    <a href="mailto:info.collab@cotturacreativa.com" target="_blank" class="lg:block hidden hover:underline lg:break-all">info.collab@cotturacreativa.com</a>
+                </div>
+                {% if enable_artsy %}
+                <div class="absolute bottom-0 right-0 space-x-3 pr-10 lg:flex hidden">
+                    <svg id="Livello_1" width="60" height="60" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1795 1797">
+                      <path d="M0-.1v1797.3h1795V-.1H0ZM129.5,130.5h1536v1536h-272.5v-351.7h-128.4v351.7H129.5V130.5h0ZM581.7,315.2l-263.9,680.2h136.5l71.3-191.4h255.8l70.2,191.4h136.5l-263.9-680.2h-142.5ZM647.4,452.6l86.6,236.5h-174.3l87.7-236.5h0Z"/>
+                    </svg>
+                    <span class="mt-auto">{{'Rivenditore'|_}}<br>{{'verificato'|_}}</span>               
+                </div> 
+                {% endif %}
+            </div>
+           
+            <a href="https://parco.studio/" target="_blank" class="place-content-end lg:col-span-3 hover:underline lg:block hidden">{{ 'Credits'|_ }}</a>
+            
+            <a href="{{'termini-e-condizioni'|page}}" class="place-content-end lg:col-span-2 hover:underline lg:block hidden">{{'Termini e condizioni'|_}}</a>
+            
+            <span class="lg:col-span-2 items-end justify-end lg:flex hidden">
+                <a href="{{'privacy-policy'|page}}" class="hover:underline">Privacy</a>
+                &nbsp;&&nbsp;
+                <a href="{{'cookie-policy'|page}}" class="hover:underline">Cookie policy</a>
+            </span>
+
+            <div class="lg:hidden grid grid-cols-2 gap-6">
+                <div>
+                    <a href="https://parco.studio/" target="_blank">{{ 'Credits'|_ }}</a><br>
+                    © Cottura Creativa {{now|date('Y')}}
+                </div>
+    
+                <div>
+                    <a href="{{'termini-e-condizioni'|page}}" class=" hover:underline">{{'Termini e condizioni'|_}}</a><br>
+                    <a href="{{'privacy-policy'|page}}" class="hover:underline">Privacy</a>
+                    &nbsp;&&nbsp;
+                    <a href="{{'cookie-policy'|page}}" class="hover:underline">Cookie policy</a>
+                </div>
+    
+            </div>
+        </div>
+
+    </div>
+    
+</footer>

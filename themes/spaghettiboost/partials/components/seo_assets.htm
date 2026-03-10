@@ -1,0 +1,80 @@
+{% put meta_title %}
+    {% if entry.spaghetti_meta_title %}
+        {{ entry.spaghetti_meta_title }} | 
+    {% elseif entry.title or entry.nickname %}
+        {{ entry.title }}{{ entry.nickname }} | Cottura Creativa
+    {% elseif default_meta_title %}
+        {{ default_meta_title }}
+    {% else %}
+        Cottura Creativa
+    {% endif %}
+{% endput %}
+
+{% put og_meta_title %}
+    {% if entry.spaghetti_meta_title %}
+        {{ entry.spaghetti_meta_title }} | 
+    {% elseif entry.title or entry.nickname %}
+        {{ entry.title }}{{ entry.nickname }} | Cottura Creativa
+    {% elseif default_meta_title %}
+        {{ default_meta_title }}
+    {% else %}
+        Cottura Creativa
+    {% endif %}
+{% endput %}
+
+{% put twitter_meta_title %}
+    {% if entry.spaghetti_meta_title %}
+        {{ entry.spaghetti_meta_title }} | 
+    {% elseif entry.title or entry.nickname %}
+        {{ entry.title }}{{ entry.nickname }} | Cottura Creativa
+    {% elseif default_meta_title %}
+        {{ default_meta_title }}
+    {% else %}
+        Cottura Creativa
+    {% endif %}
+{% endput %}
+
+{% put meta_description %}
+    {% if entry.spaghetti_meta_description %}
+        {{ entry.spaghetti_meta_description }}
+    {% else %}
+        {{ default_meta_description }}
+    {% endif %}
+{% endput %}
+{% put og_meta_description %}
+    {% if entry.spaghetti_meta_description %}
+        {{ entry.spaghetti_meta_description }}
+    {% else %}
+        {{ default_meta_description }}
+    {% endif %}
+{% endput %}
+{% put twitter_meta_description %}
+    {% if entry.spaghetti_meta_description %}
+        {{ entry.spaghetti_meta_description }}
+    {% else %}
+        {{ default_meta_description }}
+    {% endif %}
+{% endput %}
+
+{% put meta_keywords %}
+    {% if entry.spaghetti_keywords %}
+        {{ entry.spaghetti_keywords }}
+    {% else %}
+        {{ default_keywords }}
+    {% endif %}
+{% endput %}
+
+{% put meta_cover %}
+    {% if entry.seo_cover.path %}
+        {{ entry.seo_cover.path }}
+    {% else %}
+        {{ seo_cover_placeholder_path }}
+    {% endif %}
+{% endput %}
+{% put twitter_meta_cover %}
+    {% if entry.seo_cover.path %}
+            {{ entry.seo_cover.path }}
+    {% else %}
+        {{ seo_cover_placeholder_path }}
+    {% endif %}
+{% endput %}

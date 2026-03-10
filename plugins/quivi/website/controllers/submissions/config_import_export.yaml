@@ -1,0 +1,8 @@
+# ===================================
+#  Import/Export Behavior Config
+# ===================================
+
+import:
+    title: "Importa sottoscrizioni"
+    modelClass: Quivi\Website\Models\SubmissionImport
+    list: $/quivi/website/models/submission/columns-import.yaml

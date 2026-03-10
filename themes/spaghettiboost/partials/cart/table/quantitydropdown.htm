@@ -1,0 +1,22 @@
+<div x-data="{q: '{{product.quantity}}'}">
+
+    {# <select class="mall-selectbox-sm js-mall-quantity" data-id="{{ product.hashId }}" name="quantity" x-model="q" x-ref="select_{{ product.hashId }}">
+        {% set min = product.data.quantity_min|default(__SELF__.defaultMinQuantity) %}
+        {% set max = product.data.quantity_max|default(__SELF__.defaultMaxQuantity) %}
+        {% for i in range(min, max) %}
+            <option value="{{ i }}" {{ i == product.quantity ? 'selected="selected"' : '' }}>{{ i }}</option>
+        {% endfor %}
+    </select> #}
+    <template x-if="q == 1">
+        <a href="javascript:;" class="js-mall-remove-product" data-id="{{ product.hashId }}">-</a>
+    </template>
+    <template x-if="q != 1">
+        <button @click="q = q - (q > 0)"; class="js-mall-quantity" :value="q" data-id="{{ product.hashId }}"><span class="text-18 font-sans">-</span></button>
+    </template>
+    <input name="quantity" class="bg-transparent w-8 !appearance-none text-center" type="number" min="{{min}}" max="{{max}}" x-model="q" />
+    <button @click="q = parseInt(q) + 1;" class="js-mall-quantity" :value="q" data-id="{{ product.hashId }}"><span class="text-18 font-sans">+</span></button>
+
+</div>
+
+{# <a x-show="q == 1" x-cloak href="javascript:;" class="js-mall-remove-product" data-id="{{ product.hashId }}">-</a>
+<button x-show="q != 1" x-cloak  @click="q = q - (q > 0)"; class="js-mall-quantity" :value="q" data-id="{{ product.hashId }}"><span class="text-18 font-sans">-</span></button> #}

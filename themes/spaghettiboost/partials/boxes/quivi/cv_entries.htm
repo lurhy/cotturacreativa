@@ -1,0 +1,8 @@
+<ol>
+    {% for cv_entry in box.cv_entries %}
+        <li>
+        <strong>{{ cv_entry.date_from|date('Y-m') }} - {{ cv_entry.date_to|date('Y-m') }}</strong>
+            <p>{{ cv_entry.content }}</p>
+        </li>
+    {% endfor %}
+</ol>

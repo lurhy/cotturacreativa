@@ -1,0 +1,10 @@
+fields:
+    name:
+        label: Text
+        span: full
+        type: text
+    products:
+        label: 'Prodotti'
+        span: full
+        path: '$/quivi/spaghettiboost/controllers/materials/_products.yaml'
+        type: partial

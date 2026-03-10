@@ -1,0 +1,20 @@
+fields:
+    name:
+        label: Nome
+        span: auto
+        type: text
+    slug:
+        label: Slug
+        span: auto
+        preset:
+            field: name
+            type: slug
+        type: text
+    # posts: # TODO - RISOLVERE PROBLEMA SE NON ASSOCIATO A NESSUN POST
+    #     label: 'Categoria aggiunto ai seguenti articoli:'
+    #     span: full
+    #     context:
+    #         - update
+    #         - preview
+    #     path: ~/plugins/quivi/spaghettiboost/models/postcategory/_posts.htm
+    #     type: partial 

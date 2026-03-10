@@ -1,0 +1,165 @@
+fields:
+    published:
+        label: Pubblica
+        span: auto
+        type: switch
+    highlight:
+        label: 'In evidenza'
+        span: auto
+        type: switch
+    _draft:
+        label: ''
+        span: full
+        context:
+            - update
+            - preview
+        path: ~/plugins/quivi/spaghettiboost/models/post/_draft.htm
+        type: partial
+    title:
+        label: Titolo
+        span: auto
+        type: text
+    subtitle:
+        label: Sottotitolo
+        span: auto
+        type: text
+    publish_date:
+        label: 'Data di pubblicazione'
+        span: auto
+        comment: "Se valorizzato, l'articolo verrà pubblicato solo la data corrente è conseguente a quella indicata"
+        type: datepicker
+        mode: datetime
+        
+tabs:
+    icons:
+        Hero: icon-image
+        Contenuto: icon-cube
+        Filters: icon-filter
+        Seo: icon-bar-chart
+        Info: icon-info
+
+    fields:
+        cover:
+            label: 'Immagine di copertina'
+            comment: "L'immagine di copertina della pagina dell'articolo"
+            span: auto
+            mode: image
+            type: fileupload
+            tab: Hero
+        thumbnail:
+            label: 'Immagine lista articoli'
+            comment: "L'immagine che viene mostrata nella lista degli articoli"
+            span: auto
+            mode: image
+            type: fileupload
+            tab: Hero
+        iframe:
+            label: Video
+            type: textarea
+            comment: "Inserisci qui il codice iframe del video. Sostituirà l''immagine di cover"
+            size: tiny
+            span: auto
+            tab: Hero
+        spreaker:
+            label: 'Spreaker Embed'
+            span: auto
+            type: text
+            comment: "Inserisci qui il codice ID del video"
+            tab: Hero
+        boxes_contents:
+            label: ''
+            span: adaptive
+            type: boxes
+            size: huge
+            tab: Contenuto
+            partialContexts:
+                - post
+            context:
+                - update
+                - preview
+        boxes_contents_hint:
+            label: 'Completare la creazione per poter aggiungere del contenuto'
+            span: full
+            tab: Contenuto
+            context:
+                - create
+            type: hint
+        categories:
+            label: Categorie
+            mode: relation
+            separator: comma
+            customTags: true
+            useKey: false
+            span: auto
+            type: taglist
+            tab: Filters
+        tags:
+            label: Tags
+            mode: relation
+            separator: comma
+            customTags: true
+            useKey: false
+            span: auto
+            type: taglist
+            tab: Filters
+        medias:
+            label: Media
+            nameFrom: name
+            descriptionFrom: description
+            span: auto
+            type: relation
+            tab: Filters
+        partners:
+            label: Partner
+            nameFrom: name
+            descriptionFrom: description
+            span: auto
+            type: relation
+            tab: Filters
+        author:
+            label: Autore
+            nameFrom: fullname
+            placeholder: '== selezionare autore =='
+            span: auto
+            type: relation
+            tab: Filters
+        
+        spaghetti_meta_title:
+            label: 'Meta title'
+            span: auto
+            type: text
+            tab: Seo
+        spaghetti_meta_description:
+            label: 'Meta description'
+            span: auto
+            type: textarea
+            tab: Seo
+        spaghetti_keywords:
+            label: 'Keywords'
+            span: auto
+            type: textarea
+            tab: Seo
+        seo_cover:
+            label: 'Cover'
+            span: auto
+            type: fileupload
+            tab: Seo
+            
+        slug:
+            label: Slug
+            span: auto
+            preset:
+                field: title
+                type: slug
+            type: text
+            tab: Info
+        created_at:
+            label: 'Data di creazione'
+            mode: datetime
+            span: auto
+            disabled: true
+            context:
+                - update
+                - preview
+            type: datepicker
+            tab: Info

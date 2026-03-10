@@ -1,0 +1,21 @@
+<section class="q_spaghetti-container pt-5 lg:pb-[110px] pb-[140px]">
+
+    <h3 class="lg:text-34 text-26 pb-5">{{ 'Scopri altri artisti '|_ }}</h3>
+    
+    <div class="grid lg:grid-cols-4 grid-cols-2 lg:gap-x-4 gap-x-2 lg:gap-y-0 gap-y-5">
+        {% for artist in related_artists_products %}
+            <a href="{{ 'artists/focus-artist'|page({ artist_slug: artist.slug }) }}" class="text-13 lg:capitalize uppercase block relative">
+                {% if artist.cover.path %}
+                    <img src="{{ artist.hovercover.path }}" alt="{{ artist.firstname }}" class="hover:opacity-70 duration-200 w-full aspect-[4/5] object-cover">
+                {% else %}
+                    <div class="bg-c-green flex justify-center items-center lg:text-26 uppercase text-center w-full aspect-[4/5]">
+                        {{ artist.firstname }}<br>{{ artist.lastname }}
+                    </div>
+                {% endif %}
+                <p class="text-13 mt-2 block">{{ artist.firstname }}&nbsp;{{ artist.lastname }}</p>
+            </a>    
+        {% endfor %}
+    </div>
+
+</section>
+

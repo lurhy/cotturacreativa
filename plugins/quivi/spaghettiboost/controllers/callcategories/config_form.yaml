@@ -1,0 +1,10 @@
+name: Categoria call
+form: $/quivi/spaghettiboost/models/callcategory/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Callcategory
+defaultRedirect: quivi/spaghettiboost/callcategories
+create:
+    redirect: 'quivi/spaghettiboost/callcategories/update/:id'
+    redirectClose: quivi/spaghettiboost/callcategories
+update:
+    redirect: quivi/spaghettiboost/callcategories
+    redirectClose: quivi/spaghettiboost/callcategories

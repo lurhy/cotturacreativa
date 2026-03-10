@@ -1,0 +1,71 @@
+{% set url = (productPage|page({ slug: product.data.slug, variant: product.variant.hashId|default(null) })) %}
+{% set image = product.variant|default(null) ? product.variant.image : product.data.image %}
+
+{% set mall_product = product %} {# BACKUP #}
+{% set spaghetti_product = spaghetti_utils.retriveSpaghettiProduct(product.product.id) %}
+
+<div class=" flex w-full relative border-b border-black py-3">
+
+    <div class="w-[85px]">
+        {% if image|default(null) %}
+            <a href="{{ url }}">
+                <img class="h-[80px] w-auto object-contain pr-2" src="{{ image.thumb(100, null) }}" alt=""/>
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="flex-1 flex flex-col justify-between lg:text-18 text-13">
+        <div class="flex justify-between">
+            <a href="{{ url }}">{{ spaghetti_product.name|default(spaghetti_product.name) }}</a>
+            <a href="javascript:;" class="js-mall-remove-product" data-id="{{ product.hashId }}">x</a>
+        </div>
+
+            {# {% if product.variant %}
+                <span class="text-muted">
+                    {{ product.variant.properties_description|raw }}
+                </span>
+            {% endif %}
+
+            {% if product.custom_field_values %}
+                <span class="text-muted">
+                    {{ product.custom_field_value_description|raw }}
+                </span>
+            {% endif %} #}
+
+
+        <div class="flex justify-between w-full">
+
+            <div class="block" class="text-right">
+                {% partial 'cart::table/quantitydropdown' product=product %}
+            </div>
+
+            <div class="flex items-center">
+                {{ product.price()|raw }}
+                {# {% if product.service_options.count|default(0) > 0 %}
+                    <div class="mall-cart__price-additions">
+                        + {{ product.servicePostTaxes|money }}
+                    </div>
+                {% endif %} #}
+            </div>
+
+            {# <div class="hidden" class="text-right">
+                {{ product.totalPostTaxes|money }}
+            </div> #}
+
+        </div>
+    </div>
+</div>
+
+
+{% for option in product.service_options %}
+    <div class="mall-cart__services {{ loop.first ? 'mall-cart__services--first' }} {{ loop.last ? 'mall-cart__services--last' }}">
+        <div class="block"></div>
+        <div class="block" colspan="2">
+            {{ option.name }}
+        </div>
+        <div class="block" class="text-right">
+            {{ option.price().integer|money }}
+        </div>
+        <div class="block"></div>
+    </div>
+{% endfor %}

@@ -1,0 +1,64 @@
+columns:
+    user_defined_id:
+        label: 'ID Prodotto'
+        type: text
+        hidden: true
+        searchable: true
+        sortable: true
+    spaghetti_sort_order:
+        label: Ordine
+        type: text
+        sortable: true
+        width: 20px
+    name:
+        label: 'Nome'
+        type: text
+        searchable: true
+        sortable: true
+    description:
+        label: 'Descrizione'
+        searchable: true
+        sortable: true
+        invisible: true
+    published:
+        label: 'Pubblicato'
+        type: partial
+        path: $/offline/mall/models/product/_published.htm
+        sortable: true
+    artists:
+        label: 'Artisti'
+        type: summary
+        relation: artists
+        select: nickname
+
+    # is_virtual:
+    #     label: 'Virtuale'
+    #     type: switch
+    #     sortable: true
+    
+    category:
+        label: 'Categoria'
+        relation: categories
+        type: partial
+        path: $/quivi/spaghettiboost/models/product/_category.htm
+        select: name
+        sortable: true
+        searchable: true
+    price:
+        label: 'Prezzo'
+        type: partial
+        path: $/offline/mall/models/product/_price.htm
+        searchable: false
+        sortable: false
+        align: right
+    stock:
+        label: 'Stock'
+        type: number
+        invisible: true
+    # price_includes_tax:
+    #     label: 'Tasse'
+    #     type: partial
+    #     path: $/offline/mall/models/product/_taxable.htm
+    #     sortable: true
+    #     invisible: true
+

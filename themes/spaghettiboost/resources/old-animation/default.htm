@@ -1,0 +1,99 @@
+[sitePicker]
+
+[viewBag]
+
+[mallDependencies]
+
+[spaghetti_cart cart]
+showDiscountApplier = 1
+showTaxes = 1
+
+[session]
+security = "all"
+
+[staticPage]
+useContent = 1
+default = 0
+
+[currencyPicker]
+
+[localePicker]
+forceUrl = 1
+
+[enhancedEcommerceAnalytics]
+==
+
+<!DOCTYPE html>
+<html lang="it">
+
+    <head>
+
+        <meta name="ajax-request-update" content="{ flash-messages: true }" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="{{'assets/fonts/Antique-Legacy-Medium/fonts.css'|theme}}">
+        <link href="{{ 'assets/build/main.css'|theme }}" rel="stylesheet">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{'assets/favicon/apple-touch-icon.png'|theme}}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{'assets/favicon/favicon-32x32.png'|theme}}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{'assets/favicon/favicon-16x16.png'|theme}}">
+        <link rel="manifest" href="{{'assets/favicon/site.webmanifest'|theme}}">
+        <meta name="msapplication-TileColor" content="#da532c">
+        <meta name="theme-color" content="#ffffff">
+
+        {% styles %}
+        <title>{% placeholder page_title default %}{{ this.page.title }}{% endplaceholder %}{% placeholder page_title_suffix default %} | COTTURA CREATIVA {% endplaceholder %}</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        
+        {% component 'enhancedEcommerceAnalytics' %}
+        {% component 'mallDependencies' %}
+
+    </head>
+
+    <body id="{{viewBag.activeMenu}}" x-data :class="$store.StoreGlobal.isFilterOpen && 'h-full overflow-hidden' || $store.StoreGlobal.openCart && 'h-full overflow-hidden' || $store.StoreGlobal.openTicketRequest && 'h-full overflow-hidden'">
+
+        <main class="transition-transform duration-300" 
+            :class="$store.StoreGlobal.isFilterOpen && 'translate-x-[530px]' || $store.StoreGlobal.openCart && '-translate-x-[530px]' || $store.StoreGlobal.openTicketRequest && '-translate-x-[530px]' ">
+
+            {% placeholder header default %}{% partial 'header' classHeader="!pb-0" classHeaderLogo="!max-w-[130px] !p-0" %}{% endplaceholder %}
+
+            <div class="transition-opacity duration-300 opacity-0" x-init="window.addEventListener('load', ()=>{ $el.classList.remove('opacity-0') })">
+                {% placeholder panels default %}{% endplaceholder %}
+                {% placeholder page default %}{% page %}{% endplaceholder %}
+                {% placeholder footer default %}{% partial 'footer' %}{% endplaceholder %}
+            </div>
+
+            <div class="fixed top-0 right-0 w-full h-full bg-black bg-opacity-10 z-[103]" x-show="$store.StoreGlobal.openCart" @click="$store.StoreGlobal.openCart = !$store.StoreGlobal.openCart" x-cloak></div>
+            <div class="fixed top-0 right-0 w-full h-full bg-black bg-opacity-10 z-[103]" x-show="$store.StoreGlobal.isFilterOpen" @click="$store.StoreGlobal.isFilterOpen = !$store.StoreGlobal.isFilterOpen" x-cloak></div>
+            <div class="fixed top-0 right-0 w-full h-full bg-black bg-opacity-10 z-[103]" x-show="$store.StoreGlobal.openTicketRequest" @click="$store.StoreGlobal.openTicketRequest = !$store.StoreGlobal.openTicketRequest" x-cloak></div>
+
+            {% partial 'pages/shop/cart' %}
+
+        </main>
+
+        {% placeholder cursor default %}{% partial 'cursor' %}{% endplaceholder %}
+
+        {% framework extras %}
+        {% scripts %}
+        <script defer src="{{ 'assets/build/main.js'|theme }}"></script>
+
+        <!-- Meta Pixel Code -->
+        <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '766854012178539');
+        fbq('track', 'PageView');
+        </script>
+        <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=766854012178539&ev=PageView&noscript=1"
+        /></noscript>
+        <!-- End Meta Pixel Code -->
+
+    </body>
+
+</html>

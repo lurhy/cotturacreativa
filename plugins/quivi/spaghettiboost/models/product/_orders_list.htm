@@ -1,0 +1,36 @@
+
+<?php
+    //use \Backend;
+    $link = Backend::url('offline/mall/orders/show/');
+?>
+
+<?php if (count($model->orders) > 0): ?>
+
+    <div class="control-list">
+        <table class="table data" data-control="rowlink">
+            <thead>
+                <tr>
+                    <th class="sort-desc"><a href="#">Ordine</a></th>
+                    <th class="sort-desc"><a href="#">Data Creazione</a></th>
+                    <th class="sort-desc"><a href="#">Cliente</a></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($model->orders as $order): ?>
+                    <?php 
+                        $firstname = $order->customer->firstname ?? 'Nome non disponibile';
+                        $lastname = $order->customer->lastname ?? 'Cognome non disponibile';
+                        $customerName = trim($firstname . ' ' . $lastname);
+                        $createdAt = $order->created_at ? $order->created_at->format('d M Y') : 'Data non disponibile';
+                    ?>
+                    <tr>
+                        <td><a href="<?php echo $link . '/' . $order->id; ?>">#<?php echo $order->id; ?></a></td>
+                        <td><?php echo $createdAt; ?></td>
+                        <td><?php echo htmlspecialchars($customerName); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+
+<?php endif; ?>

@@ -1,0 +1,14 @@
+subject = "Richiesta preventivo"
+description = "Send email when someone request quotation's product"
+layout = "default"
+==
+
+<p>Nuova richiesta preventivo</p>
+<p>MITTENTE
+    <br><a href="mailto:{{ ticket.email }}">{{ ticket.email }}</a></p>
+<p>PRODOTTO
+    <br><a href="{{ product_backend_url }}" target="_blank">{{ product.name }}</p>
+
+<p>MESSAGGIO
+    <br>{{ ticket.content }}</p>
+<br>

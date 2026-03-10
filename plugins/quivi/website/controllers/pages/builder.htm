@@ -1,0 +1,66 @@
+<div class="main-wrapper flex-layout-row flex">
+
+
+
+    <div class="w-full">1</div>
+    <div class="w-md bg-p">
+        <?php
+            foreach ($blocks as $i=>$block) {
+        ?>
+
+         <div class="card">
+             <?= $block["info"]->name; ?>
+             <a
+                 data-control="popup"
+                 data-handler="onLoadBlock"
+                 data-size="large"
+                 data-extra-data="slug: '<?= $block["id"]; ?>'"
+                 class="btn btn-primary btn-lg">
+                 Launch Ajax Form
+             </a>
+
+         </div>
+
+        <?php
+            }
+        ?>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+<?php
+    foreach ($models as $i=>$model) {
+?>
+
+    <div>
+
+        <?= Form::open() ?>
+        <h2><?= $model; ?></h2>
+        <?= $widgets[$i]->render() ?>
+
+
+
+
+        <button data-request="onUpdate" class="btn btn-primary">
+            Write to log
+        </button>
+        <?= Form::close() ?>
+
+    </div>
+
+<?php
+    }
+?>
+
+
+
+
+
+

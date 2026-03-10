@@ -1,0 +1,84 @@
+{# <input class="js-mall-toggle-guest-signup hidden" type="checkbox" name="as_guest" value="1" checked="checked"> #}
+
+<div class="mall-quick-checkout__address pt-10 ">
+
+    {# Step.0 - Le mie informazioni #}
+    <div class="space-y-6 max-w-xl">
+
+        <h3 class="text-34">{{'Le mie informazioni'|_}}</h3>
+
+        <div x-show="step > 0 || (step != 0 && storeStep >= 0)" class="text-13" :class="step > 0 && '!mt-0' ">
+            <div>
+                <div>
+                    <span x-text="user.name"></span>&nbsp;<span x-text="user.surname"></span>
+                </div>
+                <span x-text="user.email"></span>
+                <div class="uppercase underline lg:hover:opacity-30" @click="handleStep(0);">{{'Modifica'|_}}</div>
+            </div>
+        </div>
+
+        <div class="space-y-2.5" :class="step != 0 && 'pointer-events-none opacity-0 h-0 w-0' ">
+
+            {# Email #}
+            <div class="mall-form-control">
+                <input required id="signup_email" type="email" placeholder="Email" name="email" x-model="user.email">
+                <div data-validate-for="email"></div>
+            </div>
+        
+            {# Nome #}
+            <div class="mall-form-control">
+                <label for="firstname" class="hidden">{{ 'offline.mall::frontend.form.firstname'|trans }}</label>
+                <input required id="firstname" type="text" name="firstname" placeholder="{{ 'offline.mall::frontend.form.firstname'|trans }}" x-model="user.name">
+                <div data-validate-for="firstname"></div>
+            </div>
+        
+            {# Cognome #}
+            <div class="mall-form-control">
+                <label for="lastname" class="hidden">{{ 'offline.mall::frontend.form.lastname'|trans }}</label>
+                <input required id="lastname" type="text" name="lastname" placeholder="{{ 'offline.mall::frontend.form.lastname'|trans }}" x-model="user.surname">
+                <div data-validate-for="lastname"></div>
+            </div>
+
+        </div>
+        
+        <div role="button" class="q_btn-black w-full text-center"
+            :class="(!user.name || !user.surname || !user.email) && 'pointer-events-none opacity-30'"
+            @click="handleStep(1);" x-show="step == 0">{{'Avanti'|_}}</div>
+
+    </div>
+
+    {# Step.1 - Indirizzo #}
+    <div class="space-y-6 border-t border-black mt-10 py-4" 
+        :class="[(step < 1 && storeStep < 1) && 'opacity-30', step > 0 && '!mt-0 !space-y-0 pb-6', step == 1 && '!pb-10' ]">
+
+        <div class="max-w-xl">
+
+            <h3 class="text-34">{{'Indirizzo'|_}}</h3>
+
+            <div x-show="step > 1 || (step != 1 && storeStep >= 1)" class="text-13">
+                <div x-text="user.billing_states"></div>
+                <div x-text="user.billing_company"></div>
+                <div x-text="user.billing_lines"></div>
+                <div x-text="user.billing_zip"></div>
+                <div>{{'Telefono'|_}}:&nbsp;<span x-text="user.billing_phone"></span></div>
+                <div x-text="user.billing_city"></div>
+                <div x-text="user.billing_country"></div>
+                <div x-text="user.billing_notes"></div>
+                <div role="button" @click="handleStep(1);" class="uppercase underline lg:hover:opacity-30">{{'Modifica'|_}}</div>
+            </div>
+
+            <div class="mall-quick-checkout__billing-address" 
+                :class="[step != 1 && 'pointer-events-none opacity-0 h-0 w-0', step == 1 && 'pt-4' ] ">
+                {% partial __SELF__ ~ '::addressform' type='billing' %}
+                <div
+                    @click="handleStep(2);"
+                    :class=" (!user.billing_states || !user.billing_lines || !user.billing_zip || !user.billing_city || !user.billing_country) && 'pointer-events-none opacity-30'"
+                    class="q_btn-black w-full text-center mt-6" >
+                    {{'Avanti'|_}}
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+</div>

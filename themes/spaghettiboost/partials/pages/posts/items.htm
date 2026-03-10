@@ -1,0 +1,51 @@
+<div class="overflow-hidden grid lg:grid-cols-3 grid-cols-2 lg:gap-x-2.5 gap-x-1 lg:gap-y-20 gap-y-10">
+
+    {% if results|length > 0 %}
+        {% for post in results %}
+            <div>
+                
+                <a href="{{ 'posts/focus-post'|page({'post_slug': post.slug}) }}" class="flex flex-col hover:text-c-darkGray w-full">
+                    {% if post.thumbnail.path %}
+                        <img src="{{ post.thumbnail.path }}" alt="{{ post.title }} cover" class="w-full">
+                    {% else %}
+                        <div class="aspect-square w-full object-cover bg-c-green"></div>
+                    {% endif %}
+                    <h4 class="lg:text-34 uppercase lg:mt-[5px] mt-1 mb-2">{{ post.title }}</h4>
+                </a>
+
+                <div class="text-13"> 
+
+                    {% if post.categories|length > 0 %}
+                        <div class="inline">
+                            <span class="capitalize">
+                                {% for category in post.categories %}
+                                    <a href="{{ 'posts/posts'|page({'section':'categories','filter':'categories','slug': category.slug}) }}" class="hover:text-c-lightGray">{{ category.name }}</a>{% if not loop.last %},&nbsp;{% endif %}
+                                {% endfor %}
+                                {% if post.partners|length > 0 %},&nbsp;{% endif %}
+                            </span>                         
+                        </div>
+                    {% endif %}
+                    
+                    {% if post.partners|length > 0 %}
+                        <div class="inline">
+                            {{'Partnership con'|_}}
+                            {% for partner in post.partners %}
+                                <a href="{{ 'posts/posts'|page({'section':'partners','filter':'partners','slug': partner.slug}) }}" class="hover:text-c-lightGray">{{ partner.name }}</a>{% if not loop.last %},&nbsp;{% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                {% if post.author.firstname or post.author.lastname %}
+                    <h4 class="block text-13">{{'Di'|_}}&nbsp;<i><a href="{{ 'posts/posts'|page({'section':'authors','filter':'authors','slug':post.author.slug}) }}" class="lg:hover:opacity-30">{{ post.author.firstname }}&nbsp;{{ post.author.lastname }}</a></i></h4>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <h3 class="lg:col-span-3 col-span-2">{{'Nessun articolo trovato per i criteri di ricerca selezionati.'|_}}</h3>
+    {% endif %}
+
+</div>

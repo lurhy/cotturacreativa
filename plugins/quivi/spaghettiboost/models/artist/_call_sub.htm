@@ -1,0 +1,16 @@
+<?php // Se l'utente si è registrato con una call, mostra un collegamento rapido nel backend
+    
+    use Quivi\Spaghettiboost\Models\Call;
+    
+    if (!empty($formModel->call_id)) {
+        echo "<button 
+            class='btn btn-default icon-eye' 
+                data-request='onSave'
+                data-request-data='redirect:0'
+            data-request-success='
+                window.open(`/qpanel/quivi/spaghettiboost/calls/update/".$formModel->id."`)
+            '>
+                <span> Utente iscritto tramite la call ".$formModel->call->title."</span>
+            </button>";
+    }
+?>

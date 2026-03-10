@@ -1,0 +1,53 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+
+    subject:
+        label: renatio.maillog::lang.field.subject
+        searchable: true
+
+    from:
+        label: renatio.maillog::lang.field.from
+        searchable: true
+
+    to:
+        label: renatio.maillog::lang.field.to
+        searchable: true
+
+    ip_address:
+        label: renatio.maillog::lang.field.ip_address
+        searchable: true
+
+    template:
+        label: renatio.maillog::lang.field.template
+        searchable: true
+
+    attachments_count:
+        label: renatio.maillog::lang.field.attachments
+        sortable: false
+        align: center
+
+    first_opened_at:
+        label: renatio.maillog::lang.field.first_opened_at
+        type: timesince
+
+    last_opened_at:
+        label: renatio.maillog::lang.field.last_opened_at
+        type: timesince
+        invisible: true
+
+    opened:
+        label: renatio.maillog::lang.field.opened
+        align: center
+
+    is_sent:
+        label: renatio.maillog::lang.field.is_sent
+        type: switch
+        align: center
+        sortable: false
+
+    created_at:
+        label: renatio.maillog::lang.field.created_at
+        type: datetime

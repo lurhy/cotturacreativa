@@ -1,0 +1,23 @@
+handle: cv_entries
+name: Voci CV
+section: QUIVI
+form:
+    fields:
+        cv_entries:
+            label: ''
+            span: full
+            prompt: 'Aggiungi voce'
+            type: repeater
+            form:
+                fields:
+                    date_from:
+                        label: Data inizio
+                        mode: date
+                        type: datepicker
+                    date_to:
+                        label: Data fine
+                        mode: date
+                        type: datepicker
+                    content:
+                        label: Contenuto
+                        type: textarea

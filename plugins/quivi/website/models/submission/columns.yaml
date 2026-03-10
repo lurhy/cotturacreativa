@@ -1,0 +1,25 @@
+columns:
+    firstname:
+        label: Nome
+        type: text
+        searchable: true
+    lastname:
+        label: Cognome
+        type: text
+        searchable: true
+        sortable: true
+
+    email:
+        label: Email
+        type: text
+        searchable: true
+    newsletter:
+        label: Newsletter
+        type: switch
+    created_at:
+        label: Data
+        format: d/m/Y H:m
+        type: datetime
+    # booking_at:
+    #     label: Prenotazione
+    #     type: datetime

@@ -1,0 +1,65 @@
+[spaghetti_utils]
+==
+
+{% if search|length > 0 and not search['page'] is defined or search|length > 1 and search['page'] is defined or artist_id %}
+
+    <div class="q_spaghetti-container lg:pt-3 pt-1.5 !text-13 flex space-x-2.5 items-center overflow-x-auto">
+
+        {% for artist_id in search.artists %}
+            <button class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2 flex" data-name="artists[]" data-value="{{artist_id}}" x-bind="onRemoveFilter">
+                {{spaghetti_utils.getArtistById(artist_id).nickname}}&nbsp;&nbsp;X
+            </button>
+        {% endfor %}
+
+        {% for category_id in search.category  %}
+            <button class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2 flex" data-name="category[]" data-value="{{category_id}}" x-bind="onRemoveFilter">
+                {{ spaghetti_utils.getCategoryById(category_id).name }}&nbsp;&nbsp;X
+            </button>
+        {% endfor %}
+
+        {% for year in search.years  %}
+            <button class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2 flex" data-name="years[]" data-value="{{year}}" x-bind="onRemoveFilter">
+                {{year}}&nbsp;&nbsp;X
+            </button>
+        {% endfor %}
+
+        {% for sizeCategory in search.sizeCategories  %}
+            <button class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2 flex" data-name="sizeCategories[]" data-value="{{sizeCategory}}" x-bind="onRemoveFilter">
+                {% if sizeCategory == 0 %}
+                    {{'Piccolo'|_}}&nbsp;(< 40 cm)
+                {% elseif sizeCategory == 1 %}
+                    {{'Medio'|_}}&nbsp;(40-100 cm)
+                {% elseif sizeCategory == 2 %}
+                    {{'Grande'|_}}&nbsp;(> 100 cm)
+                {% endif %}
+                <span>&nbsp;&nbsp;X
+            </button>
+        {% endfor %}
+
+        {% for material_id in search.materials  %}
+            <button class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2 flex" data-name="materials[]" data-value="{{material_id}}" x-bind="onRemoveFilter">
+                {{ spaghetti_utils.getMaterialById(material_id).name }}&nbsp;&nbsp;X
+            </button>
+        {% endfor %}
+
+        {% for format_id in search.formats  %}
+            <button class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2 flex" data-name="formats[]" data-value="{{format_id}}" x-bind="onRemoveFilter">
+                {{ spaghetti_utils.getFormatById(format_id).name }}&nbsp;&nbsp;X
+            </button>
+        {% endfor %}
+
+        {% for brand_id in search.brands  %}
+            <button class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2 flex" data-name="brands[]" data-value="{{brand_id}}" x-bind="onRemoveFilter">
+                {{ spaghetti_utils.getBrandById(brand_id).name }}&nbsp;&nbsp;X
+            </button>
+        {% endfor %}
+
+        {% if search.formats|length > 0 or search.materials|length > 0 or search.sizeCategories|length > 0 or search.years|length > 0 or search.artists|length > 0 or search.category|length > 0 or search.brands|length > 0 %}
+            <button @click="removeAllFilters();" class="capitalize cursor-pointer !pt-1.5 !pb-2 !ml-4 lg:hover:opacity-30 flex">
+                <span class="flex w-max">{{'Cancella tutti'|_}}</span><span>&nbsp;&nbsp;X</span>
+            </button>
+        {% endif %}
+        
+    </div>
+
+{% endif %}

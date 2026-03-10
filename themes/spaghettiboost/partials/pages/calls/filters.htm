@@ -1,0 +1,31 @@
+<form class="flex space-x-6 lg:mb-4 mb-3 text-13" id="call-filters">
+
+
+    <div class="relative">
+        <label class="cursor-pointer">
+            <input class="hidden" type="radio" name="available_calls" value="1" 
+                {% if default or search.available_calls %} checked {% endif %} 
+            onchange="document.querySelector('#submit-hidden-btn').click()"/>
+            <span>{{ 'Call in corso'|_ }}</span>
+            <img src="{{ 'assets/images/svg/sketch-06.svg'|theme }}" alt="sketch icon" class="hidden absolute -top-2.5 -left-2 min-w-[84px]">
+        </label>
+    </div>
+
+    <div class="relative">
+        <label class="cursor-pointer">
+            <input 
+                class="hidden" 
+                type="radio" 
+                name="available_calls" 
+                value="0" 
+                {% if not default and not search.available_calls %} checked {% endif %} 
+                onchange="document.querySelector('#submit-hidden-btn').click()"
+            />
+            <span>{{ 'Call concluse'|_ }}</span>
+            <img src="{{ 'assets/images/svg/sketch-06.svg'|theme }}" alt="sketch icon" class="hidden absolute -top-2.5 -left-2 min-w-[92px]">
+        </label>
+    </div>
+
+    <input class="hidden" id="submit-hidden-btn" type="submit">
+
+</form>

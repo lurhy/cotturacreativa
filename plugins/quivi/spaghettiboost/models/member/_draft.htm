@@ -1,0 +1,11 @@
+<?php
+    echo "<button 
+            class='btn btn-default ' 
+                data-request='onSave'
+                data-request-data='redirect:0'
+            data-request-success='
+                window.open(`/members/".$formModel->slug."`)
+            '>
+                <span class='icon-eye'></span>&nbsp;<span> Anteprima</span>
+            </button>";
+?>

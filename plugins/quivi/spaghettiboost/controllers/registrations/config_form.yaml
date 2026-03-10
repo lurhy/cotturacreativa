@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Registration
+
+# Model Form Field configuration
+form: $/quivi/spaghettiboost/models/registration/fields.yaml
+
+# Model Class name
+modelClass: Quivi\Spaghettiboost\Models\Registration
+
+# Default redirect location
+defaultRedirect: quivi/spaghettiboost/registrations
+
+# Create page
+# create:
+#     title: backend::lang.form.create_title
+#     redirect: quivi/spaghettiboost/registrations/update/:id
+#     redirectClose: quivi/spaghettiboost/registrations
+
+# Update page
+# update:
+#     title: backend::lang.form.update_title
+#     redirect: quivi/spaghettiboost/registrations
+#     redirectClose: quivi/spaghettiboost/registrations
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

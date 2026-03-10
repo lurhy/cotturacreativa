@@ -1,0 +1,16 @@
+columns:
+    name:
+        label: 'Nome'
+        type: text
+        searchable: true
+        sortable: true
+    # slug:
+    #     label: 'quivi.spaghettiboost::lang.common.slug'
+    #     type: text
+    #     searchable: true
+    #     sortable: true
+    # code:
+    #     label: 'quivi.spaghettiboost::lang.category.code'
+    #     type: text
+    #     searchable: true
+    #     sortable: true

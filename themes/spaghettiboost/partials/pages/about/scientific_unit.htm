@@ -1,0 +1,42 @@
+<section id="members" class="q_spaghetti-container lg:pb-32 pb-20">
+
+    <span class="block uppercase text-13 mb-1">{{'scientific unit'|_}}</span>
+
+    <div class="grid lg:grid-cols-2 grid-cols-1 lg:gap-x-2 lg:gap-y-0 gap-y-5">
+        
+        <div>
+            <h4 class="lg:text-34 text-25">{{'SB ha un Comitato Scientifico composto da esperti e personalità di spicco del mondo delle imprese, delle culture, della musica e della filantropia.'|_}}</h4>
+        </div>
+
+        <div class="lg:text-18 text-13">
+            <p>{{'Il ruolo del comitato è determinante e si esplicita attraverso il supporto di Cottura Creativa nei confronti di tutti gli stakeholders di riferimento. In più Il comitato scientifico misurerà il polso del progetto SB, ne validerà la bontà e seguirà passo passo i progetti di valore in cui saremo coinvolti. Supervisionerà la scelta del roster, la scelta dei progetti e farà da collante con il loro background di provenienza per facilitare connessioni e collaborazioni.'|_}}</p>
+        </div>
+
+    </div>
+
+    <div class="lg:pt-7 pt-5 grid lg:grid-cols-4 grid-cols-2 lg:gap-x-2.5 gap-x-1 gap-y-5">
+
+        {% for member in members %}
+
+            <a href="{{ 'members/focus-member'|page({ member_slug: member.slug }) }}" class="group">
+                
+                {% if member.cover %}
+                    <img src="{{ member.cover.path }}" alt="{{ member.firstname }} {{ member.lastname }} cover" class="aspect-[4/5] w-full object-cover grayscale group-hover:grayscale-0">
+                {% else %}
+                    <div class="aspect-[4/5] w-full object-cover bg-c-darkGray grid place-items-center text-center lg:text-55 text-26">{{member.firstname}}<br>{{member.lastname}}</div>
+                {% endif %}
+
+                <div class="text-13 lg:mt-2 mt-1">
+                    <span class="uppercase block">{{ member.firstname }}&nbsp;{{ member.lastname }}</span>
+                    {% if member.role %}
+                        <span class="block">{{ member.role }}</span>
+                    {% endif %}
+                </div>
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>

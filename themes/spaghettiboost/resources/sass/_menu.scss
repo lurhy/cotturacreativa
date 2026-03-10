@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer components{
+
+    .q-reduce-logo{
+        width: 160px!important;
+        margin-top: -42px;
+    }
+    .q-reduce-logo-two{
+        width: 160px!important;
+        margin-top: -42px;
+    }
+
+    @media (max-width:1023px){
+        .q-reduce-logo{
+            width: 150px!important;
+            margin-top: -0px;
+        }
+        .q-reduce-logo-two{
+            width: 150px!important;
+            margin-top: -0px;
+        } 
+    }
+
+    .q_nav-height-panel{
+        @media (max-width:1023px) {
+            height: calc(100dvh - 35px)!important;
+        }
+    }
+    .q_nav-li-circle{
+        @apply relative;
+        &::before{
+            content: "";
+            @apply inline-block w-2 h-2 rounded-full absolute lg:-left-4 left-[107%] lg:top-0 top-1 bottom-0 my-auto bg-c-green;
+            animation: nav-li-animation linear 2500ms infinite;
+        }
+    }
+
+    .c-circle-black{
+        @apply relative;
+        &::before{
+            content: "";
+            @apply inline-block w-2 h-2 mr-2 rounded-full bg-black;
+            animation: c-circle-black-animation linear 2500ms infinite;
+        }
+    }
+
+    @keyframes c-circle-black-animation {
+        0%{
+            @apply bg-black;
+        }
+        50%{
+            @apply bg-black;
+        }
+        75%{
+            @apply bg-transparent;
+        }
+        100%{
+            @apply bg-black;
+        }
+    }
+
+    @keyframes nav-li-animation {
+        0%{
+            @apply bg-c-green;
+        }
+        50%{
+            @apply bg-c-green;
+        }
+        75%{
+            @apply bg-transparent;
+        }
+        100%{
+            @apply bg-c-green;
+        }
+    }
+}

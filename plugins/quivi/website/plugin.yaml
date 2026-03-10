@@ -1,0 +1,28 @@
+plugin:
+    name: 'quivi.website::lang.plugin.name'
+    description: 'quivi.website::lang.plugin.description'
+    author: Quivi
+    icon: oc-icon-laptop
+    homepage: ''
+# navigation:
+#     main-menu-item:
+#         label: Calls
+#         order: 510
+#         url: quivi/website/forms
+#         icon: icon-calendar
+        # permissions:
+        #     - handle_website
+        # order: 110
+        # sideMenu:
+        #     side-menu-item:
+        #         label: Pages
+        #         url: quivi/website/pages
+        #         icon: icon-file
+        #     side-menu-item2:
+        #         label: Forms
+        #         url: quivi/website/forms
+        #         icon: icon-table
+# permissions:
+#     handle_website:
+#         tab: 'quivi.website::lang.handle_website'
+#         label: 'quivi.website::lang.handle_website'

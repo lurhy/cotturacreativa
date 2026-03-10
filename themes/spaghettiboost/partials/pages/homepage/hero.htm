@@ -1,0 +1,11 @@
+[spaghetti_settings]
+==
+<section>   
+    {% if homepage_hero_type == 1 %}{# Immagine #}
+        {% partial 'pages/homepage/hero/image' %}
+    {% elseif homepage_hero_type == 2 %} {# video embed #}
+        {% partial 'pages/homepage/hero/video' %}
+    {% elseif homepage_hero_type == 3 %} {# Slider #}
+        {% partial 'pages/homepage/hero/slider' %}
+    {% endif %}
+</section>

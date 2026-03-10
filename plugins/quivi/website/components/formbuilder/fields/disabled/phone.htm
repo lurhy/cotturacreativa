@@ -1,0 +1,11 @@
+<h3></h3>
+
+<input
+type="text" 
+name="form{{form.id}}[phone]" 
+id="form{{form.id}}_phone" 
+placeholder="Telefono {% if field.field_required == 1 %}*{% endif %}" 
+value="{{ user.albo_user.StudioTelefono }}"
+{% if field.field_required == 1 %} required {% endif %}
+class="outline-none border-b border-black mb-4 w-full">
+<p class="text-13 text-custom-white bg-custom-softRed w-content text-white px-2 py-1 errorMessage hidden" >Questo campo è obbligatorio</p>

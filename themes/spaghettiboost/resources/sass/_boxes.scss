@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    #q_box-distances{
+        @apply lg:space-y-7 space-y-5;
+
+        .oc-box--title + .oc-box--paragraph {
+            @apply lg:mt-3 mt-5;
+        }
+
+        .oc-box--single-image,
+        .oc-box--slider-images {
+            @media (max-width: 1024px) {
+                padding-bottom: 20px !important;
+            }
+        }
+    }
+}
+
+.swiper-button-disabled {
+    display: none !important;
+}
+
+.page-magazine .box-paragraph{
+    h3 {
+        @apply text-13;
+    }
+}
+
+.page-call,
+.page-post,
+#privacy-format{
+
+    .oc-box--paragraph-call{
+        @apply lg:col-start-7 lg:col-span-6 col-span-12;
+    }
+    .oc-box--call-section{
+        @apply col-span-12 mt-4;
+
+    }
+
+    .oc-box{
+        @apply space-y-4;
+        h1 {
+            @apply lg:text-38 text-34;
+        }
+        h2 {
+            @apply lg:text-34 text-26;
+        }
+        h3 {
+            @apply text-13;
+        }
+        ul {
+            @apply list-disc ml-5 space-y-1.5;
+        }
+    }
+}
+
+s {
+   color: #1CD956;
+   text-decoration: none;
+}

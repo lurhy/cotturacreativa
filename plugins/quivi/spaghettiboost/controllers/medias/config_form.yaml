@@ -1,0 +1,10 @@
+name: Medias
+form: $/quivi/spaghettiboost/models/media/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Media
+defaultRedirect: quivi/spaghettiboost/medias
+create:
+    redirect: 'quivi/spaghettiboost/medias/update/:id'
+    redirectClose: quivi/spaghettiboost/medias
+update:
+    redirect: quivi/spaghettiboost/medias
+    redirectClose: quivi/spaghettiboost/medias

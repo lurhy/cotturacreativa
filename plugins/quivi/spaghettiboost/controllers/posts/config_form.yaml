@@ -1,0 +1,10 @@
+name: Articolo
+form: $/quivi/spaghettiboost/models/post/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Post
+defaultRedirect: quivi/spaghettiboost/posts
+create:
+    redirect: 'quivi/spaghettiboost/posts/update/:id'
+    redirectClose: quivi/spaghettiboost/posts
+update:
+    redirect: quivi/spaghettiboost/posts
+    redirectClose: quivi/spaghettiboost/posts

@@ -1,0 +1,133 @@
+{% if cart.products.count|default(0) < 1 %}
+
+    <div class="mall-cart__empty">
+        {{ 'offline.mall::frontend.cart.empty'|trans }}
+    </div>
+
+{% else %}
+
+    <div class="mall-cart__wrapper">
+        <div class="mall-table-overflow">
+            <div class="lg:my-10 mb-12 mt-10 lg:mx-0 -mx-[10px]">
+                <span class="text-13 uppercase block lg:pt-0 pt-2.5 lg:px-0 px-2.5">{{ 'Riassunto dell’ordine'|_ }}</span>
+            </div>
+            <div class="mall-cart__table block w-full">
+                <div class="flex w-full">
+                    <div class="text-13 font-normal uppercase flex justify-between w-full border-black border-b pb-1">
+                        <div class="hidden">&nbsp;</div>
+                        <div>{{ 'offline.mall::frontend.product'|trans }}</div>
+                        <div class="text-right hidden">{{ 'offline.mall::frontend.quantity'|trans }}</div>
+                        <div class="hidden flex-1">&nbsp;</div>
+                        <div class="text-right">{{ 'offline.mall::frontend.price'|trans }}</div>
+                        <div class="text-right hidden">{{ 'offline.mall::frontend.total'|trans }}</div>
+                    </div>
+                </div>
+                <div>
+                    {% for product in cart.products|default([]) %}
+                    
+                        {% set mall_product = product %} {# BACKUP #}
+                        {% set spaghetti_product = spaghetti_utils.retriveSpaghettiProduct(product.product.id) %}
+
+                        {% set url = (productPage|page({ slug: product.data.slug, variant: product.variant.hashId|default(null) })) %}
+                        {% set image = spaghetti_product.variant|default(null) ? product.variant.image : product.data.image %}
+                        <div class=" flex w-full relative border-b border-black py-3">
+                            <div class="w-[85px]">
+                                {% if image|default(null) %}
+                                    <a href="{{ url }}">
+                                        <img class="h-[80px] w-auto object-contain pr-2" src="{{ image.thumb(100, null) }}" alt=""/>
+                                    </a>
+                                {% endif %}
+                            </div>
+                            <div class="flex-1 flex flex-col justify-between pl-3 text-13">
+                                <div>
+                                    {% for artist in spaghetti_product.data.artists %}
+                                        {{ artist.firstname }} {{ artist.lastname }}{% if not loop.last %}, {% endif %}
+                                    {% endfor %}
+                                    <a href="{{ url }}">
+                                        {{ spaghetti_product.name|default(spaghetti_product.name) }}
+                                    </a>
+                                </div>
+                                <div class="flex justify-between w-full bottom-0">
+                                    <div class="text-right block">
+                                            Qt. {{ product.quantity }}
+                                    </div>
+                                    <div class="text-right block">
+                                        {{ product.price()|raw }}
+                                        {% if product.service_options.count|default(0) > 0 %}
+                                            <div class="mall-cart__price-additions">
+                                                + {{ product.servicePostTaxes|money }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="hidden" class="text-right">
+                                        {{ product.totalPostTaxes|money }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% for option in product.service_options %}
+                            <div class="mall-cart__services {{ loop.first ? 'mall-cart__services--first' }} {{ loop.last ? 'mall-cart__services--last' }}">
+                                <div class="block"></div>
+                                <div class="block" colspan="2">
+                                    {{ option.name }}
+                                </div>
+                                <div class="block" class="text-right">
+                                    {{ option.price().integer|money }}
+                                </div>
+                                <div class="block"></div>
+                            </div>
+                        {% endfor %}
+                    
+                    {% endfor %}
+                </div>
+                <div class="text-13 uppercase">
+                    <div class="mall-cart__total flex justify-between border-b border-black py-2">
+                        <div class="uppercase">
+                            {{'Spedizione'|_}}
+                        </div>
+                        <div class="text-right">
+                        <div class="text-right">
+                                {{ cart.totals.shippingTotal.totalPostTaxes|money }}
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="mall-cart__total flex justify-between py-2">
+                        <div colspan="3 uppercase">
+                            {{'totale (iva inclusa)'|_}}
+                        </div>
+                        <div class="text-right text-18">
+                            {{ cart.totals.totalPrePayment|money }} {# TODO VERIFICARE IVA #}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div data-validate-for="cart"></div>
+
+    
+    {# Bottone paga ora #}
+    <div>
+
+        <div class="mall-signup-terms q_custom-input mt-4">
+            <input class="js-mall-toggle-signup-terms hidden" type="checkbox" name="terms_accepted" id="terms_accepted" value="1" checked>
+            {# <label class="mall-checkbox flex items-center lg:text-18 text-13" for="terms_accepted">{% partial __SELF__ ~ '::termslabel' %}</label> #}
+            <p class="text-center text-13">{{ 'Continuando accetti i termini e le condizioni di questo negozio'|_ }}</p>
+        </div>
+
+        <div class="mall-quick-checkout__actions">
+            <button class="js-mall-checkout mall-btn-checkout q_btn-black w-full text-center mt-4" 
+                :class="step != 3 && 'pointer-events-none opacity-50'" >
+                {{ 'Procedi all\'acquisto'|_ }}
+            </button>
+        </div>
+
+    </div>
+
+{% endif %}
+
+{% if __SELF__.showProceedToCheckoutButton and cart.products.count|default(0) > 0 %}
+    {% partial __SELF__ ~ '::proceedtocheckout' %}
+{% endif %}

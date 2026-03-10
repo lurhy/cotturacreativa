@@ -1,0 +1,46 @@
+
+{% if results|length > 0 %}
+    <div class="lg:pb-[110px] pb-36 grid lg:grid-cols-2 grid-cols-1 lg:gap-x-3 lg:gap-y-12 gap-y-10">
+        {% for call in results %}
+
+            <a href="{{ 'calls/focus-call'|page({ call_slug: call.slug }) }}" class="col-span-1 hover:text-c-darkGray">
+
+                <div>
+                    {% if call.cover_thumbnail.path %}
+                        <img class="w-full aspect-[3/2] object-cover" src="{{ call.cover_thumbnail.path }}" alt="{{ call.title }} cover">
+                    {% elseif call.cover.path %}
+                        <img class="w-full aspect-[3/2] object-cover" src="{{ call.cover.path }}" alt="{{ call.title }} cover">
+                    {% else %}
+                        <div class="w-full aspect-[3/2] bg-c-green"></div>
+                    {% endif %}
+                    <h3 class="lg:text-34 text-26 uppercase inline-block mt-1">{{ call.title }}</h3>
+                </div>
+
+                <h4 class="text-13 block mt-1 capitalize">
+                    {% for categoryEntry in call.categories %}
+                        <span class="pr-2">{{ categoryEntry.name }}</span>
+                    {% endfor %}
+                </h4>
+
+            </a>
+
+        {% endfor %}
+    </div>
+
+{% else %}
+
+    <div class="lg:pb-[110px] pb-36 grid lg:grid-cols-3 grid-cols-1 lg:gap-x-3 lg:gap-y-12 gap-y-10">
+
+        {% if default or search.available_calls %}
+            <div class="lg:col-span-2">
+                <div class="lg:text-80 text-34 uppercase">
+                    <p>{{ call_placeholder|raw }}</p>
+                </div>
+                <button x-data @click="Alpine.store('StoreGlobal').showNewsletterBanner = true" class="mt-10 uppercase underline text-13 hover:opacity-30">{{'Iscriviti alla newsletter'|_}}</button>
+            </div>
+        {% endif %}
+
+        {% if not default and not search.available_calls %}<p>{{'Nessuna call è stata ancora conclusa'|_}}</p>{% endif %}
+    </div>
+
+{% endif %}

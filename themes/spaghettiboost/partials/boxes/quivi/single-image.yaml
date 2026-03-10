@@ -1,0 +1,18 @@
+handle: single-image
+name: Immagine singola
+section: QUIVI
+contexts:
+    - post
+form:
+    fields:
+        image:
+          label: ''
+          mode: image
+          type: fileupload
+          imageHeight: 260
+          imageWidth: 260
+          fileTypes: jpg, jpeg, png, webp
+          # maxFilesize: 
+        fullsize:
+          label: Immagine a tutto schermo
+          type: switch

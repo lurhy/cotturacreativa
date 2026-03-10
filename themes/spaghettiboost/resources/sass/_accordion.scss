@@ -1,0 +1,64 @@
+// <div>
+//     <input type="radio" name="xyz" id="xxx" class="hidden" data-accordion-input>
+//     <label for="xxx">
+//         <div class="flex justify-between w-full items-center5">
+//             <span class="inline-block">Titoletto</span>
+//             <div class="lg:hidden" data-accordion-icon>
+//                 {% partial 'svg/accordion_icon.htm' %}
+//             </div>
+//         </div>
+//         <div data-accordion-content>
+//             <div class="overflow-hidden">
+//                 <p class="lg:pb-3 pb-1.5">{{description}}</p>
+//             </div>
+//         </div>
+//     </label>
+// </div>
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+
+    [data-accordion-content],
+    [data-accordion-content-dk]{
+        @apply overflow-hidden transition-all duration-300 grid;
+    }
+    [data-accordion-icon],
+    [data-accordion-icon-dk]{
+        @apply transition-transform duration-300;
+    }
+
+    @media (max-width:1024px){
+        [data-accordion-input]:checked + label {
+            [data-accordion-content]{
+                grid-template-rows: 1fr;
+            }
+            [data-accordion-icon]{
+                @apply rotate-180;
+            }
+        }
+
+        [data-accordion-content]{
+            grid-template-rows: 0fr;
+        }
+    }
+
+    [data-accordion-input-dk]:checked + label {
+        [data-accordion-content-dk]{
+            grid-template-rows: 1fr;
+        }
+        [data-accordion-icon-dk]{
+            @apply rotate-180;
+        }
+    }
+
+    [data-accordion-content-dk]{
+        grid-template-rows: 0fr;
+    }
+
+
+
+
+}

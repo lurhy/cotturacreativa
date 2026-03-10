@@ -1,0 +1,140 @@
+<div class="mall-form-control">
+    {# <label class="mall-label">{{ 'offline.mall::frontend.payment_method.card_info' | trans }}</label> #}
+    {# <div id="card-element" class="mall-input mall-input--width-limited">{{ 'offline.mall::frontend.please_wait' |
+        trans }}</div> #}
+    <div id="card-number-element" class="border-b border-black w-full mb-4"></div>
+    <div class="grid lg:grid-cols-2 grid-cols-1 lg:gap-2.5 gap-4">
+        <div id="card-expiry-element" class="border-b border-black"></div>
+        <div id="card-cvc-element" class="border-b border-black"></div>
+    </div>
+    <div id="card-errors" data-validate-for="stripeToken"></div>
+    <input type="hidden" class="js-mall-checkout-trigger" name="payment_data[token]" value="" id="stripe-token">
+</div>
+
+{% put scripts %}
+
+<script>
+    $(function () {
+
+        var s = document.createElement('script');
+        s.type = 'text/javascript';
+        s.src = 'https://js.stripe.com/v3/';
+        s.onload = initStripe;
+
+        document.head.appendChild(s)
+
+        $.subscribe('mall.cart.paymentMethodChanged', function (e, data) {
+            if (data.method.code === '{{ cart.payment_method.code }}') {
+                initStripe();
+            }
+        });
+
+        function initStripe() {
+
+            const key = '{{ cart.payment_method.settings.stripe_publishable_key|default('') }}';
+
+            var stripe = Stripe(key);
+
+            var elements = stripe.elements({});
+
+            var options = {
+                style: {
+                    base: {
+                        color: 'black',
+                        fontSize: '18px',
+                        fontWeight:600,
+                        '::placeholder': {
+                            color: 'black',
+                        }
+                    },
+                }
+            }
+
+
+            // Crea l'elemento del numero di carta con il tuo tema personalizzato
+            var card = elements.create('cardNumber', { ...options, placeholder: "{{'Numero carta'|_}}" });
+            card.mount('#card-number-element');
+
+            // Crea l'elemento della data di scadenza con il tuo tema personalizzato
+            var cardExpiry = elements.create('cardExpiry', { ...options, placeholder: "{{'Data di scadenza'|_}}" });
+            cardExpiry.mount('#card-expiry-element');
+
+            // Crea l'elemento del codice di sicurezza con il tuo tema personalizzato
+            var cardCvc = elements.create('cardCvc', { ...options, placeholder: "{{'Codice segreto (CVC)'|_}}" });
+            cardCvc.mount('#card-cvc-element');
+
+
+                card.addEventListener('change', function (event) {
+                    var displayError = document.getElementById('card-errors');
+                    if (event.error) {
+                        displayError.textContent = event.error.message;
+                    } else {
+                        displayError.textContent = '';
+                    }
+                });
+
+            window.Mall.Callbacks.Checkout.Stripe = function () {
+                return new Promise(function (resolve, reject) {
+                    generateToken().then(resolve).catch(reject)
+                }
+                )
+            }
+
+            var form = document.getElementById('mall-payment-form');
+            if (form) {
+                form.addEventListener('submit', generateToken);
+            }
+
+            var input = document.getElementById('stripe-token')
+
+            function generateToken(event) {
+                if (event) {
+                    event.preventDefault();
+                }
+                var errorElement = document.getElementById('card-errors');
+                errorElement.classList.remove('oc-visible')
+                if (form) {
+                    var submit = form.querySelector('[type="submit"]')
+                    if (submit) {
+                        submit.classList.add('oc-loading')
+                        submit.disabled = true
+                    }
+                }
+                return new Promise(function (resolve, reject) {
+                    stripe.createToken(card).then(function (result) {
+                        if (result.error) {
+                            errorElement.textContent = result.error.message;
+                            errorElement.classList.add('oc-visible')
+                            if (submit) {
+                                submit.classList.remove('oc-loading')
+                                submit.disabled = false
+                            }
+                            reject(result.error.message)
+                        } else {
+                            stripeTokenHandler(result.token);
+                            resolve()
+                        }
+                    });
+                })
+            }
+
+            function stripeTokenHandler(token) {
+                input.value = token.id
+                var $form = $('#mall-payment-form')
+                if ($form.length) {
+                    var submit = $form.find('.oc-loading')
+                    $form.request('onSubmit', {
+                        error: function (res) {
+                            if (submit) {
+                                submit.removeClass('oc-loading')
+                                submit.prop('disabled', false)
+                            }
+                            this.error(res)
+                        }
+                    })
+                }
+            }
+        }
+    });
+</script>
+{% endput %}

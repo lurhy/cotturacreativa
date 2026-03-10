@@ -1,0 +1,12 @@
+handle: title
+name: Titolo
+section: QUIVI
+contexts:
+    - post
+form:
+    fields:
+        title:
+            label: 'Titolo'
+            span: full
+            prompt: 'Aggiungi'
+            type: text

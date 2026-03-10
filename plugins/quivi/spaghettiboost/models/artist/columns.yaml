@@ -1,0 +1,33 @@
+columns:
+    firstname:
+        label: Nome
+        type: text
+        searchable: true
+        sortable: true
+    lastname:
+        label: Cognome
+        type: text
+        searchable: true
+        sortable: true
+    published:
+        label: Pubblico
+        sortable: true
+        type: switch
+    in_roster:
+        label: Roster
+        sortable: true
+        type: switch
+    # highlight:
+    #     label: In evidenza
+    #     sortable: true
+    #     type: switch
+    created_at:
+        label: 'Creazione'
+        type: datetime
+        format: 'd/m/Y H:i'
+        sortable: true
+    updated_at:
+        label: 'Ultimo aggiornamento'
+        type: datetime
+        format: 'd/m/Y H:i'
+        sortable: true

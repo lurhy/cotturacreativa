@@ -1,0 +1,52 @@
+{# <div class="w-full">
+
+    <div class="space-y-4 pb-4">
+        <h3 class="uppercase">{{field.field_label}}{% if field.field_required == 1 %}<span class="text-custom-softRed">*</span>{% endif %}</h3>
+        <p class="text-13 ml-12">{{field.field_description}}</p>
+    </div>
+
+    <div class="w-auto grid grid-cols-checkbox gap-x-4 custom-checkbox space-y-4 ml-12">
+        
+        {% for value in field.values %}
+            {% if value.value_code %}
+                {% set code=value.value_code|slug %}
+            {% else %}
+                {% set code=value.value_label|slug %}
+            {% endif %}
+            
+            <input 
+                class="hidden single-checkbox {% if field.field_required == 1 %}requiredCheckbox{% endif %}" 
+                type="checkbox" 
+                name="form{{form.id}}[{{ field.field_code }}][{{ loop.index }}]" 
+                id="{{ field.field_code|slug  }}-{{ loop.index }}" 
+                value="{% if value.value_code %}{{ value.value_code }}{% else %}{{ value.value_label }}{% endif %}" 
+            >
+            <label for="{{ field.field_code |slug }}-{{ loop.index }}" class="cursor-pointer uppercase"></label>
+            <span class="uppercase">{{ value.value_label }}</span>
+
+        {% endfor %}
+        
+        <p class="text-13 text-custom-white bg-custom-softRed w-content text-white px-2 py-1 errorMessage hidden" x-ref="errorMessage">Questo campo è obbligatorio</p>
+
+    </div>
+
+    {% if field.field_text %}
+    <div class="space-y-4 pb-4">
+        <p class="text-13 ml-12">{{field.field_text|raw}}</p>
+    </div>
+    {% endif %}
+
+
+</div>
+
+
+<script>
+
+    document.querySelectorAll(".checkRequired label").forEach(el=>{
+        el.addEventListener("click", ()=>{
+            console.log(el.parentElement.querySelector("input").checked)
+        } )
+    })
+
+</script>
+ #}

@@ -1,0 +1,224 @@
+{% set isMerch = 0 %}
+{% for category in item.categories %}
+    {% if category.name == 'merch' %}
+        {% set isMerch = 1 %}
+    {% endif %}
+{% endfor %}
+
+{# IN PAGINA SI RICEVE IL PRODOTTO SIA TRAMITE MALL CHE TRAMITE IL COMPONENTE CUSTOM SPAGHETTI_PRODUCTS. L'ultimo stampa in pagina spaghetti_product, il quale consente di recuperare i campi tradotti del prodotto #}
+
+<div class="space-y-6 flex flex-col lg:mb-0 mb-[149px]">
+
+    <div class="order-1">
+        
+        {% if item.brand %}
+        {# Brand #}
+        <a class="hover:opacity-30" href="{{ 'mall/products'|page({'filter': 'brand', 'filter_slug' : item.brand.slug })}}">{{ item.brand.name }}</a>
+
+        {% elseif item.spaghetti_external.is_external %}
+        {# Artisti Esterni #}
+            {% if item.spaghetti_external.brand %}
+                <p>{{ item.spaghetti_external.brand }}</p>
+            {% else %}
+                <p>{{ item.spaghetti_external.firstname }} {{ item.spaghetti_external.lastname }}</p>
+            {% endif %}
+        {% elseif item.artists %}
+        {# Artisti Roster #}
+            {% for artist in item.artists %} 
+                <a class="hover:opacity-30" href="{{ 'mall/products'|page({'filter': 'artists', 'filter_slug' : artist.slug })}}">{{ artist.firstname }} {{ artist.lastname }}</a>
+            {% endfor %}
+        {% endif %}
+
+        <h1>{{ spaghetti_product.name }}</h1>
+
+        {% if item.spaghetti_is_preorder %}
+            <h2 class="text-c-green block mt-1">{{'Disponibile in pre-order'|_}}</h2>
+        {% endif %}
+
+    </div>
+
+    {% if spaghetti_product.description_short or spaghetti_product.description %}
+        <div class="text-13 order-2">
+            <h3 class="uppercase">{{'descrizione'|_}}</h3>
+            <div>{{ spaghetti_product.description_short|nl2br }}</div>
+            <div>{{ spaghetti_product.description|raw|nl2br }}</div>
+        </div>
+    {% endif %}
+
+    {% if item.format %}
+        <div class="text-13 order-3">
+            <h4 class="block uppercase">{{ 'Tecnica'|_ }}</h4>
+            <span>{{ spaghetti_product.format.name }}</span>
+        </div>
+    {% endif %}
+    
+    {% if item.length %}
+        <div class="text-13 order-4">
+            <h4 class="block uppercase">{{ 'Dimensioni'|_ }}</h4>
+            {% set length_inches = item.length / 2.54 %}
+            {% set width_inches = item.width / 2.54 %}
+            {% set height_inches = item.height / 2.54 %}
+            <span>{{ length_inches|number_format(2, '.', '') }} x {{ width_inches|number_format(2, '.', '') }} x {{ height_inches|number_format(2, '.', '') }} in - {{item.length}} x {{item.width}} x {{item.height}} cm</span>
+        </div>
+    {% endif %}
+
+    {% if not item.spaghetti_hide_price %}
+        <div class="text-13 order-5">
+            <h4 class="block uppercase">{{ 'Prezzo'|_ }}</h4>
+            <span class="lg:text-18 text-20 block mt-1">{{ item.prices[0].toArray.price_formatted }}</span>
+        </div>
+    {% endif %}
+    
+    
+    {% if isMerch and not item.spaghetti_hide_price or item.spaghetti_is_preorder %}
+
+        {# Acquisto #}
+        <form class="lg:order-6 order-7" 
+            data-request="onAddToCartSpaghetti"
+            data-request-data="product: '{{ item.productHashId }}', variant: '{{ item.variantHashId }}'"
+            data-request-success="Alpine.store('StoreGlobal').openCart = true; $.publish('mall.cart.productAdded', data); "
+            data-request-validate
+            data-request-flash
+            id="mall-add-to-cart">
+        
+            {% if item.spaghetti_preorder_deadline|date("U") + 86400 > now|date("U") %}
+                <div class="mall-product__add-to-cart">
+                    {% partial __SELF__ ~ '::addtocart.htm' %}
+                </div>
+                {% else %}
+                    <div class="opacity-30 q_btn-green-text-black w-full text pointer-events-none my-6 text-center text-black">
+                        {{'Pre-ordine concluso'}}
+                    </div>
+                </div>
+            {% endif %}
+            
+        </form>
+
+    {% else %}
+
+        {# Richiesta info #}
+        <button x-data="OpenTicketRequest();" class="lg:order-6 order-7 text-center mt-[29px] q_btn-black">
+            {% if item.spaghetti_hide_price %}
+                {{ 'Richiedi prezzo'|_ }}
+                {% set customLabel = "richiedi prezzo" %}
+            {% else %}
+                {{ 'Richiedi maggiori informazioni'|_ }}
+                {% set customLabel = "richiedi informazioni" %}
+            {% endif %}
+        </button>
+        
+        {% partial 'pages/shop/sub_request' product_id=item.id label=customLabel %}
+    
+    {% endif %}
+
+    {# Spedizione e garanzia accordion! #}
+    <div class="space-y-2 lg:order-7 order-6">
+
+        {% if item.spaghetti_is_preorder %}
+
+        {% set diff_seconds = item.spaghetti_preorder_deadline|date("U")- now|date("U") %}
+        {% set diff_days = (diff_seconds / 86400)|round(0, 'floor') + 1 %}
+        
+            <div class="border-t border-c-green text-c-green text-13 pb-4 space-y-4">
+
+                <div>
+                    <span class="block uppercase mt-1.5">disclaimer</span>
+                    {% if item.spaghetti_preorder_disclaimer %}
+                        <div>{{item.spaghetti_preorder_disclaimer|raw}}</div>
+                    {% else %}
+                        <p>{{'In caso la campagna non raggiunga il numero di ordini prestabilito verrete totalmente rimborsati.'|_}}</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <span class="block uppercase mt-1.5">{{"giorni rimanenti per l'ordine"|_}}</span>
+                    <span>
+                        {% if item.spaghetti_preorder_deadline|date("U") + 86400 < now|date("U")  %}
+                            {{'Preorder concluso il:'}}&nbsp;{{item.spaghetti_preorder_deadline|date("d F")}}
+                        {% else %}
+                            {% if diff_days == 0 %}{{'Oggi'|_}}{% else %}{{diff_days}}{% endif %}&nbsp;
+                            {% if diff_days != 0 %}
+                                {% if diff_days == 1 %} {{'giorno'|_}}{% else %}{{'giorni'|_}}{% endif %}
+                            {% endif %}
+                        {% endif %}
+                    </span>
+                </div>
+
+                {% if item.spaghetti_preorder_delivery %}
+                <div>
+                    <span class="block uppercase mt-1.5">{{'data di consegna prevista'|_}}</span>
+                    <span>{{item.spaghetti_preorder_delivery}}</span>
+                </div>
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+        {% if item.spaghetti_is_preorder and item.spaghetti_preorder_info %}
+            <div class="text-13">
+                <input type="checkbox" name="shop-accordion" id="q_preorder_info" class="hidden" data-accordion-input-dk>
+                <label for="q_preorder_info">
+                    <div class="flex justify-between w-full items-center">
+                        <span class="inline-block uppercase">{{'informazioni sul pre-order'|_}}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="py-2">
+                                {{item.spaghetti_preorder_info|raw}}
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="border-black mt-2 block">
+                </label>
+            </div>
+        {% endif %}
+        
+        <div class="text-13">
+            <input type="checkbox" name="shop-accordion" id="q_shipping" class="hidden" data-accordion-input-dk>
+            <label for="q_shipping">
+                <div class="flex justify-between w-full items-center">
+                    <span class="inline-block uppercase">{{'spedizione e tasse'|_}}</span>
+                    <div data-accordion-icon-dk>
+                        {% partial 'svg/accordion_icon.htm' %}
+                    </div>
+                </div>
+                <div data-accordion-content-dk>
+                    <div class="overflow-hidden">
+                        <div class="py-2">
+                            <p>
+                                {{'Le spese di spedizione e le tasse verranno calcolate e comunicate al momento dell\'offerta, in base alla destinazione e alle quantità richieste. Per maggiori dettagli, il preventivo verrà fornito direttamente da Cottura Creativa al termine dell\'ordine.'|_}}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-black mt-2 block">
+            </label>
+        </div>
+
+        <div class="text-13">
+            <input type="checkbox" name="shop-accordion" id="q_garancy" class="hidden" data-accordion-input-dk>
+            <label for="q_garancy">
+                <div class="flex justify-between w-full items-center">
+                    <span class="inline-block uppercase">{{'garanzia e assicurazioni'|_}}</span>
+                    <div data-accordion-icon-dk>
+                        {% partial 'svg/accordion_icon.htm' %}
+                    </div>
+                </div>
+                <div data-accordion-content-dk>
+                    <div class="overflow-hidden">
+                        <div class="py-2">
+                            <p>
+                                {{'Ogni opera è accompagnata da un Condition Report, per garantirne la qualità e lo stato prima della spedizione. Procuriamo una copertura assicurativa per proteggere l\'opera durante il trasporto, assicurando massima tutela per i tuoi acquisti.'|_}}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-black mt-2 block">
+            </label>
+        </div>
+    </div>
+    
+</div>

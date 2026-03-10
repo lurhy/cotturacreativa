@@ -1,0 +1,15 @@
+[cart cartButton]
+==
+<section class="z-[101] bg-c-green h-full w-full absolute top-0 -right-[530px] max-w-[530px] transition-all duration-300" x-show="$store.StoreGlobal.openCart" x-cloak>
+
+    <div class="q_spaghetti-container h-[100dvh] sticky top-0 flex flex-col justify-between lg:py-4 py-2.5">
+        <div class="flex justify-between text-13 mb-10 w-full">
+            <div>{{'Carrello'|_}}</div>
+            <div x-data="OpenCart();">{{'Chiudi'|_}}</div>
+        </div>
+        <div id="mall-cart" class="h-full">
+            {% component 'cart' %}
+        </div>
+    </div>
+    
+</section>

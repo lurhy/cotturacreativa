@@ -1,0 +1,10 @@
+name: Tag
+form: $/quivi/spaghettiboost/models/tag/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Tag
+defaultRedirect: quivi/spaghettiboost/tags
+create:
+    redirect: 'quivi/spaghettiboost/tags/update/:id'
+    redirectClose: quivi/spaghettiboost/tags
+update:
+    redirect: quivi/spaghettiboost/tags
+    redirectClose: quivi/spaghettiboost/tags

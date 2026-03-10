@@ -1,0 +1,61 @@
+{% set selected_set_images = "vuoto" %}
+{% for image_set in item.image_sets %}
+
+{# DISATTIVATO - CONTROLLO PER AVERE DUE SET DIVERSI NELLA PAGINA DI LISTA PRODOTTI E NELLO SLIDER DEL PRODOTTO #}
+{# {% if image_set.is_main_set %} 
+    {% set selected_set_images = image_set.images %}
+{% endif %} #}
+{% set selected_set_images = image_set.images %} {# ELIMINARE QUESTA RIGA PER ATTIVARE SOPRA #}
+
+{% endfor %}
+
+<div class="{{class}}" x-data="{ shown : false, setHeight: 0 }" x-intersect:enter="shown = true">
+
+    <a href="{{ 'mall/product'|page({slug: item.slug, variant: item.variantHashId}) }}" class="flex flex-col mt-auto group hover:text-c-darkGray group relative">
+        
+        {% if selected_set_images|length > 0 %}
+            <img src="{{ selected_set_images.0.thumb(null, "auto") }}" alt="{{ item.name|default('') }} cover" class="w-full" 
+                x-init="$watch('shown', () => { setTimeout( ()=>{setHeight = $el.offsetHeight}, 500) })">
+            {% if selected_set_images|length > 1 %}
+                <img src="{{ selected_set_images[1].thumb(null, "auto") }}" alt="{{ item.name|default('') }} cover" class="w-full absolute object-cover hidden group-hover:!block"
+                :style="{ height : setHeight + 'px'  }" >
+            {% endif %}
+        {% else %}
+            <div class="aspect-square w-full object-cover bg-c-green"></div>
+        {% endif %}
+
+        <div class="mall-items-item__info mt-2">
+            <div class="mall-items-item__info-primary">
+                <div class="text-13">
+                    {% if item.brand %}
+                    {# Brand #}
+                        <span class="block uppercase">{{ item.brand.name }}</span>
+                    {% elseif item.spaghetti_external.is_external %}
+                    {# Artista esterno #}
+                        {% if item.spaghetti_external.brand %}
+                            <span class="block uppercase">{{ item.spaghetti_external.brand}} </span>
+                        {% else %}
+                            <span class="block uppercase">{{ item.spaghetti_external.firstname }} {{ item.spaghetti_external.lastname }}</span>
+                        {% endif %}
+                    {% elseif item.artists %}
+                    {# Artista roster #}
+                        {% for artist in item.artists %}
+                            <span class="block uppercase">{{ artist.firstname }} {{ artist.lastname }}</span>
+                        {% endfor %}
+                    {% endif %}
+
+                    <span class="block">{{ item.name }}</span>
+                    {% if not item.spaghetti_hide_price %}
+                        <span class="block">{{ item.prices[0].toArray.price_formatted }}</span>
+                    {% endif %}
+                    
+                    {% if item.spaghetti_is_preorder %}
+                        <span class="uppercase text-c-green text-13 group-hover:opacity-50">pre-order</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </a>
+
+</div>

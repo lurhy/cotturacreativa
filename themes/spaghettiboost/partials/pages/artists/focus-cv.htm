@@ -1,0 +1,68 @@
+
+{% if artist.cv_entries|length > 0 or artist.cv_articles|length > 0 %}
+    <section class="lg:pb-[100px] pb-16">
+        {% if artist.cv_entries|length > 0 %}
+            <div class="uppercase text-13 q_spaghetti-container lg:block hidden">Curriculum vitae</div>
+        {% endif %}
+        <hr class="border-black my-2.5 lg:block hidden">
+
+        <div class="q_spaghetti-container grid lg:grid-cols-2 grid-cols-1 lg:gap-x-[115px] lg:mb-24 text-13">
+
+            {# CV #}
+            
+            {% if artist.cv_entries|length > 0 %}
+                <div>
+                    <input type="checkbox" name="cv_entries" id="cv_entries" class="hidden" data-accordion-input>
+                    <label for="cv_entries">
+                        <div class="flex justify-between items-center lg:border-b-0 border-b border-black">
+                            <span class="text-13 uppercase lg:absolute lg:-top-8 lg:left-0 lg:py-0 py-2 lg:hidden">Curriculum vitae</span>
+                            <div class="lg:hidden" data-accordion-icon>
+                                {% partial 'svg/accordion_icon.htm' %}
+                            </div>
+                        </div>
+
+                        <div data-accordion-content>
+                            <div class="overflow-hidden">
+                                <div class="lg:pt-0 pt-4">
+                                    {% for item in artist.cv_entries %}
+                                        <div class="grid lg:grid-cols-3 grid-cols-1 lg:gap-x-4">
+                                            <span>{{item.date_from|date("M Y")}}&nbsp;-&nbsp;{{item.date_to|date("M Y")}}</span>
+                                            <p class="lg:col-span-2">{{item.content}}</p>
+                                        </div>
+                                        <br>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            {% endif %}
+
+            {# Articoli #}  
+            {% if artist.cv_articles|length > 0 %}
+                <div>
+                    <input type="checkbox" name="cv_articles" id="cv_articles" class="hidden" data-accordion-input>
+                    <label for="cv_articles">
+                        <div class="flex justify-between items-center lg:border-b-0 border-b border-black">
+                            <span class="text-13 uppercase lg:absolute lg:-top-8 lg:left-0 lg:py-0 py-2">{{'Articoli'|_}}</span>
+                            <div class="lg:hidden" data-accordion-icon>
+                                {% partial 'svg/accordion_icon.htm' %}
+                            </div>
+                        </div>
+                        <div data-accordion-content>
+                            <div class="overflow-hidden">
+                                <div class="lg:py-0 py-4">
+                                    {% for item in artist.cv_articles %}
+                                        <a href="{{item.link}}" class="inline-block underline hover:opacity-50" target="_blank">{{item.label}}</a> <br>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            {% endif %}
+            
+        </div>
+
+    </section>
+{% endif %}

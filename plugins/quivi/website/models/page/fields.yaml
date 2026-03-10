@@ -1,0 +1,1159 @@
+fields:
+    name:
+        label: 'Page title'
+        span: auto
+        required: 1
+        type: text
+    slug:
+        label: 'Page Slug'
+        span: auto
+        preset:
+            field: name
+            type: slug
+        type: text
+    parent_page:
+        label: 'Parent page'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        type: relation
+        emptyOption: None
+        comment: null
+    template:
+        label: Template
+        type: dropdown
+        span: auto
+        emptyOption: None
+    breadcrumb_enabled:
+        label: 'Includi questa pagina nel breadcrumb'
+        span: auto
+        type: switch
+    is_visible:
+        label: 'Includi nelle ricerche'
+        span: auto
+        default: 1
+        type: switch
+tabs:
+    fields:
+        layout_wrapper_placeholder:
+            span: full
+            path: $/quivi/website/controllers/pages/_structure_wrapper_placeholder.htm
+            context:
+                - create
+            type: partial
+            tab: Struttura
+        layout_wrapper:
+            span: full
+            path: $/quivi/website/controllers/pages/_structure_wrapper.htm
+            context:
+                - update
+                - preview
+            type: partial
+            tab: Struttura
+        meta_title:
+            label: 'Meta Title'
+            span: full
+            type: text
+            tab: Meta
+        meta_description:
+            label: 'Meta Description'
+            size: small
+            span: full
+            type: textarea
+            tab: Meta
+        og_image:
+            label: 'Immagine Facebook'
+            mode: image
+            span: auto
+            type: mediafinder
+            tab: Meta
+        meta_keywords:
+            label: 'Meta Keywords'
+            size: small
+            span: auto
+            type: textarea
+            tab: Meta
+        document_info:
+            label: 'Document information'
+            prompt: 'Add document info'
+            maxItems: '1'
+            style: default
+            span: full
+            type: repeater
+            tab: 'Document info'
+            comment: 'Click to add document information such body classes'
+            form:
+                fields:
+                    body_classes:
+                        label: 'Body Classes'
+                        span: full
+                        type: text
+                        comment: 'Add classes to be added in document body element'
+        'data[galleria]':
+            label: Galleria
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    image:
+                        label: 'Singola immagine'
+                        mode: image
+                        span: full
+                        type: mediafinder
+        'data[accordion_classic_slider]':
+            label: Accordion
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    accordion_open:
+                        label: Accordion
+                        type: dropdown
+                        options:
+                            '': 'DEFAULT - Chiuso'
+                            accordion_open__js: Aperto
+                    titolo:
+                        label: 'Titolo accordion - testo visibile quando il blocco è chiuso'
+                        type: text
+                    descrizione_uno:
+                        label: 'Testo SOPRA la galleria/documenti - per lista numerata utilizzare ''elenco numerico'' + formattazione ''intestazione 3'''
+                        type: richeditor
+                    documento_titolo_uno:
+                        label: '1. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_uno:
+                        label: '1. URL del link esterno'
+                        type: text
+                        span: auto
+                    documento_file_uno:
+                        label: '1. Upload file scaricabile'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_uno:
+                        label: '1. Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                            www: www
+                    divider_due:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    documento_titolo_due:
+                        label: '2. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_due:
+                        label: '2. URL del link esterno'
+                        type: text
+                        span: auto
+                    documento_file_due:
+                        label: '2. Upload file scaricabile'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_due:
+                        label: '2. Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                            www: www
+                    divider_tre:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    documento_titolo_tre:
+                        label: '3. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_tre:
+                        label: '3. URL del link esterno'
+                        type: text
+                        span: auto
+                    documento_file_tre:
+                        label: '3. Upload file scaricabile'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_tre:
+                        label: '3 .Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                            www: www
+                    divider_quattro:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    documento_titolo_quattro:
+                        label: '4. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_quattro:
+                        label: '4. URL del link esterno'
+                        type: text
+                        span: auto
+                    documento_file_quattro:
+                        label: '4. Upload file scaricabile'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_quattro:
+                        label: '4 .Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                            www: www
+                    divider_cinque:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    documento_titolo_cinque:
+                        label: '5. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_cinque:
+                        label: '5. URL del link esterno'
+                        type: text
+                        span: auto
+                    documento_file_cinque:
+                        label: '5. Upload file scaricabile'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_cinque:
+                        label: '5 .Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                            www: www
+                    divider_img_uno:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    immagine_uno:
+                        label: 'Immagine galleria 1'
+                        type: mediafinder
+                        span: auto
+                    immagine_alt_uno:
+                        label: 'Testo ALT immagine 1'
+                        type: text
+                        span: auto
+                    divider_img_due:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    immagine_due:
+                        label: 'Immagine galleria 2'
+                        type: mediafinder
+                        span: auto
+                    immagine_alt_due:
+                        label: 'Testo ALT immagine 2'
+                        type: text
+                        span: auto
+                    divider_img_tre:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    immagine_tre:
+                        label: 'Immagine galleria 3'
+                        type: mediafinder
+                        span: auto
+                    immagine_alt_tre:
+                        label: 'Testo ALT immagine 3'
+                        type: text
+                        span: auto
+                    divider_img_quattro:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    immagine_quattro:
+                        label: 'Immagine galleria 4'
+                        type: mediafinder
+                        span: auto
+                    immagine_alt_quattro:
+                        label: 'Testo ALT immagine 4'
+                        type: text
+                        span: auto
+                    descrizione_due:
+                        label: 'Testo SOTTO la galleria/documenti - per lista numerata utilizzare ''elenco numerico'' + formattazione ''intestazione 3'''
+                        type: richeditor
+        'data[block_cta_documentazione]':
+            label: 'CTA documentazione'
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    titolo:
+                        label: 'Titolo in grassetto'
+                        type: text
+                        span: auto
+                    descrizione:
+                        label: Sottotitolo
+                        type: text
+                        span: auto
+                    cta_url:
+                        label: 'OPZIONE 1: URL del link esterno'
+                        type: text
+                        span: full
+                    upload_pdf:
+                        label: 'OPZIONE 2: Upload file scaricabile'
+                        type: mediafinder
+                        span: full
+                    type_icon:
+                        label: 'Tipologia Icona'
+                        type: dropdown
+                        options:
+                            pdf: pdf
+                            doc: doc
+                            www: www
+        'data[commissione_parcelle]':
+            label: 'Commissione parcelle'
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    nome:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    ruolo:
+                        label: Ruolo
+                        type: text
+                        span: auto
+        'data[gruppi_lavoro]':
+            label: 'Repeater gruppi di lavoro'
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    titolo:
+                        label: Titolo
+                        type: text
+                    descrizione:
+                        label: Descrizione
+                        type: richeditor
+                    cta:
+                        label: 'testo CTA'
+                        type: text
+                        span: auto
+                    cta_url:
+                        label: 'URL CTA'
+                        type: text
+                        span: auto
+                    nominativo_uno:
+                        label: 'Nominativo 1'
+                        type: text
+                        span: auto
+                    ruolo_uno:
+                        label: 'Ruolo 1'
+                        type: text
+                        span: auto
+                    nominativo_due:
+                        label: 'Nominativo 2'
+                        type: text
+                        span: auto
+                    ruolo_due:
+                        label: 'Ruolo 2'
+                        type: text
+                        span: auto
+                    nominativo_tre:
+                        label: 'Nominativo 3'
+                        type: text
+                        span: auto
+                    ruolo_tre:
+                        label: 'Ruolo 3'
+                        type: text
+                        span: auto
+                    nominativo_quattro:
+                        label: 'Nominativo 4'
+                        type: text
+                        span: auto
+                    ruolo_quattro:
+                        label: 'Ruolo 4'
+                        type: text
+                        span: auto
+                    nominativo_cinque:
+                        label: 'Nominativo 5'
+                        type: text
+                        span: auto
+                    ruolo_cinque:
+                        label: 'Ruolo 5'
+                        type: text
+                        span: auto
+                    nominativo_sei:
+                        label: 'Nominativo 6'
+                        type: text
+                        span: auto
+                    ruolo_sei:
+                        label: 'Ruolo 6'
+                        type: text
+                        span: auto
+                    nominativo_sette:
+                        label: 'Nominativo 7'
+                        type: text
+                        span: auto
+                    ruolo_sette:
+                        label: 'Ruolo 7'
+                        type: text
+                        span: auto
+                    nominativo_otto:
+                        label: 'Nominativo 8'
+                        type: text
+                        span: auto
+                    ruolo_otto:
+                        label: 'Ruolo 8'
+                        type: text
+                        span: auto
+        'data[bilanci_content]':
+            label: 'Repeater bilanci'
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    permissions:
+                        label: 'Visibili solo agli iscritti'
+                        type: switch
+                        options:
+                            - true
+                            - false
+                    titolo:
+                        label: Titolo
+                        type: text
+                    descrizione:
+                        label: Descrizione
+                        type: richeditor
+                    allegato_uno_titolo:
+                        label: 'Titolo allegato 1'
+                        type: text
+                    allegato_uno_file:
+                        label: 'Upload allegato 1'
+                        type: mediafinder
+                    allegato_due_titolo:
+                        label: 'Titolo allegato 2'
+                        type: text
+                    allegato_due_file:
+                        label: 'Upload allegato 2'
+                        type: mediafinder
+                    allegato_tre_titolo:
+                        label: 'Titolo allegato 3'
+                        type: text
+                    allegato_tre_file:
+                        label: 'Upload allegato 3'
+                        type: mediafinder
+                    allegato_quattro_titolo:
+                        label: 'Titolo allegato 4'
+                        type: text
+                    allegato_quattro_file:
+                        label: 'Upload allegato 4'
+                        type: mediafinder
+                    allegato_cinque_titolo:
+                        label: 'Titolo allegato 5'
+                        type: text
+                    allegato_cinque_file:
+                        label: 'Upload allegato 5'
+                        type: mediafinder
+                    allegato_sei_titolo:
+                        label: 'Titolo allegato 6'
+                        type: text
+                    allegato_sei_file:
+                        label: 'Upload allegato 6'
+                        type: mediafinder
+        'data[come_attivare_il_tirocinio]':
+            label: 'Come attivare il tirocinio'
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    titolo:
+                        label: 'Titolo blocco'
+                        type: text
+                    descrizione:
+                        label: 'Descrizione blocco'
+                        type: richeditor
+                    titolo_upload_uno:
+                        label: 'Testo upload - 1'
+                        type: text
+                    upload_pdf_uno:
+                        label: 'upload - 1'
+                        type: mediafinder
+                        span: auto
+                    type_icon_uno:
+                        label: 'Tipologia Icona'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                    titolo_upload_due:
+                        label: 'Testo upload - 2'
+                        type: text
+                    upload_pdf_due:
+                        label: 'upload - 2'
+                        type: mediafinder
+                        span: auto
+                    type_icon_due:
+                        label: 'Tipologia Icona'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                    titolo_upload_tre:
+                        label: 'Testo upload - 3'
+                        type: text
+                    upload_pdf_tre:
+                        label: 'upload - 3'
+                        type: mediafinder
+                        span: auto
+                    type_icon_tre:
+                        label: 'Tipologia Icona'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+        'data[block_contatti]':
+            label: 'Aggiungi contatto'
+            span: full
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    titolo:
+                        label: 'Testo area di riferimento (grassetto)'
+                        type: text
+                    nominativo:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_uno:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono:
+                        label: 'Telefono 1'
+                        type: text
+                        span: auto
+                    telefono_bis:
+                        label: 'Telefono 2'
+                        type: text
+                        span: auto
+                    email:
+                        label: email
+                        type: text
+                        span: auto
+                    pec:
+                        label: PEC
+                        type: text
+                        span: auto
+                    web:
+                        label: 'Titolo sito web'
+                        type: text
+                        span: auto
+                    web_url:
+                        label: 'URL sito web'
+                        type: text
+                        span: auto
+        'data[albo_content]':
+            label: 'Albo - Content'
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    titolo:
+                        label: Titolo
+                        type: text
+                    descrizione:
+                        label: Descrizione
+                        type: richeditor
+                    documento_titolo_uno:
+                        label: '1. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_uno:
+                        label: '1. URL: Se inserito verrà automaticamente impostata icona www'
+                        type: text
+                        span: auto
+                    documento_file_uno:
+                        label: '1. Upload Documento'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_uno:
+                        label: '1. Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                    documento_titolo_due:
+                        label: '2. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_due:
+                        label: '2. URL: Se inserito verrà automaticamente impostata icona www'
+                        type: text
+                        span: auto
+                    documento_file_due:
+                        label: '2. Upload Documento'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_due:
+                        label: '2. Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+                    documento_titolo_tre:
+                        label: '3. Titolo documento'
+                        type: text
+                        span: auto
+                    documento_url_tre:
+                        label: 'URL 3: Se inserito verrà automaticamente impostata icona www'
+                        type: text
+                        span: auto
+                    documento_file_tre:
+                        label: '3. Upload Documento'
+                        type: mediafinder
+                        span: auto
+                    documento_icona_tre:
+                        label: '3 .Tipologia Icona documento'
+                        type: dropdown
+                        span: auto
+                        options:
+                            pdf: pdf
+                            doc: doc
+        'data[blocco_generico_galleria]':
+            label: 'Aggiungi immagine'
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    immagine:
+                        label: Immagine
+                        type: mediafinder
+                    immagine_alt:
+                        label: 'Testo Alt'
+                        type: text
+                    immagine_extra:
+                        label: 'Extra info'
+                        type: richeditor
+        'data[fondazione_staff_e_contatti]':
+            label: 'Aggiungi contatto'
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    titolo:
+                        label: 'Titoletto in grassetto sopra i nominativi'
+                        type: text
+                    divider_uno:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_uno:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_uno:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_uno:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    telefono_uno_bis:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    mail_uno:
+                        label: Mail
+                        type: text
+                        span: auto
+                    pec_uno:
+                        label: PEC
+                        type: text
+                        span: auto
+                    info_extra_uno:
+                        label: 'Info extra'
+                        type: textarea
+                    divider_due:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_due:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_due:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_due:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    telefono_due_bis:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    mail_due:
+                        label: Mail
+                        type: text
+                        span: auto
+                    pec_due:
+                        label: PEC
+                        type: text
+                        span: auto
+                    info_extra_due:
+                        label: 'Info extra'
+                        type: textarea
+                    divider_tre:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_tre:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_tre:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_tre:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    telefono_tre_bis:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    mail_tre:
+                        label: Mail
+                        type: text
+                        span: auto
+                    pec_tre:
+                        label: PEC
+                        type: text
+                        span: auto
+                    info_extra_tre:
+                        label: 'Info extra'
+                        type: textarea
+                    divider_quattro:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_quattro:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_quattro:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_quattro:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    telefono_quattro_bis:
+                        label: Telefono
+                        type: text
+                        span: auto
+                    mail_quattro:
+                        label: Mail
+                        type: text
+                        span: auto
+                    pec_quattro:
+                        label: PEC
+                        type: text
+                        span: auto
+                    info_extra_quattro:
+                        label: 'Info extra'
+                        type: textarea
+        'data[blocco_generico_bottone]':
+            label: 'Aggiungi bottone'
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    bottone_testo:
+                        label: Testo
+                        type: text
+                    bottone_url:
+                        label: 'Url - per pagine interne utilizzare il link relativo, esempio: /fondazione/conosci-la-fondazione e NON https://www.ordinearchitettimilano/fondazione/conosci-la-fondazione'
+                        type: text
+        'data[contatti]':
+            label: 'Contatti repeater'
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    titolo_blocco:
+                        label: 'Titolo blocco es: area formazione'
+                        type: text
+                    divider_uno:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_uno:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_uno:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_uno:
+                        label: 'Telefono 1'
+                        type: text
+                        span: auto
+                    telefono_uno_bis:
+                        label: 'Telefono 2'
+                        type: text
+                        span: auto
+                    pec_uno:
+                        label: PEC
+                        type: text
+                        span: auto
+                    mail_uno:
+                        label: mail
+                        type: text
+                        span: auto
+                    divider_due:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_due:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_due:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_due:
+                        label: 'Telefono 1'
+                        type: text
+                        span: auto
+                    telefono_due_bis:
+                        label: 'Telefono 2'
+                        type: text
+                        span: auto
+                    pec_due:
+                        label: PEC
+                        type: text
+                        span: auto
+                    mail_due:
+                        label: mail
+                        type: text
+                        span: auto
+                    divider_tre:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_tre:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_tre:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_tre:
+                        label: 'Telefono 1'
+                        type: text
+                        span: auto
+                    telefono_tre_bis:
+                        label: 'Telefono 2'
+                        type: text
+                        span: auto
+                    pec_tre:
+                        label: PEC
+                        type: text
+                        span: auto
+                    mail_tre:
+                        label: mail
+                        type: text
+                        span: auto
+                    divider_quattro:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_quattro:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_quattro:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_quattro:
+                        label: 'Telefono 1'
+                        type: text
+                        span: auto
+                    telefono_quattro_bis:
+                        label: 'Telefono 2'
+                        type: text
+                        span: auto
+                    pec_quattro:
+                        label: PEC
+                        type: text
+                        span: auto
+                    mail_quattro:
+                        label: mail
+                        type: text
+                        span: auto
+                    divider_cinque:
+                        label: ''
+                        type: text
+                        readOnly: true
+                        span: full
+                    nominativo_cinque:
+                        label: Nominativo
+                        type: text
+                        span: auto
+                    cellulare_cinque:
+                        label: Cellulare
+                        type: text
+                        span: auto
+                    telefono_cinque:
+                        label: 'Telefono 1'
+                        type: text
+                        span: auto
+                    telefono_cinque_bis:
+                        label: 'Telefono 2'
+                        type: text
+                        span: auto
+                    pec_cinque:
+                        label: PEC
+                        type: text
+                        span: auto
+                    mail_cinque:
+                        label: mail
+                        type: text
+                        span: auto
+        'data[slides]':
+            label: Slide
+            hidden: true
+            type: repeater
+            tab: Varie
+            form:
+                fields:
+                    title:
+                        label: 'Titolo Slide'
+                        type: text
+                        span: full
+                    image:
+                        label: Immagine
+                        type: mediafinder
+                        mode: image
+                        span: auto
+                    logo:
+                        label: Logo
+                        type: mediafinder
+                        mode: image
+                        span: auto
+                    text:
+                        label: Testo
+                        type: richeditor
+                        span: full
+                        size: small
+        'data[shortcuts]':
+            label: Links
+            hidden: true
+            type: repeater
+            span: full
+            tab: Varie
+            form:
+                fields:
+                    label:
+                        label: Etichetta
+                        span: auto
+                        type: text
+                    url:
+                        label: URL
+                        span: auto
+                        type: text
+        'data[highlight_blocks]':
+            label: Blocchi
+            hidden: true
+            type: repeater
+            span: full
+            tab: Varie
+            form:
+                fields:
+                    intro:
+                        label: 'Occhiello introduttivo'
+                        span: full
+                        type: text
+                    title:
+                        label: Titolo
+                        span: full
+                        type: text
+                    text:
+                        label: Testo
+                        type: richeditor
+                        span: full
+                    text_color:
+                        label: 'Colore testo'
+                        type: dropdown
+                        span: auto
+                        options: getColorOptions
+                    bg_color:
+                        label: 'Colore sfondo'
+                        type: dropdown
+                        span: auto
+                        options: getColorOptions
+                    link:
+                        label: Link
+                        span: auto
+                        type: text
+                    cta:
+                        label: CTA
+                        span: auto
+                        type: text
+                    image:
+                        label: Immagine
+                        type: mediafinder
+                        mode: image
+        'data[block_evento]':
+            label: 'Programma'
+            span: full
+            hidden: true
+            type: repeater
+            form:
+                fields:
+                    evento_title:
+                        label: 'Titolo Evento'
+                        type: text
+                        span: full
+                    evento_subtitle:
+                        label: 'Sottotitolo Evento'
+                        type: text
+                        span: full
+                    evento_type:
+                        label: 'Tipo Evento'
+                        type: text
+                        span: full
+                    evento_category:
+                        label: 'Categoria Evento'
+                        type: text
+                        span: auto
+                    evento_category_color:
+                        label: 'Colore categoria Evento'
+                        type: dropdown
+                        options:
+                            'red': 'rosso'
+                            'yellow': 'giallo'
+                            'cyan': 'ciano'
+                            'blue': 'blu'
+                        span: auto
+                    evento_info:
+                        label: 'Info Evento'
+                        type: richeditor
+                        span: auto   
+                    evento_descr:
+                        label: 'Descrizione Evento'
+                        type: richeditor
+                        span: auto                                  
+                    cta_url:
+                        label: 'Link'
+                        type: text
+                        span: full
+        'data[block_sections]':
+            label: 'Sezione'
+            span: full
+            type: repeater
+            tab: 'Repeater'
+            hidden: true
+            form:
+                fields:
+                    section_title:
+                        label: 'Titolo Sezione'
+                        type: text
+                        span: full
+                    section_subtitle:
+                        label: 'Sottotitolo Sezione'
+                        type: text
+                        span: full
+                    section_image:
+                        label: Immagine
+                        type: mediafinder
+                        mode: image 
+                    section_descr:
+                        label: 'Descrizione Sezione'
+                        type: richeditor
+                        span: auto                                  
+                    cta_url:
+                        label: 'Link'
+                        type: text
+                        span: full
+        'data[block_logos]':
+            label: 'Loghi'
+            span: full
+            type: repeater
+            hidden: true
+            form:
+                fields:
+                    logo_image:
+                        label: Immagine
+                        type: mediafinder
+                        mode: image 
+                        span: auto    
+                    logo_alt:
+                        label: 'Testo alternativo'
+                        type: text
+                        span: auto                                
+                    logo_url:
+                        label: 'Link'
+                        type: text
+                        span: auto
+                    logo_url_blank:
+                        label: 'Apri in nuova pagina'
+                        type: switch
+                        span: auto

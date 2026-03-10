@@ -1,0 +1,11 @@
+{% for key,value in submission_data %}
+<p>{{ key }}:<br>
+{% if value is iterable %}
+    {% for value_key,value_value in value %}
+        - {{ value_key }}: {{ value_value }}<br>
+    {% endfor %}
+{% else %}
+{{ value }}
+{% endif %}
+</p>
+{% endfor %}

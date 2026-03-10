@@ -1,0 +1,40 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+
+  author:
+    label: Autore
+    modelClass: Quivi\Spaghettiboost\Models\Author
+    conditions: author_id in (:value)
+    nameFrom: full_name
+  
+  category:
+    label: Categoria
+    modelClass: Quivi\Spaghettiboost\Models\Postcategory
+    conditions: category_id in (:value)
+    nameFrom: name
+
+  published:
+    label: Offline
+    type: checkbox
+    default: 0
+    conditions: published <> true
+  highlight:
+    label: Evidenza
+    type: checkbox
+    default: 0
+    conditions: highlight = true
+  publish_date:
+    label: Pubblicazione
+    type: date
+    conditions:
+        after: publish_date >= ':value'
+        between: publish_date >= ':after' AND publish_date <= ':before'
+  created_at:
+    label: Creazione
+    type: date
+    conditions:
+        after: created_at >= ':value'
+        between: created_at >= ':after' AND created_at <= ':before'

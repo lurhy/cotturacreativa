@@ -1,0 +1,71 @@
+
+<div id="{{ __SELF__.id }}container" class="q_spaghetti-container lg:py-4 py-2 lg:pb-[20px] flex-grow">
+    <form class="h-full"
+        data-request="{{ __SELF__ }}::onSignup"
+        data-request-update="'{{ __SELF__ }}::result': '#{{ __SELF__.id }}container'">
+
+        <div class="flex flex-col justify-between h-full">
+
+            <header class="lg:w-1/2 ">
+                <h3 class="text-13 uppercase">
+                    {% if this.param.lang == 'it' %}
+                    VUOI SAPERNE DI PIÙ?
+                    {% else %}
+                    BE THE FIRST TO KNOW
+                    {% endif %}
+                </h3>
+
+                <p class="text-18">
+                    {% if this.param.lang == 'it' %}
+                        Scrivi la tua mail per ricevere la newsletter di Cottura Creativa.
+                    {% else %}
+                        Sign up for Cottura Creativa emails to be the first to see inspiring and exclusive contents.
+                    {% endif %}
+                </p>
+            </header>
+
+
+            <main class="input-group lg:w-1/2 ">
+
+                <input required name="email" type="text" class="block mb-2 text-20 pb-2 lg:text-34 border-b border-black w-full bg-transparent placeholder:text-black focus:outline-none"
+                       placeholder="{% if this.param.lang == 'it' %}Digita qui il tuo indirizzo email{% else %}Enter your email address here{% endif %}"/>
+
+                <div class="q_custom-input">
+                    <div>
+                        <input required value="1" type="radio" id="privacy" name="privacy"  class="hidden" >
+                        <label for="privacy" class="cursor-pointer">
+                            <span class="text-13 relative -top-0.5">
+                            {% if this.param.lang == 'it' %}
+                                Acconsento ai termini di privacy policy di Cottura Creativa.
+                            {% else %}
+                                I agree to the Cottura Creativa privacy policy terms.
+                            {% endif %}
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer class="flex items-center justify-between">
+                <div class="">
+                    <button class="q_btn-black validate-btn cursor-pointer" type="submit">
+                        {% if this.param.lang == 'it' %}
+                            Iscriviti
+                        {% else %}
+                            Subscribe
+                        {% endif %}
+                    </button>
+                </div>
+                <div class="ml-auto space-x-4">
+                    <a href="https://www.instagram.com/cotturacreativa/" target="_blank" class="text-20 hover:opacity-30 opacity-100">Instagram</a>
+                    <a href="https://www.linkedin.com/company/cotturacreativa/" target="_blank" class="text-20 hover:opacity-30 opacity-100">Linkedin</a>
+                </div>
+            </footer>
+
+
+        </div>
+
+    </form>
+
+</div>

@@ -1,0 +1,218 @@
+<div class="z-[101] h-full top-0 fixed -left-[530px] lg:w-[530px] w-full transition-all duration-300 max-w-[530px]"
+    x-show="$store.StoreGlobal.isFilterOpen">
+
+    <div class="sticky top-0 overflow-auto h-screen">
+        
+        <div class="q_spaghetti-container lg:py-4 py-2">
+            <div class="flex justify-between text-13">
+                <span>{{ 'Filtri'|_ }}</span>
+                <button class="lg:hover:opacity-30" @click="$store.StoreGlobal.isFilterOpen = false">{{'Chiudi'|_}}</button>
+            </div>
+        </div>
+
+        <div class="space-y-6 q_spaghetti-container lg:mt-[130px] mt-20 mb-4">
+        
+            {# FILTRI CATEGORIA #}
+            <div>
+                <input type="checkbox" id="c-filter-product-type" class="hidden" data-accordion-input-dk> {# Accordion #}
+
+                <label for="c-filter-product-type">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Tipologia'|_ }}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for category in products_categories %}
+                                    <button class="text-left" data-name="category[]" data-value="{{category.id}}" x-bind="onFiltersContents">{{ category.name }}</button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </label>
+                
+            </div>
+
+            {# FILTRI ARTISTI #}
+            <div>
+                <input type="checkbox" id="c-filter-product-artists" class="hidden" data-accordion-input-dk> {# Accordion #}
+
+                <label for="c-filter-product-artists">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Artisti'|_ }}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for artist in products_artists %}
+                                    <button class="text-left" data-name="artists[]" data-value="{{artist.id}}" x-bind="onFiltersContents">{{ artist.nickname }}</button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </label>
+                
+            </div>
+
+            {# FILTR BRAND #}
+            <div>
+                <input type="checkbox" id="c-filter-product-brand" class="hidden" data-accordion-input-dk> {# Accordion #}
+
+                <label for="c-filter-product-brand">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Brand'|_ }}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for brand in products_brands %}
+                                    <button class="text-left" data-name="brands[]" data-value="{{brand.id}}" x-bind="onFiltersContents">{{ brand.name }}</button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </label>
+                
+            </div>
+
+            {# FILTRO ANNI #}
+            <div>
+                <input type="checkbox" id="c-filter-product-years" class="hidden" data-accordion-input-dk> {# Accordion #}
+
+                <label for="c-filter-product-years">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Anno'|_ }}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for year in products_years %}
+                                    <button class="text-left" data-name="years[]" data-value="{{year}}" x-bind="onFiltersContents">{{ year }}</button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </label>
+                
+            </div>
+
+            {# FILTRO CATEGORIE DIMENSIONI #}
+            <div>
+                <input type="checkbox" id="c-filter-product-size" class="hidden" data-accordion-input-dk> {# Accordion #}
+
+                <label for="c-filter-product-size">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Dimensioni'|_ }}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for sizeCategory in products_sizeCategories %}
+                                    <button class="text-left" data-name="sizeCategories[]" data-value="{{sizeCategory}}" x-bind="onFiltersContents">
+                                        {% if sizeCategory == 0 %}
+                                            {{'Piccolo'|_}} (< 40 cm)
+                                        {% elseif sizeCategory == 1 %}
+                                            {{'Medio'|_}} (40-100 cm)
+                                        {% elseif sizeCategory == 2 %}
+                                            {{'Grande'|_}} (> 100 cm)
+                                        {% endif %}
+                                    </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </label>
+                
+            </div>
+
+            {# FILTRO MATERIALI #}
+            <div>
+                <input type="checkbox" id="c-filter-product-meterials" class="hidden" data-accordion-input-dk> {# Accordion #}
+
+                <label for="c-filter-product-meterials">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Materiale'|_ }}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for material in products_materials %}
+                                    <button class="text-left" data-name="materials[]" data-value="{{material.id}}" x-bind="onFiltersContents">
+                                        {{material.name}}
+                                    </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </label>
+                
+            </div>
+
+            {# FILTRO FORMAT #}
+            <div>
+                <input type="checkbox" id="c-filter-product-medium" class="hidden" data-accordion-input-dk> {# Accordion #}
+
+                <label for="c-filter-product-medium">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Medium'|_ }}</span>
+                        <div data-accordion-icon-dk>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content-dk>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for format in products_formats %}
+                                    <button class="text-left" data-name="formats[]" data-value="{{format.id}}" x-bind="onFiltersContents">
+                                        {{format.name}}
+                                    </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </label>
+            </div>
+
+        </div>
+    </div>
+
+</div>

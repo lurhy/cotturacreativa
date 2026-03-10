@@ -1,0 +1,49 @@
+<section class="relative" 
+    x-data="{ isShowing : false , currentLetter : undefined }" 
+    :class="isShowing && 'c-is-showing' ">
+
+    <div class="grid lg:grid-cols-12 pt-2.5">
+
+        <div class="lg:mb-12 lg:block hidden">
+            <ul class="uppercase text-13 lg:h-max lg:sticky lg:top-[70px]">
+                {% for initial, artists in grouped_initial_artists %}
+                    <li class="opacity-50 hover:opacity-100" :class="currentLetter == 'current-{{initial|lower}}' && '!opacity-100' ">
+                    <a class="block" href="#current-{{ initial|lower }}" @click="currentLetter = 'current-{{ initial|lower }}'">
+                        {{ initial }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="lg:col-span-11 lg:mb-12 mb-10"> 
+
+            <div class="grid grid-cols-3 text-13 uppercase mb-2">
+                <span class="lg:col-span-1 col-span-2 ">{{'Nome'|_}}</span>
+                <span class="lg:inline-block hidden">{{'Origine'|_}}</span>
+                <span class="lg:text-left text-right lg:mr-0 mr-[30px]">{{'Anno'|_}}</span>
+            </div>
+
+            <div id="artists_list" x-init="setTimeout(()=>{currentLetter = 'current-a'}, 250)">
+                {% partial 'pages/artists/artists_list' %}
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% set index = 0 %}
+
+{% for initial, artists in results %}
+    {% for artist in artists %}
+        {% set index = index + 1 %}
+    {% endfor %}
+{% endfor %}
+
+{% if search|length == 0 and index > 66 %}
+    <div class="flex justify-center items-center mb-12" @click="shownAll = true;" x-show="!shownAll" x-cloak>
+        <button class="q_btn-black">{{ 'Scopri tutti'|_ }}</button>
+    </div>
+{% endif %}

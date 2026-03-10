@@ -1,0 +1,10 @@
+name: Categoria
+form: $/quivi/spaghettiboost/models/postcategory/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Postcategory
+defaultRedirect: quivi/spaghettiboost/postcategories
+create:
+    redirect: 'quivi/spaghettiboost/postcategories/update/:id'
+    redirectClose: quivi/spaghettiboost/postcategories
+update:
+    redirect: quivi/spaghettiboost/postcategories
+    redirectClose: quivi/spaghettiboost/postcategories

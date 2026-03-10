@@ -1,0 +1,26 @@
+columns:
+    # id:
+    #     label: ID
+    #     type: number
+    name:
+        label: 'Nome Form'
+        type: text
+        searchable: true
+    # description:
+    #     label: Descrizione
+    #     type: text
+    #     searchable: true
+    submissions_count:
+        label: Sottoscrizioni
+        type: number
+    date_from:
+        label: 'Data Inizio'
+        format: d/m/Y H:m
+        type: datetime
+    date_to:
+        label: 'Data Fine'
+        format: d/m/Y H:m
+        type: datetime
+    published:
+        label: Pubblica
+        type: switch

@@ -1,0 +1,25 @@
+{% set is_in_stock = stock > 0 %}
+{% set can_purchase_out_of_stock = item.allow_out_of_stock_purchases %}
+{% set is_stock_defined = stock is not null %}
+
+{% if item.spaghetti_is_preorder %}
+    <div class="mall-product__add-to-cart-form">
+        <button type="submit" class="mall-add-to-cart-button q_btn-green-text-black w-full text" data-attach-loading>
+            {{ 'Pre-ordina' |_ }}
+        </button>
+    </div>
+{% elseif is_in_stock or can_purchase_out_of_stock %}
+    <div class="mall-product__add-to-cart-form">
+        <button type="submit" class="mall-add-to-cart-button q_btn-black w-full text" data-attach-loading>
+            {{ 'offline.mall::frontend.cart.add'|trans }}
+        </button>
+    </div>
+{% else %}
+    <div class="q_btn-black w-full text-13 text-center pointer-events-none" data-attach-loading>
+        {% if not is_in_stock and is_stock_defined %}
+            {{ 'Sold out'|_ }}
+        {% else %}
+            {{ 'Controllando il magazzino..'|_ }}
+        {% endif %}
+    </div>
+{% endif %}

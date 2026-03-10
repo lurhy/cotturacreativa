@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .q_product-pagination {
+        .swiper-pagination-bullet {
+            @apply my-5 rounded-none relative overflow-hidden h-[80px] w-[80px] bg-transparent flex-grow;
+            &::before {
+                content: "";
+                @apply w-full left-0 top-1/2 h-[2px] -translate-y-1/2 absolute bg-black bg-opacity-80;
+            }
+            &.swiper-pagination-bullet-active {
+                &::before {
+                    background-color: black;
+                }
+            }
+        }
+    }
+}
+
+.q_custom-input input[type="checkbox"] + label:before,
+.q_custom-input input[type="radio"] + label:before {
+    height: 8px !important;
+    width: 8px !important;
+    flex-shrink: 0;
+}

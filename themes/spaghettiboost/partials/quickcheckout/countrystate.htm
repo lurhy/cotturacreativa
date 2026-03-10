@@ -1,0 +1,42 @@
+{% set type = type|default(form_value('type')) %}
+{% set countryId = form_value(type ~ '_country_id') %}
+{% set stateId = form_value(type ~ '_state_id') %}
+
+{# If only one country is available it can be preselected. #}
+{% if (__SELF__.countries|length) == 1 %}
+    {% set countryId = (__SELF__.countries|keys)[0] %}
+{% endif %}
+
+{% if country %}
+    {% set id = type ~ '_country_id' %}
+    <div class="mall-form-control select-form"> {#country#}
+            <label class="hidden" for="{{ id }}">{{ 'offline.mall::frontend.form.country'|trans }}</label>
+            {{ form_select_country(id, countryId, {
+                id: type ~ '_country_id',
+                emptyOption: ('Paese / regione'|_),
+                'data-request': 'onInit',
+                'data-request-data' : ("type: '" ~ type ~ "'"),
+                'data-request-success': '$.publish("mall.address.update")',
+                'data-request-update': {
+                    (__SELF__ ~ '::countrystate'): ('#countryState_' ~ type)
+                },
+                '@change' : 'user.' ~ type ~ '_states = $event.target.options[$event.target.selectedIndex].text',
+                'x-init' : 'user.' ~ type ~ '_states = $el.options[1].text',
+            }) }}
+            <div data-validate-for="{{ id }}"></div>
+    </div>
+    {% else %}
+     
+    {# {% if __SELF__.useState %} #}
+    {% set id = type ~ '_state_id' %}
+    <div class="mall-form-control select-form">
+        <label class="hidden" for="{{ id }}">{{ 'offline.mall::frontend.form.state'|trans }}</label>
+        {{ form_select_state(id, countryId, stateId, {
+            id: id,
+            emptyOption: ('Provincia'|_),
+            '@change' : 'user.' ~ type ~ '_country = $event.target.options[$event.target.selectedIndex].text',
+        }) }}
+        <div data-validate-for="{{ id }}"></div>
+    </div>
+    {# {% endif %} #}
+{% endif %}

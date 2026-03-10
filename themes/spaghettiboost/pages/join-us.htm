@@ -1,0 +1,83 @@
+url = "/join-us"
+layout = "default"
+title = "Join us"
+
+[viewBag]
+activeMenu = "join-us"
+
+[spaghetti_registrations]
+==
+{# Hero #}
+<div id="resultcontainer" class="bg-black text-white">
+
+    <section class="q_spaghetti-container">
+
+        <div class="max-w-[833px] lg:pt-4 lg:pb-12 pb-14">
+
+            <h1 class="lg:text-80 text-38 uppercase lg:pt-0 pt-4">{{ 'JOIN US'|_ }}</h1>
+            <h2 class="lg:text-34 text-26 inline-block py-2">{{'Vuoi entrare a far parte di Cottura Creativa ? Che tu sia un artista, un creativo o un designer, un critico o  curatore, uno scrittore o un content creator, un musicista o un performer oppure hai in mente semplicemente un progetto che vorresti realizzare.'|_}}</h2>
+            <div class="grid lg:grid-cols-2 grid-cols-1 lg:gap-8">
+                <h3>{{'Per collaborare con noi basta pensare out of the box, essere entusiasti di sperimentare e essere portatori di visioni innovative.'|_}}</h3>
+                <h3>{{'Cottura Creativa amplifica, accelera, agevola, individua sinergie, innova e riporta il processo creativo al centro della filiera.'|_}}</h3>
+            </div>
+
+            <div class="lg:mt-12 mt-16 lg:mb-28 mb-24">
+                <div class="flex space-x-2">
+                    <a href="{{ 'services'|page }}" class="q_btn-white">{{'Scopri servizi'|_}}</a>
+                    <a href="{{ 'calls/calls'|page }}" class="q_btn-white">{{'Scopri le call'|_}}</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="q_spaghetti-container lg:pb-32 pb-36" id="q_forms" x-data="{ check : false , privacy : false}" :class="check && 'q_check' ">
+
+        <span class="text-13 uppercase inline-block">{{'Form di iscrizione'|_}}</span>
+
+        <form class="flex flex-col space-y-6 lg:text-34 text-26 lg:w-8/12 lg:-mt-0"
+            method="POST"
+            data-request="onReceiveRegistration"
+            data-request-files
+            enctype="multipart/form-data"
+            data-request-update="'mailchimpSignup::result': '#resultcontainer'"
+            id="subscription-join-us"
+        >
+
+        <input type="hidden" name="lang" value="{{ this.site.code }}">
+        <input type="hidden" name="origin" value="joinus">
+
+            <div class="grid lg:grid-cols-2 grid-cols-1 gap-x-6 lg:gap-y-0 gap-y-6">
+                {% partial 'forms/text' name="firstname" placeholder="Nome*" required=true %}
+                {% partial 'forms/text' name="lastname" placeholder="Cognome" %}
+            </div>
+
+            {% partial 'forms/date' name="birthdate" %}
+            {% partial 'forms/email' name="email" placeholder="Indirizzo email*" required=true %}
+            {% partial 'forms/number' name="tel" placeholder="Telefono" %}
+
+            {% partial 'forms/q_select' %}
+
+            {% partial 'forms/files' id="cv" placeholder="Carica CV" %}
+
+            {% partial 'forms/files' id="portfolio" placeholder="Carica portfolio" %}
+
+            <div class="q_custom-input lg:py-6 pt-2 pb-6 lg:space-y-6 space-y-2">
+                <div class="lg:text-18 text-13">
+                    <input x-ref="submit" @change="privacy = $refs.submit.checked" type="checkbox" id="privacy_policy" name="privacy_policy" class="hidden">
+                    <label class="cursor-pointer" for="privacy_policy">{{'Dichiaro di aver letto e compreso i termini di'|_}} <a class="underline" href="{{ 'privacy-policy'|page }}">privacy policy</a> {{'di Cottura Creativa'|_}}.</label>
+                </div>
+            </div>
+
+            <input x-bind:disabled="!privacy"  type="submit" value="{{ 'Iscriviti'|_ }}" @click="check = true" class="q_btn-white mr-auto cursor-pointer !bg-white  hover:!bg-c-green">
+
+        </form>
+
+    </section>
+
+</div>
+
+{% put cursor %}
+    {% partial 'cursor' classCursor="q_cursor-white" %}
+{% endput %}

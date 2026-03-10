@@ -1,0 +1,155 @@
+v1.0.1:
+    - 'Initialize plugin'
+v1.0.2:
+    - 'Created table quivi_spaghettiboost_members'
+    - builder_table_create_quivi_spaghettiboost_members.php
+v1.0.3:
+    - 'Created table quivi_spaghettiboost_artists'
+    - builder_table_create_quivi_spaghettiboost_artists.php
+v1.0.4:
+    - 'Created table quivi_spaghettiboost_artworks'
+    - builder_table_create_quivi_spaghettiboost_artworks.php
+v1.0.5:
+    - 'Created table quivi_spaghettiboost_posts'
+    - builder_table_create_quivi_spaghettiboost_posts.php
+v1.0.6:
+    - 'Created table quivi_spaghettiboost_artists_products'
+    - builder_table_create_quivi_spaghettiboost_artists_products.php
+v1.0.7:
+    - 'Created table quivi_spaghettiboost_tags'
+    - builder_table_create_quivi_spaghettiboost_tags.php
+v1.0.8:
+    - 'Created table quivi_spaghettiboost_posts_tags'
+    - builder_table_create_quivi_spaghettiboost_posts_tags.php
+v1.0.9:
+    - 'Created table quivi_spaghettiboost_tickets'
+    - builder_table_create_quivi_spaghettiboost_tickets.php
+v1.0.10:
+    - '*** Updated table offline_mall_products ***'
+    - update_offline_mall_products.php
+v1.0.11:
+    - 'Created table quivi_spaghettiboost_materials'
+    - builder_table_create_quivi_spaghettiboost_materials.php
+v1.0.12:
+    - 'Created table quivi_spaghettiboost_formats'
+    - builder_table_create_quivi_spaghettiboost_formats.php
+v1.0.13:
+    - '*** Updated table offline_mall_products ***'
+    - update_offline_mall_products_2.php
+v1.0.14:
+    - 'Created table quivi_spaghettiboost_postcategories'
+    - builder_table_create_quivi_spaghettiboost_postcategories.php
+v1.0.15:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts.php
+v1.0.16:
+    - 'Created table quivi_spaghettiboost_authors'
+    - builder_table_create_quivi_spaghettiboost_authors.php
+v1.0.17:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_2.php
+v1.0.18:
+    - 'Updated table quivi_spaghettiboost_authors'
+    - builder_table_update_quivi_spaghettiboost_authors.php
+v1.0.19:
+    - 'Created table quivi_spaghettiboost_callscategories'
+    - builder_table_create_quivi_spaghettiboost_callscategories.php
+v1.0.20:
+    - 'Created table quivi_spaghettiboost_calls'
+    - builder_table_create_quivi_spaghettiboost_calls.php
+v1.0.21:
+    - 'Created table quivi_spaghettiboost_calls_callscategories'
+    - builder_table_create_quivi_spaghettiboost_calls_callscategories.php
+v1.0.22:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_3.php
+v1.0.23:
+    - 'Updated table quivi_spaghettiboost_calls'
+    - builder_table_update_quivi_spaghettiboost_calls.php
+v1.0.24:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_4.php
+v1.0.25:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_5.php
+v1.0.26:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_6.php
+v1.0.27:
+    - 'Updated table quivi_spaghettiboost_postcategories'
+    - builder_table_update_quivi_spaghettiboost_postcategories.php
+v1.0.28:
+    - 'Updated table quivi_spaghettiboost_postcategories'
+    - builder_table_update_quivi_spaghettiboost_postcategories_2.php
+v1.0.29:
+    - 'Updated table quivi_spaghettiboost_members'
+    - builder_table_update_quivi_spaghettiboost_members.php
+v1.0.30:
+    - 'Updated table quivi_spaghettiboost_artists'
+    - builder_table_update_quivi_spaghettiboost_artists.php
+v1.0.31:
+    - 'Updated table quivi_spaghettiboost_artists'
+    - builder_table_update_quivi_spaghettiboost_artists_2.php
+v1.0.32:
+    - '*** Updated table offline_mall_products ***'
+    - update_offline_mall_products_3.php
+v1.0.33:
+    - '*** Updated table offline_mall_products ***'
+    - update_offline_mall_products_4.php
+v1.0.34:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_4.php
+v1.0.35:
+    - 'Created table quivi_spaghettiboost_registrations'
+    - builder_table_create_quivi_spaghettiboost_registrations.php
+v1.0.36:
+    - 'Updated table quivi_spaghettiboost_members'
+    - builder_table_update_quivi_spaghettiboost_members_2.php
+v1.0.37:
+    - '*** Updated table offline_mall_products ***'
+    - update_offline_mall_products_5.php
+v1.0.38:
+    - 'Created table quivi_spaghettiboost_partners'
+    - builder_table_create_quivi_spaghettiboost_partners.php
+v1.0.39:
+    - 'Created table quivi_spaghettiboost_medias'
+    - builder_table_create_quivi_spaghettiboost_medias.php
+v1.0.40:
+    - 'Created table quivi_spaghettiboost_posts_medias'
+    - builder_table_create_quivi_spaghettiboost_posts_medias.php
+v1.0.42:
+    - 'Created table quivi_spaghettiboost_posts_categories'
+    - builder_table_create_quivi_spaghettiboost_posts_categories.php
+v1.0.43:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_7.php
+v1.0.44:
+    - 'Updated table quivi_spaghettiboost_tags'
+    - builder_table_update_quivi_spaghettiboost_tags.php
+v1.0.45:
+    - 'Updated table quivi_spaghettiboost_postcategories'
+    - builder_table_update_quivi_spaghettiboost_postcategories.php
+v1.0.46:
+    - '*** Updated table offline_mall_products ***'
+    - update_offline_mall_products_6.php
+v1.0.47:
+    - '*** Updated table offline_mall_products ~ SEO ***'
+    - update_offline_mall_products_7.php
+v1.0.48:
+    - 'Updated table quivi_spaghettiboost_artists'
+    - builder_table_update_quivi_spaghettiboost_artists_3.php
+v1.0.49:
+    - 'Updated table quivi_spaghettiboost_posts'
+    - builder_table_update_quivi_spaghettiboost_posts_8.php
+v1.0.50:
+    - 'Updated table quivi_spaghettiboost_calls'
+    - builder_table_update_quivi_spaghettiboost_calls.php
+v1.0.51:
+    - 'Updated table quivi_spaghettiboost_members'
+    - builder_table_update_quivi_spaghettiboost_members_3.php
+v1.0.52:
+    - 'Updated table quivi_spaghettiboost_artists ~ aggiunta campo enable_artist'
+    - builder_table_update_quivi_spaghettiboost_artists_4.php
+v1.0.53:
+    - 'Created table quivi_spaghettiboost_products_materials'
+    - builder_table_create_quivi_spaghettiboost_products_materials.php

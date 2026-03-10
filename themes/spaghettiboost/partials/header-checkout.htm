@@ -1,0 +1,8 @@
+[cart cartButton]
+==
+
+<header class="q_spaghetti-container bg-c-green py-[15px] h-[72px] flex justify-between">
+    {% partial 'svg/simple-logo.htm'%}
+    <button class="text-13 h-max" x-data @click="if(document.referrer === '') { window.location='/' } else { history.back() }">{{'Chiudi'|_}}</button>
+</header>
+

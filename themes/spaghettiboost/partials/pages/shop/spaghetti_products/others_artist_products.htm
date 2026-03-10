@@ -1,0 +1,30 @@
+<div class="overflow-hidden grid lg:grid-cols-4 grid-cols-2 lg:gap-x-2.5 gap-x-[6px] gap-y-[50px] mb-32">
+
+    {% for product in others_artist_products %}
+    
+        <div x-data="{ shown : false }" x-intersect:enter="shown = true">
+            
+            <a href="{{ productPage|page({slug: product.slug, variant: product.variantHashId}) }}" 
+                class="flex flex-col mt-auto hover:text-c-darkGray" 
+                x-cloak x-show="shown" x-transition:enter.scale.0.duration.500ms
+            >
+                {% if product.image.path %}
+                    <img src="{{ product.cover.thumb(null, 240) }}" alt="{{ product.name|default('') }} cover" class="w-full">
+                {% else %}
+                    <div class="aspect-square w-full object-cover bg-c-green"></div>
+                {% endif %}
+
+                <div class="text-13">
+                    {% for artist in product.artists %}
+                        <span class="block uppercase">{{ artist.firstname }} {{ artist.lastname }}</span>
+                    {% endfor %}
+                    <span class="block">{{ product.name }}{% if product.spaghetti_produced_at|date('Y') %}, {{ product.spaghetti_produced_at|date('Y') }}{% endif %}</span>
+                    <span class="block">{{ product.prices[0].toArray.price_formatted}}</span>
+                </div>
+
+            </a>
+        </div>
+        
+    {% endfor %}    
+
+</div>

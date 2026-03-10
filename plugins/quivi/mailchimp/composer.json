@@ -1,0 +1,5 @@
+{
+    "require": {
+        "nztim/mailchimp": "^5.3"
+    }
+}

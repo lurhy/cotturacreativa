@@ -1,0 +1,27 @@
+<div x-data="BannerCall()" class="fixed lg:right-[15px] right-0 bottom-0 z-[999] lg:mb-[15px] lg:w-auto w-full">
+    <div class="bg-c-green lg:w-[320px] w-full py-3" x-show="isOpen">
+        <div class="px-2.5">
+            <div class="flex flex-col h-full">
+
+                <div class="flex flex-row justify-between items-center lg:mb-0 mb-1">
+                    <span class="lg:text-34 text-13 inline-block lg:pb-1">{{ call_panel.call_panel_bar_title|_ }}</span>
+                    <button class="text-13" x-bind="button">{{ 'Chiudi'|_ }}</button>
+                </div>
+
+                {% if call.cover.path %}
+                    <img src="{{ call.cover.path }}" alt="{{ call.title }} cover" class="w-full pt-1 pb-3 lg:block hidden">
+                {% endif %}
+
+                <h3 class="flex flex-grow lg:text-34">{{ call.title }}</h3>
+
+                {% if call_panel.call_panel_bar_abstract %}
+                    <p class="lg:inline-block hidden lg:text-18 text-13 py-1 break-words">{{ call_panel.call_panel_bar_abstract }}</p>
+                {% endif %}
+                
+                <div class="lg:mt-10 mt-4">
+                    <a class="q_btn-black text-13" href="{{ 'calls/focus-call'|page({ call_slug: call.slug }) }}">Partecipa ora</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+handle: paragraph
+name: Paragrafo
+section: QUIVI
+contexts:
+    - post
+form:
+    fields:
+        comment_p:
+            type: hint
+            comment: "Per colorare il testo, selezionalo e utilizza il pulsante di barratura."
+        paragraph:
+            label: Paragrafo
+            span: full
+            toolbarButtons: paragraphFormat|formatUL|underline|italic|superscript|insertLink|strikeThrough
+            type: richeditor
+

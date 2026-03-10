@@ -1,0 +1,78 @@
+{# <header class="mall-quick-checkout__collapsible-header bg-c-green">
+    {# <h2 class="mall-quick-checkout__heading">{{ 'offline.mall::frontend.payment'|trans }}</h2>
+    <div class="mall-quick-checkout__collapsible-summary">
+        {% if cart.payment_method is defined %}
+            {{ cart.payment_method.name|default(null) }}
+        {% endif %}
+    </div> 
+    <h2 class="mall-quick-checkout__heading text-13 uppercase mb-4">{{'Carta di credito'|_}}</h2>
+</header> #}
+
+<section class="mall-quick-checkout__collapsible-content pb-5 pt-4 border-t border-b border-black" :class="[step < 3 && 'opacity-30']">
+
+    <h3 class="text-34">{{'Pagamento'|_}}</h3>
+
+    <div class="mall-quick-checkout__collapsible-inner" :class="step < 3 ? 'pointer-events-none opacity-0 h-0 w-0' : 'pt-6 pb-8' ">
+
+        {% for method in __SELF__.paymentMethods %}
+
+            {% set isActiveMethod = cart.payment_method.id == method.id %}
+
+            <div class="max-w-xl">
+                <div class="border-l border-r border-black rounded-[3px] border-b {% if loop.first %}border-t{% endif %}">
+                    <a href="javascript:;" 
+                        class="mall-quick-checkout__toggle-option mb-4"
+                        data-request="onChangePaymentMethod" data-request-data="id: '{{ method.id }}'" data-request-success="$.publish('mall.cart.paymentMethodChanged', data)">
+                        
+                        <div class="mall-quick-checkout__toggle-option-text lg:text-20 text-13">
+                            <div class="flex space-x-2 items-center px-3 py-2.5 {% if isActiveMethod %} border-b border-black bg-black rounded-bl-[3px] rounded-br-[3px] text-c-green{% endif %}">
+                                <span class="shrink-0 h-2.5 w-2.5 rounded-full border inline-block {% if isActiveMethod %}bg-c-green border-c-green{% else %}border-black{% endif %}"></span>
+                                <span>{% if method.name == "Stripe" %}{{'Carta di Credito'|_}}{% else %}{{method.name}}{% endif %}</span>
+                            </div>
+                        </div>
+                    </a> 
+    
+                    {% if isActiveMethod %}
+                        <div class="px-[27px]">
+    
+                            <div class="mall-quick-checkout__payment-method-form{% if loop.first %} pt-5 lg:pb-4{% endif %}">
+                                {{ __SELF__.renderPaymentForm()|raw }}
+                            </div>
+    
+                            {% if method.name|lower == 'paypal' %}
+                                <div class="mt-4 lg:mb-8 mb-4 max-w-[570px] mx-auto lg:text-18 text-13">
+                                    <p class="text-center">{{"Dopo aver cliccato su 'Procedi all'acquisto', sarai reindirizzato a PayPal per completare il tuo acquisto in modo sicuro"|_}}</p>
+                                </div>
+                            {% endif %}
+    
+                            {# Different address for shipping #}
+                            <div x-data class="-ml-4">
+                                <div class="my-4">
+                                    <div class="mall-quick-checkout__shipping-address-option q_custom-input mb-2.5">
+                                        <input @change="document.querySelector('.mall-shipping-address').classList.toggle('hidden');" class="js-mall-toggle-shipping-address hidden" type="checkbox" name="use_different_shipping" id="use_different_shipping" value="1">
+                                        <label for="use_different_shipping" class="mall-checkbox flex items-baseline lg:items-center lg:text-18 text-13"><span>{{'Usa un indirizzo di spedizione differente da quello di fatturazione'|_}}</span></label>
+                                    </div>
+                                </div>
+                                <div class="mall-shipping-address pt-8 pb-5 hidden">
+                                    <h2 class="mall-quick-checkout__heading text-13 uppercase mb-2">{{ 'Indirizzo di spedizione'|_ }}</h2>
+                                    {% partial __SELF__ ~ '::addressform' type='shipping' %}
+                                </div>
+                            </div>
+                            {% if this.request.ajax %}{% scripts %}{% endif %}
+                        </div>
+                    {% endif %}
+    
+    
+    
+                </div>
+            </div>
+
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{# {% else %}
+<p>{{ 'offline.mall::frontend.no_payment_method_available'|trans }} </p> #}

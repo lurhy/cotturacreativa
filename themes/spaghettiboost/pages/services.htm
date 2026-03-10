@@ -1,0 +1,240 @@
+url = "/services"
+layout = "default"
+title = "Servizi"
+
+[viewBag]
+activeMenu = "services"
+
+[spaghetti_settings]
+==
+<div class="lg:pt-0 pt-4" x-data="{ shown : 'artist' }">
+
+    {# Hero #}
+    <section class="q_spaghetti-container">
+        <h1 class="lg:text-80 text-38 uppercase">{{'Servizi'|_}}</h1>
+        <h2 class="lg:text-34 text-26">{{'Cottura Creativa è un incubatore di creativi che si attiva nella ricerca di partner di valore. Attraverso attività rizomatiche e nomadiche SB mette in campo le sue capacità manageriali e intercetta progetti che creino qualità e identità per tutti gli stakeholders coinvolti.'|_}}</h2>
+    </section>
+
+    <div class="bg-white sticky lg:top-0 top-[59px] lg:py-4 py-2 overflow-x-auto z-[2] lg:mb-[100px] mb-[70px]">
+        <div class="q_spaghetti-container flex flex-nowrap space-x-5">
+            <a class="whitespace-nowrap text-c-lightGray hover:text-black" :class="(shown == 'artist') && '!text-black'" href="#artist">{{'Per artisti'|_}} </a>
+            <a class="whitespace-nowrap text-c-lightGray hover:text-black" :class="(shown == 'enterprises') && '!text-black'" href="#enterprises">{{'Per imprese'|_ }}</a>
+            <a class="whitespace-nowrap text-c-lightGray hover:text-black" :class="(shown == 'tertiary-sector') && '!text-black'" href="#tertiary-sector">{{'Per il terziario'|_}} </a>
+        </div>
+    </div>
+
+    {# Artist #}
+    <div class="pointer-events-none -mt-[50px] pt-[50px]" id="artist"></div>
+    <section x-intersect:enter="shown = 'artist' ">
+
+        {% partial 'components/pages/services-entry'
+            title='Per artisti'|_
+            label='Soluzioni su misura'|_
+            description='Operando nell\'intersezione tra arte e impresa, settore terziario avanzato e istituzioni, SB mira a creare un ecosistema che si nutre di connessioni fra settori tradizionalmente separati, mettendo al centro l\’artista e il suo lavoro.  Pensiamo all\'artista come ad un marchio da valorizzare e far crescere. Il valore generato da sinergie cross-industry e da conseguenti collaborazioni attivate costituisce un volano per l\'artista e il suo lavoro, grazie al raggiungimento di un maggior numero di persone e dei loro bisogni di valori e bellezza.'|_
+            description_two='L’artista oggi deve ampliare le possibilità di business e di mercato , valutando seriamente uno switch dal mercato del “pezzo unico” a quello delle Royalties e del seriale. Il collezionismo del pezzo unico esisterà sempre ma è meno accessibile al largo consumo al quale bisogna puntare. Facilitiamo anche questo settore legato più al mondo delle gallerie, aste e fiere, ma non può più essere il core business di un artista contemporaneo.'|_
+        %}
+
+        <div class="lg:pb-12 pb-10 q_swiper-height">
+            <div class="swiper !pl-2.5" x-data="SliderMainstream();" >
+                <div class="swiper-wrapper">
+                    {% for i in 1..5 %}
+                        <div class="swiper-slide !w-max">
+                            <img src="{{ ('assets/images/servizi/SPA_Servizi_Artisti_0' ~ loop.index ~ '.jpg') | theme }}" alt="artists carousel">
+                            {# <p class="text-13 inline-block mt-1">Lorem ipsum dolor sit.</p> #}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="q_spaghetti-container lg:pb-12 pb-10">
+            <div class="grid lg:grid-cols-3 grid-cols-1">
+                <p class="lg:col-start-2 lg:col-span-2 max-w-[620px]">
+                    {{'Cottura Creativa Società Benefit dà inoltre, agli artisti del Roster con cui collabora, la possibilità di partecipare a residenze in aziende oltre che presso istituzioni pubbliche e private. SB genera opportunità per sviluppare idee e progetti out of the box, come merchandising e capsules collection, offre borse di studio ad artisti che si distinguono per ricerca e originalità, aiuta gli artisti a realizzare non solo mostre istituzionali con una curatela qualificata, ma anche il supporto alla realizzazione di “progetti nel cassetto”, attivatori di contenuti, in partnership con committenze più aderenti.'|_ }}
+                </p>
+
+                {# Da NON cancellare questo blocco, potrebbe servire in futuro #}
+                {# <span class="text-13 uppercase mt-8">{{'l\'offerta'|_}}</span>
+                <div class="flex flex-wrap lg:col-span-2 lg:pt-4 pt-5">
+                    {% for i in 0..5  %}
+                        {% partial 'components/accordion.htm'
+                            index=loop.index
+                            name='offerta'
+                            classAccordion="lg:w-1/3 w-full lg:pr-4 lg:pt-1 text-13"
+                            title="1) Lorem"|_
+                            description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lectus sit amet est placerat in. Eleifend mi in nulla posuere sollicitudin. " %}
+                    {% endfor %}
+                </div> #}
+            </div>
+        </div>
+
+        <div class="relative">
+
+            {% partial 'components/cta'
+                link='join-us'|page
+                colorCta="q_banner-green"
+                text="Entra a far parte della community di Cottura Creativa" |_
+                partialSvg="svg/sketch-artists-services-green"
+                btn_color="q_btn-black"
+                class="lg:hidden"
+                btn_text="Entra nella community"|_
+            %}
+
+            {% partial 'components/cta'
+                link='calls/calls'|page
+                colorCta="q_banner-darkGray"
+                text="Partecipa alle call per artisti: mostre, collaborazioni, capsule" |_
+                partialSvg="svg/sketch-services-mobile-02"
+                btn_color="q_btn-black"
+                class="lg:hidden"
+                btn_text="Entra nella community"|_
+            %}
+
+            {% partial 'svg/sketch-services' class="lg:block hidden w-full max-w-[195px] absolute top-1 right-5" %}
+
+        </div>
+
+    </section>
+
+    {# enterprises #}
+    <div class="pointer-events-none -mt-[50px] pt-[50px]" id="enterprises"></div>
+    <section class="lg:mt-[100px] mt-16" x-intersect:enter="shown = 'enterprises' ">
+
+        {% partial 'components/pages/services-entry'
+            title='Per imprese'|_
+            label='attivazione dei brand'|_
+            description='Cottura Creativa supporta le imprese (i nuovi mecenati dell’arte) a realizzare collaborazioni valoriali con artisti e innalzare ad un livello aspirazionale il marchio e il suo prodotto. Ci poniamo come partner qualificati, a sostegno dei mondi artistici e culturali.'|_
+            description_two='I brand e le aziende di diverse categorie merceologiche (ad es. moda, automotive, alimentare, cinema o musica, ma anche design  e energia), sempre più necessitano di contenuti valoriali con un forte impatto e ritorno in termini di brand awareness.'|_
+        %}
+
+        <div class="lg:pb-12 pb-10 pl-2.5 lg:q_spaghetti-container q_swiper-height">
+            <div class="swiper" x-data="SliderMainstream();">
+                <div class="swiper-wrapper">
+                    {% for i in 1..6 %}
+                        <div class="swiper-slide !w-max">
+                            <img src="{{ ('assets/images/servizi/SPA_Servizi_Imprese_0' ~ loop.index ~ '.jpg') | theme }}" alt="carosello servizi imprese">
+                            {# <p class="text-13 inline-block mt-1">Lorem ipsum dolor sit.</p> #}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="q_spaghetti-container grid lg:grid-cols-3 grid-cols-1 lg:pb-12 pb-10">
+
+            <h4 class="lg:col-span-2 inline-block mb-4 lg:text-34">{{'Da sempre i valori dell’arte suscitano emozioni, stimolano riflessioni coinvolgendo il pubblico in profondità. Portatrice di valori morali e umani, fondamento dell’umanità, l’arte come diceva Dario Fo non può essere distante dalla vita quotidiana e deve essere accessibile a tutti.'|_ }}</h4>
+
+            <p class="lg:col-start-2 lg:col-span-2 max-w-[620px] pt-5 gl:pb-16">
+                {{'Capita che valori dell’arte e dei brand siano uguali ma parlino lingue diverse: Cottura Creativa si pone come “mediatore culturale” qualificato per il raggiungimento degli obiettivi comuni e del Do Ut Des collegato.'|_ }}
+            </p>
+
+            <p class="lg:col-start-2 lg:col-span-2 max-w-[620px] pt-5 gl:pb-16">
+                {{'Si parla di Neo-mecenatismo nella società contemporanea, come nuova modalità di promuovere l’arte e gli artisti. Influenzare le abitudini e il gusto estetico delle nuove generazioni di consumatori, significa far parte di un parterre di leader di mercato, con la capacità di predire i gusti, le tendenze e i nuovi mercati.'|_ }}
+            </p>
+
+            {# Da NON cancellare questo blocco, potrebbe servire in futuro #}
+            {# <span class="text-13 uppercase lg:py-0 py-1">{{'Progettiamo insieme'|_}}</span>
+            <div class="flex flex-wrap lg:col-span-2 lg:pt-0 pt-5">
+                {% for i in 0..5  %}
+                    {% partial 'components/accordion.htm'
+                        index=loop.index
+                        name='progettiamo'
+                        classAccordion="lg:w-1/3 w-full lg:pr-4 lg:pt-1 text-13"
+                        title="1) Lorem"|_
+                        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lectus sit amet est placerat in. Eleifend mi in nulla posuere sollicitudin. " %}
+                {% endfor %}
+            </div> #}
+        </div>
+
+        {% if services_logo|length > 0 %}
+            <div class="q_spaghetti-container lg:pb-12 pb-10">
+                <span class="block text-13 uppercase lg:pb-2 pb-1">{{'Tra le nostre partneship'|_}}</span>
+                <div class="swiper" x-data="SliderServiceLogos();">
+                    <div class="swiper-wrapper">
+                        {% for item in services_logo %}
+                            {% if item.logo is defined %}
+                                <div class="swiper-slide !w-max max-w-32">
+                                    <img src="{{ item.logo|media }}" alt="partnership logo" class="object-contain max-w-32 w-full !h-max !min-h-0">
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="relative">
+            {% partial 'components/cta'
+                link='contacts'|page
+                colorCta="q_banner-lightGray"
+                text="Chiedi una consulenza per collaborazioni di valore con artisti e creativi"|_
+                partialSvg="svg/sketch-services-mobile-03"
+                class="lg:hidden"
+                btn_color="q_btn-black"
+                btn_text="Contattaci"|_
+            %}
+            {% if this.site.code == "en" %}
+                {% partial 'svg/sketch-artists-services' class='lg:block hidden absolute -top-2 pointer-events-none -left-2' %}
+            {% else %}
+                {% partial 'svg/sketch-artists-services' class='lg:block hidden absolute -top-2 pointer-events-none left-[172px]' %}
+            {% endif %}
+            {# <img src="{{'assets/images/svg/sketch-10.svg'|theme}}" class="lg:block hidden absolute -top-2 pointer-events-none {% if this.site.code == "en" %}-left-2{% else %}left-[172px]{% endif %}" alt=""> #}
+        </div>
+
+    </section>
+
+    {# tertiary-sector #}
+    <div class="pointer-events-none -mt-[50px] pt-[50px]" id="tertiary-sector"></div>
+    <section class="lg:mt-[100px] mt-16" x-intersect:enter="shown = 'tertiary-sector' ">
+
+        {% partial 'components/pages/services-entry'
+            title='Per istituzioni'|_
+            label='Terziario avanzato'|_
+            description='Cottura Creativa, in quanto Società Benefit attiva sinergie anche con il settore terziario avanzato. Offriamo servizi di progettazione e partnership che vanno dal mondo dello sport al turismo, dai servizi sociali alle banche e assicurazioni, fino ad arrivare alla ricerca scientifica e alle strutture ospedaliere.'|_
+            description_two='Ispirandosi al metodo keynesiano, base della produzione industriale di contemporanea, possiamo utilizzare l’arte per migliorare il rapporto tra fruitore, consumatore, interfaccia di prodotto e fornitore di servizi. Un approccio “su misura” e “on demand” che diventa un mezzo per attrarre e fidelizzare un maggior numero di utenti. Anche in relazione ai territori e alle comunità locali.'|_
+            %}
+
+        <video autoplay muted playsinline loop class="h-[80dvh] w-full object-cover">
+            <source src="{{'assets/images/servizi/SPA_Servizi_Istituzioni_01_video.mp4'|theme}}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="q_spaghetti-container grid lg:grid-cols-3 grid-cols-1 lg:pt-12 pt-10 gap-4">
+            <p class="lg:col-start-2 lg:col-span-2 max-w-[620px] block">{{'L’impatto che i luoghi e il territorio in cui viviamo hanno sulla comunità porta a riconsiderare la “valorizzazione sociale”, che per mezzo del marketing territoriale e di interventi di arti e culture in generale, non solo è indispensabile per migliorare la vita delle persone, la coesione sociale, e la rigenerazione urbana, ma ha anche un conseguente e naturale impatto positivo sul valore percepito dei servizi, oltre che per un ritorno di investimento positivo e misurabile, parte determinante dei bilanci aziendali.'|_}}</p>
+            {# <p class="lg:col-start-2 lg:col-span-2 max-w-[620px] block">{{'Cottura Creativa è un incubatore di creativi che genera qualità grazie al DNA etico e sostenibile e incoraggia idee e progetti capaci di stimolare la crescita valoriale di individui, comunità e territori.'|_}}</p> #}
+        </div>
+
+        <div class="q_spaghetti-container grid lg:grid-cols-2 grid-cols-1 lg:gap-x-2.5 lg:gap-y-0 gap-y-4 lg:pt-12 pt-10">
+            <div>
+                <img src="{{'assets/images/servizi/SPA_Servizi_Istituzioni_02.jpg'|theme}}" alt="" class="lg:h-[423px] h-[241px] object-cover w-full">
+                {# <span class="inline-block mt-1 text-13">Lorem, ipsum dolor.</span> #}
+            </div>
+            <div>
+                <img src="{{'assets/images/servizi/SPA_Servizi_Istituzioni_03.jpg'|theme}}" alt="" class="lg:h-[423px] h-[241px] object-cover w-full">
+                {# <span class="inline-block mt-1 text-13">Lorem, ipsum dolor.</span> #}
+            </div>
+        </div>
+
+        <div class="q_spaghetti-container text-center lg:py-14 py-10">
+            <div class="max-w-[840px] mx-auto">
+                <span class="text-13 mb-1 uppercase inline-block">{{'dna etico'|_}}</span>
+                <p class="lg:text-34">{{'Cottura Creativa è un incubatore di creativi che genera qualità grazie al DNA etico e sostenibile e incoraggia idee e progetti capaci di stimolare la crescita valoriale di individui, comunità e territori.'|_}}</p>
+            </div>
+        </div>
+
+        <div class="relative">
+            {% partial 'components/cta'
+                link='contacts'|page
+                colorCta="q_banner-black"
+                text="Contattaci per partnership di valore."|_
+                partialSvg="svg/sketch-artist-services-white"
+                svg_class="absolute lg:mt-0 mt-8"
+                btn_color="q_btn-white"
+                btn_text="Contattaci"|_
+            %}
+            {% partial 'svg/sketch-artist-green' class="lg:flex hidden absolute right-[20%] -top-6 pointer-events-none" %}
+        </div>
+
+    </section>
+
+</div>

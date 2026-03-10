@@ -1,0 +1,40 @@
+{# Quivi custom checkout #}
+
+<div class="mall-quick-checkout__content-column">
+
+    <div class="mall-quick-checkout__collapsible">
+
+        {# Registra come ospite #}
+        <input class="js-mall-toggle-guest-signup hidden" type="checkbox" name="as_guest" value="1" checked="checked">
+
+        {#  Step.1 & Step.2 Le mie informazioni & Indirizzo #}
+        <div class="mall-quick-checkout__collapsible-element mall-quick-checkout__collapsible-element--open">
+            {% partial __SELF__ ~ '::customerinfo' %}
+        </div>
+
+        {#  Step.3 Metodo di spedizione #}
+        <div class="mall-quick-checkout__collapsible-element mall-quick-checkout__shipping-methods">
+            {% partial __SELF__ ~ '::shippingmethod' %}
+        </div>
+
+        {# Step.4 Pagamento #}
+        <div class="mall-quick-checkout__collapsible-element mall-quick-checkout__payment-methods">
+            {% partial __SELF__ ~ '::paymentmethod' %}
+        </div>
+
+    </div>
+
+</div>
+
+{# <aside class="mall-quick-checkout__cart-column">
+
+    <h2 class="mall-quick-checkout__heading hidden">
+        {{ 'offline.mall::frontend.checkout.your_cart'|trans }}
+    </h2>
+
+    <div class="mall-quick-checkout__cart hidden">
+        {% partial __SELF__ ~ '::cart' %}
+    </div>
+
+</aside> #}
+    

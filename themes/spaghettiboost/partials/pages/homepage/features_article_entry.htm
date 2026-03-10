@@ -1,0 +1,49 @@
+{% if isCall %}
+    {% set url = 'calls/focus-call'|page({ call_slug: entry.slug }) %}
+{% else %}
+    {% set url = 'posts/focus-post'|page({ post_slug: entry.slug }) %}
+{% endif %}
+
+<div class="q_grid-item q_grid-sizer group" x-data="{ hover : false }">
+
+    <a href="{{ url }}" @mouseenter="hover = true" @mouseleave=" hover = false">
+
+        {% if isCall %}
+            <div class="bg-c-green py-1 px-2 !text-black lg:text-18 text-13">{{ entry.extra.label }}</div>
+        {% endif %}
+        
+        {% if entry.cover %}
+            <img src="{{ entry.cover.path }}" alt="{{ entryTitle }} cover" class="w-full">
+        {% else %}
+            <div class="aspect-square w-full object-cover bg-c-green"></div>
+        {% endif %}
+
+    </a>
+
+    <div>
+        <h3 class="lg:text-55 text-38 pt-2">
+
+            {% for category in entry.categories %}
+                <a href="{{ 'posts/posts'|page({'section':'categories','filter':'categories','slug': category.slug}) }}" class="lg:text-18 text-13 inline-block capitalize hover:text-c-darkGray relative z-[1]">{{category.name}}{% if not loop.last %},{% endif %}</a>
+            {% endfor %}
+
+            {% for partner in entry.partners %}
+                <a href="{{ 'posts/posts'|page({'section':'partners','filter':'partners','slug': partner.slug}) }}" class="lg:text-18 text-13 inline-block hover:text-c-darkGray relative z-[1]">{{'Partnership con'|_}}&nbsp;{{partner.name}}{% if not loop.last %},{% endif %}</a>
+            {% endfor %}
+
+            <a href="{{ 'posts/focus-post'|page({'post_slug': entry.slug}) }}" class="uppercase" :class="hover && 'text-c-darkGray' " @mouseenter="hover = true" @mouseleave=" hover = false">{{entry.title}}</a>
+        
+        </h3>
+    </div>
+
+    {% if entryTags|length > 0 %}
+        <div class="flex pt-1 flex-wrap lg:text-18 text-13">
+            {% for tag in entryTags %}
+                <span class="inline-block mr-2 mt-2 capitalize">{{ tag.category }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</div>
+
+

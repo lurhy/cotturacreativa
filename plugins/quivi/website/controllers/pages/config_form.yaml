@@ -1,0 +1,10 @@
+name: Pages
+form: $/quivi/website/models/page/fields.yaml
+modelClass: Quivi\Website\Models\Page
+defaultRedirect: quivi/website/pages
+create:
+    redirect: 'quivi/website/pages/update/:id'
+    redirectClose: quivi/website/pages
+update:
+    redirect: quivi/website/pages
+    redirectClose: quivi/website/pages

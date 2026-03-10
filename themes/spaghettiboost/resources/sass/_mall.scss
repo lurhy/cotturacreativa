@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components{
+
+
+    .mall-form-control.select-form.country{
+        @apply hidden;
+    }
+
+    .mall-quick-checkout__payment-method-form{
+        .mall-form-control{
+            @apply text-18 text-black;
+            .mall-label{
+                @apply hidden;
+            }
+        }
+    }
+
+    [data-validate-for]{
+        @apply text-13 text-red-500;
+    }
+
+    .mall-quick-checkout{
+        input{
+            @apply outline-none;
+        }
+    }
+
+}
+
+form{
+    input,
+    select,
+    textarea { 
+        &:-webkit-autofill{
+            -webkit-background-clip: text;
+        }
+    }
+}
+

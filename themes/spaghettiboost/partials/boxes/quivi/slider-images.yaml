@@ -1,0 +1,23 @@
+handle: slider-images
+name: Slider
+section: QUIVI
+contexts:
+    - post
+form:
+    fields:
+        slider:
+            label: ''
+            span: full
+            prompt: "Aggiungi un'immagine"
+            type: repeater
+            form:
+              fields:
+                  image:
+                    label: "Aggiungi un'immagine"
+                    type: mediafinder
+                    imageHeight: 260
+                    imageWidth: 260
+                    fileTypes: jpg, jpeg, png, webp
+                  didascalia:
+                      label: "Didascalia"
+                      type: text

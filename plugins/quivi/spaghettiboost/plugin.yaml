@@ -1,0 +1,6 @@
+plugin:
+    name: 'quivi.spaghettiboost::lang.plugin.name'
+    description: 'quivi.spaghettiboost::lang.plugin.description'
+    author: Quivi
+    icon: oc-icon-paint-brush
+    homepage: 'https://quivi.it'

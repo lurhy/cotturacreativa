@@ -1,0 +1,49 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+  created_at:
+    label: 'Data inserimento'
+    span: full
+    readOnly: 1
+    type: datepicker
+  firstname:
+    label: 'Nome'
+    span: auto
+    type: text
+  lastname:
+    label: 'Cognome'
+    span: auto
+    readOnly: 1
+    type: text
+  email:
+    label: 'Email'
+    span: auto
+    readOnly: 1
+    type: text
+  datebirth:
+    label: 'Data di nascita'
+    span: auto
+    readOnly: 1
+    type: datepicker
+  phone:
+    label: 'Telefono'
+    span: auto
+    readOnly: 1
+    type: text
+  attitudes:
+    label: 'Discipline'
+    span: auto
+    readOnly: 1
+    path: ~/plugins/quivi/spaghettiboost/models/registration/_attitudes.htm
+    type: partial
+  
+  cv:
+    label: CV
+    span: auto
+    type: fileupload
+  portfolio:
+    label: Portfolio
+    span: auto
+    type: fileupload

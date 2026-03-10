@@ -1,0 +1,10 @@
+handle: newsletter
+name: Newsletter
+section: QUIVI
+contexts:
+    - post
+form:
+    fields:
+        newsletter:
+            label: 'newsletter'
+            type: hint

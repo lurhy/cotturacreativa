@@ -1,0 +1,11 @@
+<?php
+    echo "<button 
+            class='btn btn-default ' 
+                data-request='onSave'
+                data-request-data='redirect:0'
+            data-request-success='
+                window.open(`/product/".$formModel->slug."`)
+            '>
+                </span><span> Vai al prodotto</span>&nbsp;<span class='icon-arrow-circle-right'></span>
+            </button>";
+?>

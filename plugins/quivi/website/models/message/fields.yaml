@@ -1,0 +1,22 @@
+fields:
+    subject:
+        label: Oggetto
+        span: full
+        type: text
+    message:
+        label: Messaggio
+        size: huge
+        span: full
+        type: richeditor
+    status:
+        label: Status
+        showSearch: true
+        span: auto
+        type: dropdown
+        comment: 'Imposta lo status di invio del messaggio'
+    send_at:
+        label: 'Inviare in data'
+        mode: datetime
+        span: auto
+        type: datepicker
+        comment: 'Scegliere il momento in cui inviare (opzionale)'

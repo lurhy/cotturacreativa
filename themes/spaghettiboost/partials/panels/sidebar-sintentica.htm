@@ -1,0 +1,18 @@
+<div x-data="BannerCall()" class="fixed lg:right-[15px] right-0 bottom-0 z-[104] lg:w-auto w-full lg:mb-[15px]">
+    <div class="bg-c-green lg:w-[450px] w-full py-3" x-show="isOpen" x-transition>
+        <div class="q_spaghetti-container">
+            <div class="flex justify-between mb-1">
+                <p class="lg:text-18 text-13">{{'Nuova call'|_}}</p>
+                <div class="capitalize text-right text-13"><button class="capitalize" x-bind="button">{{ 'chiudi'|_ }}</button></div>
+            </div>
+
+            {% if call_panel.call_panel_bar_abstract %}
+                <p class="lg:inline-block hidden text-13 py-1 break-words">{{ call_panel.call_panel_bar_abstract }}</p>
+            {% endif %}
+
+            <div class="mt-4 lg:mb-0 mb-7">
+                <a class="q_btn-black text-13" href="{{ 'calls/focus-call'|page({ call_slug: call.slug }) }}">{{'Partecipa ora'|_}}</a>
+            </div>
+        </div>
+    </div>
+</div>

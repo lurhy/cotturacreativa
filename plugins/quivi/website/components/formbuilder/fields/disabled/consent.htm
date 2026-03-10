@@ -1,0 +1,45 @@
+{# <div class="w-full">
+    <div class="space-y-4 pb-4">
+
+        <h3 class="uppercase">{{field.field_label}}{% if field.field_required == 1 %}<span class="text-custom-softRed">*</span>{% endif %}</h3>
+        <div class="text-13 ml-12 lista-dischi">{{field.field_text|raw}}</div>
+
+    </div>
+    
+    <div class="w-auto flex flex-col custom-checkbox space-y-4 ml-12">
+
+            <input 
+                class="hidden single-checkbox" 
+                type="radio" 
+                name="form{{form.id}}[{{ field.field_code }}]" 
+                id="{{ field.field_code |slug }}-{{ loop.index }}-si" 
+                value="1" 
+                {% if field.field_required == 1 or field.field_consent_required == 1 %} required {% endif %} 
+            >
+            <label for="{{ field.field_code |slug }}-{{ loop.index }}-si" class="cursor-pointer uppercase rounded-full"><span>Sì</span></label>
+            
+            {% if field.field_consent_required != 1 %}
+                <input 
+                    class="hidden single-checkbox" 
+                    type="radio" 
+                    name="form{{form.id}}[{{ field.field_code }}]" 
+                    id="{{ field.field_code |slug }}-{{ loop.index }}-no" 
+                    value="0" 
+                    {% if field.field_required == 1 %} required {% endif %} 
+                >
+                <label for="{{ field.field_code |slug }}-{{ loop.index }}-no" class="cursor-pointer uppercase rounded-full"><span>No</span></label>
+            {% endif %}
+
+            {# se consenso attivo ed obbligatorio #}
+            {# {% if field.field_consent_required == 1 and field.field_required == 1 or field.field_consent_required == 1 and field.field_required != 1 %}
+                <p class="text-13 text-custom-white bg-custom-softRed w-content text-white px-2 py-1 errorMessage hidden" >Questo consenso è obbligatorio</p>
+            {% endif %}
+            
+            {# se consenso attivo ed obbligatorio #}
+            {# {% if field.field_consent_required != 1 and field.field_required == 1 %}
+                <p class="text-13 text-custom-white bg-custom-softRed w-content text-white px-2 py-1 errorMessage hidden">Questo campo è obbligatorio</p>
+            {% endif %}
+
+    </div>
+
+</div>   #}

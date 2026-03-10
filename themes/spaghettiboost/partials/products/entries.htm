@@ -1,0 +1,20 @@
+{# {% partial __SELF__ ~ '::loader' %} #}
+
+{% if __SELF__.items.count|default(0) %}
+
+    {% partial __SELF__ ~ '::items' items=__SELF__.items %}
+
+    <div class="lg:my-12 my-16">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab exercitationem esse, molestias iste sequi magnam totam? Suscipit, cum! Nisi nulla animi debitis aperiam ex veniam velit voluptates vero eum corporis.
+        {# {% partial 'newsletter/banner' %} #} {# questo manda in overloop #}
+    </div>
+
+    {% partial __SELF__ ~ '::items' items=__SELF__.items %}
+    
+{% else %}
+    {% partial __SELF__ ~ '::empty' %}
+{% endif %}
+
+{% if __SELF__.dataLayer|default(false) %}
+    {% partial __SELF__ ~ '::datalayer' %}
+{% endif %}

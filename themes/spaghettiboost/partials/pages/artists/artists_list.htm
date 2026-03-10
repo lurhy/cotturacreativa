@@ -1,0 +1,47 @@
+{% set index = 0 %}
+<div 
+    x-data="{ showArtist : undefined }" 
+    x-init="$watch('showArtist', value => (value == undefined) ? $dispatch(isShowing = false) : $dispatch(isShowing = true))">
+
+    {% for initial, artists in results %}
+        <ul 
+            id="current-{{initial|lower}}" class="-mt-[50px] pt-[50px]"
+            x-intersect="currentLetter = 'current-{{initial|lower}}'" 
+            x-init="window.location.hash.slice(1) == currentLetter && document.getElementById(currentLetter).scrollIntoView();"
+        >
+            {% for artist in artists %}
+                {% set index = index + 1 %}
+                <li 
+                    {% if index > 66 %}x-show="shownAll"{% endif %} 
+                    @click="showArtist != '{{artist.nickname}}' ? showArtist = '{{artist.nickname}}' : showArtist = undefined"
+                    :class="showArtist == '{{artist.nickname}}' && 'is-active' "
+                    >
+
+                    <div class="grid grid-cols-3 hover:opacity-50">
+                        <span class="lg:col-span-1 col-span-2">{{ artist.nickname }}</span>
+                        <span class="lg:inline-block hidden">{{ artist.birthplace_country }}</span>
+                        <span class="lg:text-left text-right lg:mr-0 mr-6">{{ artist.birthdate|slice(0, 4) }}</span>
+                    </div>
+
+                    <div class="col-span-3" x-show=" showArtist == '{{artist.nickname}}' " x-collapse x-cloak>
+                        <div class="py-4 grid lg:grid-cols-12 grid-cols-1">
+                            <div class="lg:col-span-7">
+                                <span class="block">{{artist.bio}}</span>
+                                {% if artist.enable_focus %}
+                                    <a href="{{ 'artists/focus-artist'|page({ artist_slug: artist.slug }) }}" class="text-c-green inline-block lg:mt-6 mt-[30px] lg:mb-0 mb-2.5 uppercase underline text-13 hover:opacity-30">{{'Scopri di più'|_}}</a>
+                                {% endif %}
+                            </div>
+                            <div class="lg:col-start-9 col-span-4">
+                                <img src="{{ artist.cover.path }}" class="w-full lg:mt-0 mt-2.5" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                </li>
+            {% endfor %}
+
+        </ul>
+
+    {% endfor %}
+
+</div>

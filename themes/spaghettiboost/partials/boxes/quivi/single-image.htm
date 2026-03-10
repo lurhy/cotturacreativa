@@ -1,0 +1,8 @@
+<section class="{% if not box.fullsize %}q_spaghetti-container{% endif %}">
+    <div class="{% if not box.fullsize %}max-w-[620px] mx-auto{% endif %}">
+        <img src="{{ box.image.thumb(1920, auto) }}" alt="{{ box.image.title }}" class="w-full">
+        {% if box.image.title %}
+            <span class="inline-block mt-1 text-13 {% if box.fullsize %}q_spaghetti-container{% endif %}">{{ box.image.title}}</span>
+        {% endif %}
+    </div>
+</section>

@@ -1,0 +1,29 @@
+{% if search %}
+    <form data-request="spaghetti_artists::onFilterArtists" class="q_spaghetti-container lg:pt-3 pt-1.5 !text-13">
+
+        {% for year in search.years %}
+            <input id="{{ year }}"
+                type="checkbox"
+                class="hidden"
+                name="years[]"
+                value="{{ year }}"
+                class=" mr-2 mb-2"
+                onchange="document.querySelector('#submit-hidden-btn').click();"
+                {% if search.years is not empty and year in search.years %}checked="checked"{% endif %}>
+            <label for="{{ year }}" class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2">{{ year }}<span>&nbsp;&nbsp;X</span></label>
+        {% endfor %}
+
+        {% for country in search.birthplace_countries %}
+            <input id="{{ country }}"
+                type="checkbox"
+                class="hidden"
+                name="birthplace_countries[]"
+                value="{{ country }}"
+                class=" mr-2 mb-2"
+                onchange="document.querySelector('#submit-hidden-btn').click();"
+                {% if search.birthplace_countries is not empty and country in search.birthplace_countries %}checked="checked"{% endif %}>
+            <label for="{{ country }}" class="q_btn-lightGray capitalize cursor-pointer !pt-1.5 !pb-2">{{ country }}<span>&nbsp;&nbsp;X</span></label>
+        {% endfor %}
+
+    </form>
+{% endif %}

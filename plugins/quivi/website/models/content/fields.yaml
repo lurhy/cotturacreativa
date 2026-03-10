@@ -1,0 +1,60 @@
+fields:
+    name:
+        label: 'Nome Contenuto'
+        span: auto
+        type: text
+    content_type:
+        label: 'Tipo di Contenuto'
+        nameFrom: name
+        descriptionFrom: description
+        span: auto
+        required: 1
+        type: relation
+tabs:
+    fields:
+        description:
+            label: Descrizione
+            size: large
+            span: full
+            type: textarea
+            tab: Generale
+        text:
+            label: Testo
+            size: huge
+            span: full
+            type: richeditor
+            tab: Testo
+        image:
+            label: 'Immagine'
+            mode: image
+            span: auto
+            type: fileupload
+            tab: Media
+            imageWidth: 200
+            imageHeight: 200
+        images:
+            label: Galleria
+            mode: image
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            type: fileupload
+            imageWidth: 100
+            imageHeight: 100
+            tab: Media
+        video:
+            label: 'Video'
+            mode: file
+            span: auto
+            type: fileupload
+            useCaption: true
+            tab: Media
+        attachments:
+            label: Allegati
+            mode: file
+            useCaption: true
+            span: full
+            type: fileupload
+            tab: Allegati

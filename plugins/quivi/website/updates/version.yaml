@@ -1,0 +1,98 @@
+v1.0.1:
+    - 'Initialize plugin.'
+v1.0.2:
+    - 'Created table quivi_website_pages'
+    - builder_table_create_quivi_website_pages.php
+v1.0.3:
+    - 'Created table quivi_website_page_blocks'
+    - builder_table_create_quivi_website_page_blocks.php
+v1.0.4:
+    - 'Updated table quivi_website_pages'
+    - builder_table_update_quivi_website_pages.php
+v1.0.5:
+    - 'Updated table quivi_website_pages'
+    - builder_table_update_quivi_website_pages_2.php
+v1.0.6:
+    - 'Created table quivi_website_forms'
+    - builder_table_create_quivi_website_forms.php
+v1.0.7:
+    - 'Created table quivi_website_forms_data'
+    - builder_table_create_quivi_website_forms_data.php
+v1.0.8:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms.php
+v1.0.9:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_2.php
+v1.0.10:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_3.php
+v1.0.11:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_4.php
+v1.0.12:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_5.php
+v1.0.13:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_6.php
+v1.0.14:
+    - 'Updated table quivi_website_forms_data'
+    - builder_table_update_quivi_website_forms_submissions.php
+v1.0.15:
+    - 'Updated table quivi_website_forms_submissions'
+    - builder_table_update_quivi_website_forms_submissions_2.php
+v1.0.16:
+    - 'Created table quivi_website_form_messages'
+    - builder_table_create_quivi_website_form_messages.php
+v1.0.17:
+    - 'Created table quivi_website_forms_submissions_messages'
+    - builder_table_create_quivi_website_forms_submissions_messages.php
+v1.0.18:
+    - 'Updated table quivi_website_forms_submissions'
+    - builder_table_update_quivi_website_forms_submissions_3.php
+v1.0.19:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_7.php
+v1.0.20:
+    - 'Updated table quivi_website_forms_submissions'
+    - builder_table_update_quivi_website_forms_submissions_4.php
+v1.0.21:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_8.php
+v1.0.22:
+    - 'Updated table quivi_website_forms_messages'
+    - builder_table_update_quivi_website_forms_messages.php
+v1.0.23:
+    - 'Updated table quivi_website_forms_submissions'
+    - builder_table_update_quivi_website_forms_submissions_5.php
+v1.0.24:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_9.php
+v1.0.25:
+    - 'Updated table quivi_website_pages'
+    - builder_table_update_quivi_website_pages_3.php
+v1.0.26:
+    - 'Updated table quivi_website_forms_submissions_messages'
+    - builder_table_update_quivi_website_forms_submissions_messages.php
+v1.0.27:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_10.php
+v1.0.28:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_11.php
+v1.0.29:
+    - 'Updated table quivi_website_forms_submissions'
+    - builder_table_update_quivi_website_forms_submissions_6.php
+v1.0.30:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_12.php
+v1.0.31:
+    - 'Updated table quivi_website_forms'
+    - builder_table_update_quivi_website_forms_13.php
+v1.0.32:
+    - 'Updated table quivi_website_pages'
+    - builder_table_update_quivi_website_pages_4.php
+v1.0.33:
+    - 'tuning compatibility spaghettiboost'
+    - builder_table_update_quivi_website_forms_14.php

@@ -1,0 +1,20 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+submissions:
+    label: 'Sottoscrizioni'
+    view:
+        list: ~/plugins/quivi/website/models/submission/columns.yaml
+        showSearch: true
+        toolbarButtons:  create|delete|export
+    manage:
+        form: $/quivi/website/models/submission/fields.yaml
+messages:
+    label: 'Comunicazioni'
+    view:
+        list: ~/plugins/quivi/website/models/message/columns.yaml
+        showSearch: true
+        toolbarButtons:  create|delete
+    manage:
+        form: $/quivi/website/models/message/fields.yaml

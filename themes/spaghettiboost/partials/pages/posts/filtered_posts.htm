@@ -1,0 +1,24 @@
+<div class="flex">
+    {% partial 'pages/posts/posts_filter' %}
+    <div class="transition-transform duration-300" x-cloak :class="shown && ' bg-black bg-opacity-5 lg:pl-4 pl-2 translate-x-[530px]' ">
+        
+        <div class="overflow-hidden grid lg:grid-cols-3 grid-cols-2 lg:gap-x-2.5 gap-x-1 lg:gap-y-20 gap-y-10 lg:py-4 py-2">
+            {% for post in results %}
+                <div x-data="{ shown : false }" x-intersect:enter="shown = true">
+                    <a href="{{ 'posts/focus-post'|page({'post_slug': post.slug}) }}" class="flex flex-col mt-auto hover:text-c-darkGray" x-cloak x-show="shown" x-transition.delay.300ms.duration.300ms>
+                        {% if post.thumbnail.path %}
+                            <img src="{{ post.thumbnail.path }}" alt="{{ post.title }} cover" class="w-full">
+                        {% else %}
+                            <div class="aspect-square w-full object-cover bg-c-green"></div>
+                        {% endif %}
+                        <h4 class="inline-block mt-2 lg:text-34 uppercase">{{ post.title }}</h4>
+                        <p class="inline-block text-13 capitalize">{{ post.category }}</p>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+        
+    </div>
+</div>
+
+{# {% partial 'pages/posts/posts_pagination' %} #} {# TODO RISCRIVERE GESTIONE FILTRAGGIO - VEDERE REFERENCE DI WOODSKIN #}

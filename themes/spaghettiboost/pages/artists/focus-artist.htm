@@ -1,0 +1,53 @@
+title = "ARTIST"
+url = "/artists/:artist_slug"
+layout = "default"
+
+[spaghetti_artists]
+artist_slug = "{{ :artist_slug }}"
+[viewBag]
+activeMenu=artists
+==
+
+{% partial 'components/seo_assets' entry=artist %}
+
+<div>
+
+    {# Hero #}
+    {% partial 'pages/artists/focus-hero' %}
+
+    {# Contents #}
+    <div class="lg:pb-10 pb-12 lg:pt-5 pt-4" id="q_box-distances">
+        {{ artist.boxes_contents.render() | raw }}
+    </div>
+
+    {# CV #}
+    {% partial 'pages/artists/focus-cv' %}
+
+    {# Opere #}
+
+    {% if artist.products|length > 0 %}
+        <div class="mb-12">
+            {% partial 'pages/shop/spaghetti_products/related-artist'
+                results = artist.products
+                title="Opere dell’artista"
+                cta_title='Visita lo shop'
+                cta_url='mall/products'|page
+                hide_price='true'
+            %}
+        </div>
+    {% endif %}
+
+    {% partial 'components/cta' 
+        link='join-us'|page
+        colorCta="q_banner-black" 
+        text="Entra a far parte della community di Cottura Creativa" 
+        svg="assets/images/svg/sketch-01-white.svg"
+        svg_class="absolute lg:-top-24"
+        btn_color="q_btn-white"
+        btn_text="Entra nella community"
+    %}
+
+    {# Releated artists, non più utilizzato ma lo terrei nel caso cambiassero idea #}
+    {# {% partial 'pages/artists/focus-related-artists'  %} #}
+
+</div>

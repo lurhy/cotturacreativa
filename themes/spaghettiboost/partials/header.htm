@@ -1,0 +1,128 @@
+[cart cartButton]
+==
+
+<div x-data="Header({{setIndexPage}});" 
+    class="sticky left-0 w-full z-[103] transition-all duration-500 {{classHeader}} {% if panel.type == 1 and call_panel.isEnabled %}lg:top-0 top-[35px] {% else %}top-0 {% endif %}" 
+    x-ref="container_header"
+    x-bind="header"
+    id="header-menu"
+    x-init="Alpine.store('StoreGlobal').mallcount = {{cartButton.cart.products.count}};">
+
+    <header class="bg-white lg:py-[15px] pt-[11px] pb-[9px] h-auto">
+
+        <div class="q_spaghetti-container lg:items-center h-full flex flex-wrap lg:justify-normal justify-between relative pointer-events-auto" x-ref="max_width">
+
+            <div class="lg:hidden flex justify-end w-full text-13 z-10 lg:relative absolute space-x-4 lg:-top-[10px] right-2.5">
+                <button class="hover:text-c-lightGray" x-bind="mobilecart" x-data="OpenCart();">
+                    <span :class="(Alpine.store('StoreGlobal').mallcount == 0 ) && 'text-c-lightGray' ">{{ 'Carrello' |_ }}[<span x-text="Alpine.store('StoreGlobal').mallcount"></span>]</span>
+                </button>
+                <button x-bind="hamburger">{{'Menu'|_}}</button>
+            </div>
+
+            <nav class="w-full lg:!duration-0 ml-auto z-[999] lg:static fixed top-0 left-0 lg:pt-0 pt-2.5 lg:bg-transparent bg-white lg:px-0 px-3" 
+                x-show='showMenu' x-cloak x-collapse.duration.500ms>
+
+                <div class="lg:h-auto h-dvh flex flex-col lg:pb-0 pb-4 justify-between">
+                    
+                    {# Menu #}
+                    <ul class="lg:tracking-normal -tracking-[0.02em] lg:text-13 text-20 lg:grid grid-cols-12 flex flex-col lg:justify-items-end">
+
+                        <div class="lg:col-span-3 lg:ml-[50%]">
+                            <li class="relative">
+                                <a href="{{ 'about' | page }}" class="hover:text-c-lightGray {% if viewBag.activeMenu == 'about' %}lg:text-black text-c-lightGray{% endif %}">{{ 'About' |_ }}</a>
+                                {% if viewBag.activeMenu == 'about' %}{% partial 'svg/active-menu/about' class="-top-0.5 -left-1.5" %}{% endif %}
+                            </li>
+                            <li class="relative">
+                                <a href="{{ 'services'| page }}" class="hover:text-c-lightGray {% if viewBag.activeMenu == 'services' %}lg:text-black text-c-lightGray{% endif %}">{{ 'Servizi' |_ }}</a>
+                                {% if viewBag.activeMenu == 'services' %}{% partial 'svg/active-menu/services' class="-top-0.5 -left-1.5" %}{% endif %}
+                            </li>
+                        </div>
+
+                        <div class="lg:col-span-3">
+                            <li class="relative">
+                                <a href="{{ 'artists/artists' | page }}" class="hover:text-c-lightGray {% if viewBag.activeMenu == 'artists' %}lg:text-black text-c-lightGray{% endif %}">{{ 'Roster' |_ }}{% if viewBag.activeMenu == 'artists' %}{% partial 'svg/active-menu/artist' class="-top-1 -left-1.5" %}{% endif %}</a>
+                            </li>
+                            <li class="relative">
+                                <a href="{{ 'calls/calls' | page }}" class="hover:text-c-lightGray {% if viewBag.activeMenu == 'calls' %}lg:text-black text-c-lightGray{% endif %}">{{ 'Call per artisti' |_ }}</a>
+                                {% if viewBag.activeMenu == 'calls' %}{% partial 'svg/active-menu/call' class="-top-1 -left-1.5" %}{% endif %}
+                            </li>
+                            <li class="relative">
+                                <a href="{{ 'join-us' | page }}" class="hover:text-c-lightGray q_nav-li-circle {% if viewBag.activeMenu == 'join-us' %}lg:text-black text-c-lightGray{% endif %}">{{ 'Join us' |_ }}</a>
+                                {% if viewBag.activeMenu == 'join-us' %}{% partial 'svg/active-menu/join-us' class="-top-1 -left-1.5" %}{% endif %}
+                            </li>
+                        </div>
+                        
+                        <div class="lg:col-span-3">
+                            <li class="relative">
+                                <a href="{{ 'posts/posts'|page({'slug':'','filter':''}) }}" class="hover:text-c-lightGray {% if viewBag.activeMenu == 'magazine' %}lg:text-black text-c-lightGray{% endif %}">{{ 'The sauce' |_ }}</a>
+                                {% if viewBag.activeMenu == 'magazine' %}{% partial 'svg/active-menu/magazine' class="-top-1 -left-1.5 pointer-events-none" %}{% endif %}
+                            </li>
+                            <li class="relative">
+                                <a href="{{ 'mall/products' | page({'filter':'','filter_slug':''}) }}" class="hover:text-c-lightGray {% if viewBag.activeMenu == 'shop' %}lg:text-black text-c-lightGray{% endif %}">Art & Merch</a>
+                                {% if viewBag.activeMenu == 'shop' %}{% partial 'svg/active-menu/art-merch' class="-top-1.5 -left-1.5 pointer-events-none" %}{% endif %}
+                            </li>
+
+                        </div>
+
+                        <div class="lg:col-span-3">
+                            <li><button class="hover:text-c-lightGray lg:inline-block hidden" x-data="OpenCart();">{{ 'Carrello' |_ }}[<span x-text="Alpine.store('StoreGlobal').mallcount"></span>]</button></li>
+                            <li class="text-13 lg:static absolute right-2.5 top-2.5 space-x-4">
+                                <button x-bind="hamburger" class="lg:hidden">{{'Chiudi'|_}}</button>
+                            </li>
+                            <li class="relative">
+                                <a href="{{ 'contacts' | page }}" class="hover:text-c-lightGray {% if viewBag.activeMenu == 'contacts' %}lg:text-black text-c-lightGray{% endif %}">{{ 'Contatti' |_ }}</a>
+                                {% if viewBag.activeMenu == 'contacts' %}{% partial 'svg/active-menu/contacts' class="-top-1 -left-1.5" %}{% endif %}
+                            </li>
+                            
+                            <li class="flex space-x-2 lg:mt-0 mt-10">
+                                {% for site in sitePicker.sites %}
+                                    {% if this.site.code == site.code %}
+                                    <div class="text-c-lightGray">
+                                        <span>{{ site.code }}</span>
+                                    </div>
+                                    {% else %}
+                                    <div>
+                                        <a class="hover:text-c-lightGray" href="{{ site.url }}"> {{ site.code }}</a>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </li>
+
+                        </div>
+                        
+                    </ul>
+
+                    {% partial 'svg/sketch-mobile-header' class="mx-auto lg:hidden -mt-[50px] pointer-events-none" %}
+
+                    <div class="lg:hidden w-full justify-between flex text-20 mt-auto pb-[30px]">
+                        <a href="https://www.instagram.com/cotturacreativa/" target="_blank">Instagram</a>
+                    </div>
+
+                </div>
+            </nav>
+
+        </div>
+        
+        <div class="delay-500 transition-opacity" :class="($store.StoreGlobal.isMobile & showMenu) && 'opacity-0 pointer-events-none' ">
+            {% partial 'svg/header_logo.htm'  %}
+        </div>
+
+    </header>
+
+</div>
+
+{% put scripts %}
+    <script>
+        $(function () {
+            // var $count = $('.js-count');
+            $.subscribe('mall.cart.productAdded', function (e, data) {
+                Alpine.store('StoreGlobal').mallcount = data.new_items_count;
+                // $count.text(data.new_items_count);
+            });
+            $.subscribe('mall.cart.productRemoved', function (e, data) {
+                Alpine.store('StoreGlobal').mallcount = data.new_items_count;
+                // $count.text(data.new_items_count);
+            });
+        });
+    </script>
+{% endput %}

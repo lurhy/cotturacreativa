@@ -1,0 +1,11 @@
+products:
+    label: Opere
+    view:
+        list: $/quivi/spaghettiboost/models/product/columns.yaml
+        toolbarButtons: add|remove
+        emptyMessage: 'Nessun''opera'
+        recordUrl: spaghettiboost/products/update/:id
+    manage:
+        form: ~/plugins/quivi/spaghettiboost/models/product/fields_edit.yaml
+        list: $/quivi/spaghettiboost/models/product/columns.yaml
+        showSearch: true

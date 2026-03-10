@@ -1,0 +1,22 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+
+  published:
+    label: Offline
+    type: checkbox
+    default: 0
+    conditions: published <> true
+  highlight:
+    label: Evidenza
+    type: checkbox
+    default: 0
+    conditions: highlight = true
+  created_at:
+    label: Creazione
+    type: date
+    conditions:
+        after: created_at >= ':value'
+        between: created_at >= ':after' AND created_at <= ':before'

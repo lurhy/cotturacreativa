@@ -1,0 +1,23 @@
+handle: spacer
+name: Aggiungi spazio
+section: QUIVI
+contexts:
+    - post
+form:
+    fields:
+        desktop_top:
+            label: 'DESKTOP - Aggiungi il numero di px in alto'
+            span: auto
+            type: number
+        mobile_top:
+            label: 'MOBILE - Aggiungi il numero di px in alto'
+            span: auto
+            type: number
+        desktop_bottom:
+            label: 'DESKTOP - Aggiungi il numero di px in baso'
+            span: auto
+            type: number
+        mobile_bottom:
+            label: 'MOBILE - Aggiungi il numero di px in baso'
+            span: auto
+            type: number

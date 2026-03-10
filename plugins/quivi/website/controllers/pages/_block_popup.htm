@@ -1,0 +1,146 @@
+
+<div class="p-a">
+    <button type="button" class="close" data-dismiss="popup">&times;</button>
+    <header>
+        <h3 class="m-b-0 m-t-0"><?= $info->name; ?></h3>
+        <h4 class="m-t-1 m-b-0"><?= $info->description; ?></h4>
+    </header>
+
+    <?= Form::open() ?>
+
+    <hr>
+
+    <div class="flex">
+
+        <div class="w-md">
+
+            <label for="Form-field-data-title">Block description</label>
+            <input name="description" id="block_description" placeholder="<?= $info->name; ?>" type="text"
+                   class="form-control" value="<?= $model->description; ?>">
+            <p class="help-block">Note: the description will be seen only on the page builder editor</p>
+        </div>
+
+        <div class="w-md m-l">
+
+            <label>Block CSS class</label>
+            <?php
+            $value = (isset($model->aspect["class"])) ? $model->aspect["class"] : null;
+
+            ?>
+            <input id="aspect_class_field"
+                   name="aspect[class]" type="text"
+                   class="form-control"
+                   placeholder="margin <?= $value; ?>"
+                   value="<?= $value; ?>">
+            <p class="help-block">A CSS class for the block</p>
+
+
+        </div>
+    </div>
+
+
+
+    <hr>
+
+    <input type="hidden" name="partial_block_id" value="<?= $partial_block_id;?>">
+    <input type="hidden" name="page_id" value="<?= $page_id;?>">
+
+    <?php
+    if (isset($block_id)) {
+        ?>
+        <input type="hidden" name="block_id" value="<?= $block_id;?>">
+        <?php
+    }
+    ?>
+
+    <div class="control-tabs primary-tabs" data-control="tab">
+        <ul class="nav nav-tabs">
+            <li class="active"><a href="#primaryTabOne">Fields</a></li>
+            <li><a href="#primaryTabTwo">Block Spacers</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane active">
+                <?= $widget->render(); ?>
+            </div>
+            <div class="tab-pane">
+
+
+                <div class="block-aspect-columns m-b-lg">
+                    <div class="column">
+                        <h4 class="m-b">Block Margins</h4>
+
+                        <?php
+
+                            foreach(["top","right","bottom","left"] as $position) {
+                                $value = (isset($model->aspect["margins"][$position])) ? $model->aspect["margins"][$position] : null;
+                        ?>
+
+                                <div class="m-b">
+
+                                    <label for="aspect_margin_<?= $position; ?>">Margin <?= $position; ?></label>
+
+                                    <div class="flex">
+                                        <input id="aspect_margin_<?= $position; ?>"
+                                                           name="aspect[margins][<?= $position; ?>]" type="number"
+                                                           class="form-control w-sm m-r"
+                                                           placeholder="margin <?= $position; ?>"
+                                                           value="<?= $value; ?>"> px
+                                    </div>
+
+                                </div>
+
+                        <?php
+                            }
+                        ?>
+
+                    </div>
+                    <div class="column">
+                        <h4 class="m-b">Block Paddings</h4>
+
+                        <?php
+
+                        foreach(["top","right","bottom","left"] as $position) {
+                            $value = (isset($model->aspect["paddings"][$position])) ? $model->aspect["paddings"][$position] : null;
+                            ?>
+
+                            <div class="m-b ">
+
+                                <label for="aspect_padding_<?= $position; ?>">Padding <?= $position; ?></label>
+
+                                <div class="flex">
+                                    <input id="aspect_padding_<?= $position; ?>"
+                                                       name="aspect[paddings][<?= $position; ?>]" type="number"
+                                                       class="form-control w-sm m-r" placeholder="padding <?= $position; ?>"
+                                                       value="<?= $value; ?>"> px
+                                </div>
+
+                            </div>
+
+                            <?php
+                        }
+                        ?>
+
+
+
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <button data-dismiss="popup" data-request="onSaveBlock" class="btn btn-primary">
+        Save
+    </button>
+    <?= Form::close() ?>
+
+
+</div>

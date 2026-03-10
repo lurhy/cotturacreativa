@@ -1,0 +1,334 @@
+fields:
+    published:
+        label: Pubblica
+        span: auto
+        type: switch
+    highlight:
+        label: 'In evidenza'
+        span: auto
+        trigger:
+            action: show
+            field: published
+            condition: checked
+        type: switch
+    _draft:
+        label: ''
+        span: full
+        # trigger:
+        #     action: show
+        #     field: published
+        #     condition: checked
+        path: ~/plugins/quivi/website/models/form/_draft.htm
+        type: partial
+    name:
+        label: Titolo
+        span: full
+        type: text
+    date_from:
+            label: 'Data e ora validità inizio'
+            mode: date
+            span: auto
+            type: datepicker
+    date_to:
+        label: 'Data e ora validità fine'
+        mode: date
+        span: auto
+        type: datepicker
+    categories:
+        label: Categorie
+        span: full
+        prompt: Aggiungi categoria
+        type: repeater
+        form:
+            fields:
+                category:
+                    label: Categoria
+                    options:
+                        collaborazioni: Collaborazioni
+                        mostre: Mostre
+                        capsule: Capsule
+                        prodotto: Prodotto
+                        scultura: Scultura
+                        installazioni: Installazioni
+                    placeholder: '== selezionare categoria =='
+                    showSearch: true
+                    span: auto
+                    type: dropdown
+    # id:
+    #     label: ''
+    #     type: partial
+    
+tabs:
+    
+    fields:
+
+        description:
+            label: Descrizione iniziale
+            span: full
+            tab: Contenuto
+            type: richeditor
+            toolbarButtons: paragraphFormat|formatUL|underline
+
+        
+        # CONTENUTO
+        content:
+            label: Contenuto call
+            span: full
+            type: repeater
+            tab: Contenuto
+            form:
+                fields:
+                    title:
+                        label: Titolo del paragrafo
+                        span: auto
+                        type: text
+                    description:
+                        label: Testo del paragrafo
+                        span: auto
+                        type: textarea
+
+        # CAMPI
+
+        cover:
+            label: Immagine di copertina
+            span: auto
+            mode: image
+            type: fileupload
+            tab: Campi
+
+        
+
+        fields:
+            label: 'Configurazione campi'
+            prompt: 'Aggiungi campo'
+            style: default
+            span: auto
+            type: repeater
+            tab: Campi
+            form:
+                fields:
+
+                    field_type:
+                        label: 'Tipo Campo'
+                        showSearch: true
+                        span: full
+                        type: dropdown
+
+                    field_label:
+                        label: 'Etichetta Campo'
+                        span: full
+                        trigger:
+                            action: show
+                            field: field_type
+                            condition: 'value[text],value[date],value[text_area],value[file_upload],value[radio],value[checkbox],value[select],value[consent]'
+                        type: text
+
+                    field_code:
+                        label: 'Codice Campo'
+                        span: auto
+                        trigger:
+                            action: show
+                            field: field_type
+                            condition: 'value[text],value[date],value[text_area],value[file_upload],value[radio],value[checkbox],value[select]'
+
+                        preset:
+                            field: field_label
+                            type: slug
+                        type: text
+                    field_placeholder:
+                        label: 'Testo placeholder del campo'
+                        span: auto
+                        trigger:
+                            action: show
+                            field: field_type
+                            condition: 'value[text],value[text_area]'
+                        type: text
+
+                    field_description:
+                        label: Descrizione
+                        size: tiny
+                        span: full
+                        trigger:
+                            action: show
+                            field: field_type
+                            condition: 'value[text],value[date],value[text_area],value[file_upload],value[radio],value[checkbox],value[select]'
+                        type: textarea
+
+                    field_text:
+                        label: Testo
+                        size: small
+                        span: full
+                        trigger:
+                            action: show
+                            field: field_type
+                            condition: 'value[consent],value[radio],value[checkbox]' #value[privacy]
+                        type: richeditor
+
+                    # field_privacy_link:
+                    #     label: 'Link Privacy Policy'
+                    #     span: auto
+                    #     trigger:
+                    #         action: show
+                    #         field: field_type
+                    #         condition: 'value[privacy]'
+                    #     type: text
+
+                    field_required:
+                        label: Obbligatorio
+                        span: auto
+                        trigger:
+                            action: show
+                            field: field_type
+                            condition: 'value[text],value[date],value[text_area],value[file_upload],value[radio],value[checkbox],value[select],value[phone],value[matricola],value[ordine],value[consent]'
+                        type: switch
+
+                    values:
+                        label: 'Opzioni selezionabili'
+                        prompt: 'Aggiungi scelta'
+                        style: default
+                        span: full
+                        type: repeater
+                        trigger:
+                            action: show
+                            field: field_type
+                            condition: 'value[radio],value[checkbox],value[select]'
+
+                        form:
+                            fields:
+                                value_label:
+                                    label: 'Etichetta scelta'
+                                    span: auto
+                                    type: text
+                                value_code:
+                                    label: 'Codice scelta (valore da salvare, opzionale)'
+                                    span: auto
+                                    type: text
+
+        
+        
+
+        # CONFIGURAZIONI 
+
+        # cta:
+        #     label: 'CTA Form'
+        #     span: auto
+        #     type: text
+        #     tab: Configurazioni
+        # submit_label:
+        #     label: 'Etichetta pulsante invia'
+        #     span: auto
+        #     type: text
+        #     tab: Configurazioni
+
+        # EMAIL 
+
+        # _email:
+        #     label: 'Invio Email'
+        #     span: full
+        #     type: section
+        #     tab: Email
+        # sender:
+        #     label: 'Nome Mittente'
+        #     span: auto
+        #     default: ''
+        #     type: text
+        #     tab: Email
+        # email:
+        #     label: 'Indirizzo Email Mittente'
+        #     span: auto
+        #     type: text
+        #     tab: Email
+        # send_email:
+        #     label: 'Invia email'
+        #     span: auto
+        #     type: switch
+        #     comment: "Attiva l'invio email al sottoscrittore"
+        #     tab: Email
+        # cc_email:
+        #     label: 'Notifica mittente'
+        #     span: auto
+        #     type: switch
+        #     comment: 'Invia in cc email al mittente'
+        #     tab: Email
+        # send_report:
+        #     label: 'Invia report'
+        #     span: auto
+        #     type: switch
+        #     comment: "Ricevi report inserimento all'indirizzo del mittente"
+        #     tab: Email
+        # template:
+        #     label: Template
+        #     showSearch: true
+        #     span: auto
+        #     type: dropdown
+        #     tab: Email
+        # message:
+        #     label: 'Testo Email'
+        #     size: large
+        #     span: full
+        #     type: richeditor
+        #     tab: Email
+        
+        
+        # SOTTOSCRIZIONI
+
+        submissions:
+            context:
+                - update
+                - relationcontroller
+            label: Sottoscrizioni
+            commentAbove: 'Gestisci e visualizza sottoscrittori form'
+            type: partial
+            tab: Sottoscrizioni
+        
+
+        # COMUNICAZIONI
+
+        # messages:
+        #     context:
+        #         - update
+        #         - relationcontroller
+        #     label: Comunicazioni
+        #     commentAbove: 'Invia notifiche ai sottoscrittori della form'
+        #     type: partial
+        #     tab: Comunicazioni
+
+
+        # INFO
+
+        extra[label]:
+            label: Etichetta Call in evidenza
+            span: full
+            default: 'Nuova call attiva'
+            type: text
+            tab: Info
+
+        slug:
+            label: Slug
+            span: full
+            preset:
+                field: name
+                type: slug
+            type: text
+            tab: Info
+        
+        created_at:
+            label: 'Data di creazione'
+            span: full
+            type: datepicker
+            context:
+                - update
+                - preview
+            disabled: true
+            tab: Info
+        updated_at:
+            label: 'Ultima modifica'
+            span: full
+            type: datepicker
+            context:
+                - update
+                - preview
+            disabled: true
+            tab: Info
+        
+

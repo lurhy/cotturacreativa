@@ -1,0 +1,10 @@
+name: Partners
+form: $/quivi/spaghettiboost/models/partner/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Partner
+defaultRedirect: quivi/spaghettiboost/partners
+create:
+    redirect: 'quivi/spaghettiboost/partners/update/:id'
+    redirectClose: quivi/spaghettiboost/partners
+update:
+    redirect: quivi/spaghettiboost/partners
+    redirectClose: quivi/spaghettiboost/partners

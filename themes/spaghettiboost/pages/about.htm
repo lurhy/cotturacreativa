@@ -1,0 +1,123 @@
+url = "/about"
+layout = "default"
+title = "About"
+
+[spaghetti_members]
+
+[viewBag]
+activeMenu = "about"
+==
+<div class="bg-c-green">
+
+    {# Hero #}
+    <section class="pb-4">
+        <h1 class="lg:text-80 text-38 q_spaghetti-container uppercase lg:pt-5 pb-2.5 pt-2">{{'Innoviamo il mondo dell’arte da dentro'|_ }}</h1>
+        <div class="grid grid-cols-3 pb-4">
+            <h2 class="q_spaghetti-container lg:col-span-2 col-span-3 lg:col-start-2">{{'Il sistema dell’arte oggi fatica a rispondere alle esigenze degli artisti. I nuovi mecenati e in generale la nuova generazione di fruitori dell’arte, hanno sviluppato nuovi bisogni e sarebbe impensabile non cercare di soddisfarli. Va ripensato tutto il comparto e le sue dinamiche che paiono essersi cristallizzate. Non abbiamo soluzioni universali ma proponiamo delle alternative. Crediamo che il non perimetrare il sistema, permetta agli artisti di essere liberi nel processo creativo e li rende immortali.'|_ }}</h2>
+        </div>
+        <img src="{{ 'assets/images/about/SPA_About_Hero.jpg'|theme }}" class="w-full lg:h-auto h-[65dvh] object-cover" alt="Immagine di copertina della pagina about">
+    </section>
+
+    {# Mission #}
+    <section class="q_spaghetti-container lg:pb-40 pb-36">
+        <span class="block uppercase text-13 mb-1">{{'la mission'|_}}</span>
+        <h3 class="lg:text-34 text-26 mb-2">{{'La nostra evoluzione culturale e creativa. Il nuovo logo segna un passaggio naturale verso Cottura Creativa, dove il processo creativo prende tempo e forma. Cottura Creativa racconta creatività lenta e curata, dialogando con musei, fondazioni e brand internazionali, senza perdere accessibilità o ironia.'|_}}</h3>
+        <!-- <h3 class="lg:text-34 text-26">{{'Come viandanti nel biocentrismo, in riferimento alle grandi intuizioni del filosofo Galimberti, supportiamo l’artista nel percorso creativo e professionale, valorizzando la natura e la natura umana nella sua maggiore espressione nelle arti, come guida.'|_}}</h3> -->
+        <div class="lg:w-2/3 w-full ml-auto">
+
+            <div class="pt-5">
+
+                {% set items = [
+                    {
+                        title:"1) LE NUOVE COMMITENZE",
+                        contents: "Intercettiamo opportunità di crescita, per gli artisti e nuove committenze, creiamo partnership con i nostri pubblici di riferimento e attraverso attività di management e curatoriale miriamo a creare valore per tutti i nostri stakeholders. SB è interessata a progetti rilevanti e pertinenti, che mettano gli artisti al centro del processo creativo e che siano capaci di generare cambiamenti sistemici nella fruizione dell’arte."
+                    },
+                    {
+                        title:"2) ESSERE BRAND DI SE STESSO",
+                        contents: "Crediamo che l’artista di talento sia più di un artworker, riconosciuto come un creativo e portatore di contenuti, che abbia tutte le carte in regola per diventare brand di se stesso. Creare una capsule, un packaging, una campagna di comunicazione o meglio essere protagonisti di attività di rigenerazione urbana, permette all’artista di essere coinvolto in progetti di grande valore favorendone la sperimentazione e l’identità culturale dell’opera che oggi è prodotta da un sistema di affinità o partnership culturali che definito da creativi, mediatori culturali, nuovi mecenati e comunità."
+                    },
+                    {
+                        title:"3) IL SISTEMA ARTE SI INNOVA",
+                        contents: "Puntiamo a permettere una fruibilità maggiore dell’arte che ne consente una maggiore identificazione in essa da parte delle persone e migliora i rapporti tra individui, istituzioni e facilita la crescita valoriale delle comunità. Permettere all’arte di diventare parte del nostro quotidiano è un obiettivo non del tutto utopico. L’arte genera bellezza e armonia e porta riflessione, con valori universalmente riconosciuti."
+                    },
+                    {
+                        title:"4) NON PIÚ TARGET MA COMUNITÀ",
+                        contents: "L'arte come aspetto significativo della quotidianità delle persone. Vogliamo consentire all’arte di riappropriarsi di un protagonismo che per decenni l'ha vista al servizio di altre discipline o subalterna a interessi di varia natura. In un mondo in cui: persone, categorie di consumatori, comunità differenti, sono sempre più difficilmente collocabili e targhettizzabili, l’arte con l’uso di strategie di marketing e comunicazione valoriale vede un avvicendamento tra il mondo elitario del collezionismo, sempre più in crisi, con un’altro più viccrescitaino alle esigenze delle nuove generazioni e dei nuovi modi e canali di consumo."
+                    }
+                ] %}
+
+                {% for item in items %}
+                    <input type="checkbox" name="mission" id="mission-{{loop.index}}" class="hidden" data-accordion-input-dk {% if loop.first %}checked{% endif %}>
+                    <label for="mission-{{loop.index}}" class="border-b border-black block pt-1.5">
+                
+                        <div class="text-13 mb-1 flex justify-between w-full items-center lg:pb-0 pb-0.5">
+                            <span class="inline-block uppercase">{{item.title|_}}</span>
+                            <div data-accordion-icon-dk>
+                                {% partial 'svg/accordion_icon.htm' %}
+                            </div>
+                        </div>
+                
+                        <div data-accordion-content-dk>
+                            <div class="overflow-hidden">
+                                <p class="lg:pb-3 pb-1.5 lg:pt-4 pt-2">{{item.contents|_}}</p>
+                            </div>
+                        </div>
+                
+                        {# <hr class="border-b-1 border-black lg:pt-3 pt-1.5 lg:hidden"> #}
+                
+                    </label>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    {# La nostra offerta #}
+    <section class="q_spaghetti-container lg:pb-40 pb-36">
+
+        <span class="block uppercase text-13 mb-1">{{'A chi ci rivolgiamo: '|_ }}</span>
+        <h3 class="lg:text-34 text-26 block mb-3">{{'Siamo particolarmente interessati a creare partnership valoriali che inneschino collaborazioni nazionali e internazionali di media, lunga durata e che vedano il lavoro creativo dell’artista al centro del processo produttivo.'|_ }}</h3>
+
+        <div class="grid lg:grid-cols-3 grid-cols-1 lg:gap-x-2.5 lg:gap-y-0 gap-y-5">
+            <div class="space-y-2">
+                <img src="{{ 'assets/images/about/SPA_About_Per-artisti.jpg'|theme }}" alt="cover artisti" class="w-full aspect-[4/5]">
+                <h3 class="lg:text-34 text-26">{{'Artisti'|_}}</h3>
+                <p class="text-13 lg:mt-2 !mt-0.5">{{'Intercettiamo i nuovi mecenati dell’arte. Pensiamo all’artista come ad un marchio da valorizzare e far crescere. Facilitiamo sinergie tra artisti, brand e istituzioni, mediante l\'attivazione di  collaborazioni e canali di comunicazioni non consueti per diversi artisti, solitamente appannaggio del marketing e della comunicazione di impresa.'|_ }}</p>
+            </div>
+            <div class="space-y-2">
+                <img src="{{'assets/images/about/SPA_About_Per-imprese.jpg'|theme}}" alt="cover imprese" class="w-full aspect-[4/5]">
+                <h3 class="lg:text-34 text-26">{{'Imprese'|_}}</h3>
+                <p class="text-13 lg:mt-2 !mt-0.5">{{'Supportiamo le imprese nel realizzare collaborazioni valoriali. Rendiamo l’arte accessibile a tutti, facilitiamo iniezioni di arte e bellezza all’interno del consumo del grande pubblico. L’arte entra a far parte della cultura di impresa con la nostra azione di RESIDENZE d’artista in azienda, che consideriamo luoghi di interesse  e di grande potenziale e ispirazione per le arti.'|_ }}</p>
+            </div>
+            <div class="space-y-2">
+                <img src="{{'assets/images/about/SPA_About_Per-istituzioni.jpg'|theme}}" alt="cover istituzioni" class="w-full aspect-[4/5]">
+                <h3 class="lg:text-34 text-26">{{'Istituzioni'|_}}</h3>
+                <p class="text-13 lg:mt-2 !mt-0.5">{{'Siamo una Società Benefit il cui obiettivo è entrare in relazione con partner filantropici, istituzionali o nell’ambito della CSR di impresa, per rigenerazioni di spazi e aree urbane che impattino sulla “reputation” e il “do Good”. L’arte protagonista per l’impegno su  temi di attualità e urgenza come la sostenibilità ambientale, la parità di genere.'|_ }}</p>
+            </div>
+        </div>
+
+        <a href="{{'services'|page}}" class="q_btn-black lg:mt-[50px] mt-10">{{'Scopri servizi'|_ }}</a>
+
+    </section>
+
+    {# Scientific Unit #}
+    {% partial 'pages/about/scientific_unit' members=spaghetti_members.getMembers %}
+
+    {# Contattaci #}
+    {# <section class="q_spaghetti-container lg:pb-[106px] pb-[140px]">
+        <span class="text-13 mb-1 inline-block">{{'Contattaci a'|_ }}:</span>
+        <div class="lg:text-34 text-26">
+            Cottura Creativa S.R.L<br>
+            Societa Holding<br>
+            <a href="">Indirizzo lorem ipsum sit</a><br>
+            <br>
+            <a href="">info.collab@cotturacreativa.com</a><br>
+            <a href="">+39 349 010000 </a>
+        </div>
+    </section> #}
+
+</div>
+
+{% put footer %}
+    {% partial 'footer' classFooter="!bg-white" %}
+{% endput %}

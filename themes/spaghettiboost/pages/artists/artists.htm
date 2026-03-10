@@ -1,0 +1,115 @@
+url = "/artists"
+layout = "default"
+title = "Roster"
+
+[spaghetti_artists]
+
+[viewBag]
+activeMenu = "artists"
+==
+{# Hero #}
+<section class="q_spaghetti-container lg:mb-12 mb-10 lg:pt-0 pt-4">
+    <h1 class="uppercase lg:text-80 text-38">{{'Il roster'|_}}</h1>
+    <h2 class="lg:text-34 text-26 max-w-[830px]">{{'La nostra lista di artisti e creativi con cui collaboriamo e che attiviamo per collaborazioni con committenze varie.'|_}}</h2>
+</section>
+
+<div>
+    
+    {% if results|length > 0 %}
+        <div>
+
+            {% partial 'pages/artists/artists_filters' %}
+
+            <section class="lg:mt-[110px] mt-[100px]">
+
+                <div :class="$store.StoreGlobal.isFilterOpen && 'pointer-events-none' " id="ancor-posts">
+
+                    <div class="lg:pb-3 pb-1.5">
+        
+                        <div class="q_spaghetti-container flex items-center justify-between z-10 relative">
+                            <button class="text-13" @click="$store.StoreGlobal.isFilterOpen = !$store.StoreGlobal.isFilterOpen">{{ 'Filtra'|_ }}+</button>
+                        </div>
+        
+                        <div id="filters_active">
+                            {% partial 'pages/artists/filters_active' %}
+                        </div>
+        
+                    </div>
+        
+                    <div class="relative q_spaghetti-container">
+                        <div id="all_artists" x-data="{ shownAll : false }">
+                            {% partial 'pages/artists/all_artists' %}
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+    {% endif %}
+
+</div>
+
+{# Artists #}
+<div class="relative">
+
+    {% partial 'components/cta' 
+        link='calls/calls'|page
+        colorCta="q_banner-green" 
+        text="Controlla tutte le Call aperte e come partecipare" 
+        partialSvg='svg/sketch-artist-mobile'
+        btn_color="q_btn-black"
+        btn_text="Scopri call"
+    %}
+
+    {% if this.site.code == "en" %}
+        {% partial 'svg/sketch-artists-services' class='lg:block hidden absolute -top-2.5 left-[144px] pointer-events-none' %}
+    {% else %}
+        {% partial 'svg/sketch-artists-services' class='lg:block hidden absolute -top-2.5 left-[254px] pointer-events-none' %}
+    {% endif %}
+    
+</div>
+
+{# la selezione #}
+<section class="q_spaghetti-container mt-[100px] lg:mb-[110px] mb-[60px]">
+
+    <div class="grid lg:grid-cols-3 grid-cols-1">
+
+        <h3 class="lg:col-span-2 lg:col-start-2 lg:text-80 text-38 uppercase"> {{ 'la selezione'|_ }}</h3>
+        <p class="lg:col-span-3 lg:text-34 text-26 lg:mb-6 mb-4">{{'La selezione del Roster avviene su chiamata o candidatura. Entrare a far parte del Roster di Cottura Creativa significa appartenere alla nostra community di artisti selezionati, che più aderiscono agli obiettivi di SB. Per condividere i nostri obiettivi di attivazione di nuove frontiere per gli artisti, e arrivare ad un pubblico molto più ampio.'|_}}</p>
+        
+        <div class="space-y-6 lg:col-span-3">
+            <div class="lg:col-span-3 grid lg:grid-cols-3 grid-cols-1">
+                <span class="uppercase lg:text-13 text-20 lg:mt-3">{{'Candidatura'|_}}</span>
+                <p class="lg:col-span-2 text-18">{{'Entrare all\'interno del nostro Roster consente di essere facilmente attenzionati da partner Cottura Creativa e dalle nuove committenze per collaborazioni su arte e merch, progetti valoriali e royalties. Candidarsi è semplice. Basta cliccare sotto e includere le tue info e un portfolio aggiornato del tuo lavoro, compreso l’indicazione di qualcosa che non hai mai fatto e che vorresti realizzare in partnership con noi. Siamo attenti a idee out of the box. '|_}}</p>
+            </div>
+            <div class="lg:col-span-3 grid lg:grid-cols-3 grid-cols-1">
+                <span class="uppercase lg:text-13 text-20 lg:mt-3">{{'Bandi e open call'|_}}</span>
+                <p class="lg:col-span-2 text-18">{{' Un altro metodo democratico per accedere al Roster di Cottura Creativa, è partecipare a bandi pubblicati, e soprattutto alle Artist Call. Applicare significa proporsi per una selezione che consentirà di entrare in una lista di artisti che per primi verranno proposti per le collaborazioni con aziende  e brand o progetti di interesse pubblico e sociale'|_}}</p>
+            </div>
+            <div class="lg:col-span-3 grid lg:grid-cols-3 grid-cols-1">
+                <span class="uppercase lg:text-13 text-20 lg:mt-3">{{'La selezione'|_}}</span>
+                <p class="lg:col-span-2 text-18">{{'La selezione di coloro che comporranno il Roster di Cottura Creativa sarà effettuata per prima dal nostro team, dai nostri curatori e per dal Comitato Scientifico che ne valuterà la qualità, la concretezza progettuale su proposte e idee.'|_}}</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+ 
+<div class="relative">
+
+    {% partial 'components/cta' 
+        link='join-us'|page
+        colorCta="q_banner-black" 
+        text="Entra a far parte della community di Cottura Creativa" 
+        partialSvg="svg/sketch-artist-services-white"
+        svg_class="absolute lg:mt-0 mt-8"
+        btn_color="q_btn-white"
+        btn_text="Contattaci"
+    %}
+
+    {% partial 'svg/sketch-artist-green' class="lg:flex hidden absolute right-[20%] -top-6 pointer-events-none" %}
+
+</div>

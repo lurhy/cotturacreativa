@@ -1,0 +1,176 @@
+<div class="z-[101] h-full absolute top-0 -left-[530px] lg:w-[530px] w-full transition-all duration-300 max-w-[530px]"
+    x-show="$store.StoreGlobal.isFilterOpen">
+
+    <div class="sticky top-0 overflow-auto h-screen">
+
+        <div class="q_spaghetti-container lg:py-4 py-2">
+            <div class="flex justify-between text-13">
+                <span>{{ 'Filtri'|_ }}</span>
+                <button class="lg:hover:opacity-30"
+                    @click="$store.StoreGlobal.isFilterOpen = false">{{'Chiudi'|_}}</button>
+            </div>
+        </div>
+
+        <div class="space-y-6 q_spaghetti-container lg:mt-[130px] mt-20 mb-4">
+
+            {# MEDIA #}
+            {% if post_medias|length > 0 %}
+            <div>
+                <input type="checkbox" id="c-filter-media" class="hidden" data-accordion-input> {# Accordion #}
+
+                <label for="c-filter-media">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Media'|_ }}</span>
+                        <div class="lg:hidden lg:pr-0 pr-3" data-accordion-icon>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                                {% for media in post_medias %}
+                                {% if page_filter_slug != media.slug %}
+                                <a
+                                    href="{{ 'posts/posts'|page({'section':'media','filter':'media','slug': media.slug}) }}">{{
+                                    media.name }}</a>
+                                {% else %}
+                                <a href="{{ 'posts/posts'|page({'section':'','filter':'','slug': ''}) }}"
+                                    class="{% if media.slug == page_filter_slug %}is-active{% endif %}">{{ media.name
+                                    }}</a>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+            </div>
+            {% endif %}
+
+            {# AUTORI #}
+            {% if post_authors|length > 0 %}
+            <div>
+                <input type="checkbox" id="c-filter-authors" class="hidden" data-accordion-input> {# Accordion #}
+
+                <label for="c-filter-authors">
+
+                    <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                        <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Autori'|_ }}</span>
+                        <div class="lg:hidden lg:pr-0 pr-3" data-accordion-icon>
+                            {% partial 'svg/accordion_icon.htm' %}
+                        </div>
+                    </div>
+
+                    <div data-accordion-content>
+                        <div class="overflow-hidden">
+                            <div class="lg:pt-0 pt-4 mt-2 q_custom-input">
+
+                                {# >>> AQUÍ forzamos scroll solo en la lista de autores <<< #} <div
+                                    class="flex flex-col space-y-2 max-h-[60vh] overflow-y-auto pr-2">
+                                    {% for author in post_authors %}
+                                    {% if page_filter_slug != author.slug %}
+                                    <a
+                                        href="{{ 'posts/posts'|page({'section':'authors','filter':'authors','slug': author.slug}) }}">
+                                        {{ author.firstname }} {{ author.lastname }}
+                                    </a>
+                                    {% else %}
+                                    <a href="{{ 'posts/posts'|page({'section':'','filter':'','slug': ''}) }}"
+                                        class="{% if author.slug == page_filter_slug %}is-active{% endif %}">
+                                        {{ author.firstname }} {{ author.lastname }}
+                                    </a>
+                                    {% endif %}
+                                    {% endfor %}
+                            </div>
+
+                        </div>
+                    </div>
+            </div>
+
+            </label>
+        </div>
+        {% endif %}
+
+
+        {# PARTNERSHIP #}
+        {% if post_partners|length > 0 %}
+        <div>
+            <input type="checkbox" id="c-filter-tags" class="hidden" data-accordion-input> {# Accordion #}
+
+            <label for="c-filter-tags">
+
+                <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                    <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Partnership'|_ }}</span>
+                    <div class="lg:hidden lg:pr-0 pr-3" data-accordion-icon>
+                        {% partial 'svg/accordion_icon.htm' %}
+                    </div>
+                </div>
+
+                <div data-accordion-content>
+                    <div class="overflow-hidden">
+                        <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                            {% for partner in post_partners %}
+                            {% if page_filter_slug != partner.slug %}
+                            <a class="text-left flex items-center"
+                                href="{{ 'posts/posts'|page({'section':'partners','filter':'partners','slug': partner.slug}) }}">
+                                {% if partner.logo %}<img src="{{partner.logo|media}}" alt="partner.name"
+                                    class="h-10 object-contain">{% else %}{{partner.name}}{% endif %}
+                            </a>
+                            {% else %}
+                            <a class="text-left flex items-center {% if partner.slug == page_filter_slug %}is-active{% endif %}"
+                                href="{{ 'posts/posts'|page({'section':'','filter':'','slug': ''}) }}">
+                                {% if partner.logo %}<img src="{{partner.logo|media}}" alt="partner.name"
+                                    class="h-10 object-contain">{% else %}{{partner.name}}{% endif %}
+                            </a>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+            </label>
+
+        </div>
+        {% endif %}
+
+        {# TAG #}
+        {% if post_tags|length > 0 %}
+        <div>
+            <input type="checkbox" id="c-filter-tags" class="hidden" data-accordion-input> {# Accordion #}
+
+            <label for="c-filter-tags">
+
+                <div class="flex justify-between items-center lg:border-b-0 border-b border-black lg:mx-auto">
+                    <span class="pb-2 lg:border-b lg:border-black w-full">{{ 'Tag'|_ }}</span>
+                    <div class="lg:hidden lg:pr-0 pr-3" data-accordion-icon>
+                        {% partial 'svg/accordion_icon.htm' %}
+                    </div>
+                </div>
+
+                <div data-accordion-content>
+                    <div class="overflow-hidden">
+                        <div class="lg:pt-0 pt-4 flex flex-col mt-2 space-y-2 q_custom-input">
+                            {% for tag in post_tags %}
+                            {% if page_filter_slug != tag.slug %}
+                            <a href="{{ 'posts/posts'|page({'section':'tags','filter':'tags','slug': tag.slug}) }}">{{
+                                tag.name }}</a>
+                            {% else %}
+                            <a class="{% if tag.slug == page_filter_slug %}is-active{% endif %}"
+                                href="{{ 'posts/posts'|page({'section':'','filter':'','slug': ''}) }}">{{ tag.name
+                                }}</a>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+            </label>
+
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</div>

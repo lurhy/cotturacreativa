@@ -1,0 +1,10 @@
+name: Membro
+form: $/quivi/spaghettiboost/models/member/fields.yaml
+modelClass: Quivi\Spaghettiboost\Models\Member
+defaultRedirect: quivi/spaghettiboost/members
+create:
+    redirect: 'quivi/spaghettiboost/members/update/:id'
+    redirectClose: quivi/spaghettiboost/members
+update:
+    redirect: quivi/spaghettiboost/members
+    redirectClose: quivi/spaghettiboost/members

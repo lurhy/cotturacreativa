@@ -1,0 +1,10 @@
+columns:
+    name:
+        label: Nome
+        type: text
+    created_at:
+        label: 'Creazione'
+        type: datetime
+    updated_at:
+        label: 'Aggiornamento'
+        type: datetime

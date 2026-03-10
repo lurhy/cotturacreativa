@@ -1,0 +1,13 @@
+<?php 
+    if ($model->attitudes) 
+    {
+        if (count($model->attitudes) > 0) {
+            foreach ($model->attitudes as $attitude) {
+                echo "<br>".$attitude."&nbsp;";
+            }
+        }
+    } else {
+        echo "<br> Nessuna disciplina specificata";
+    }
+    
+?>

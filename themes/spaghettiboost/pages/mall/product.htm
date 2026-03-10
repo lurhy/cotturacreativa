@@ -1,0 +1,193 @@
+url = "/product/:slug/:variant?"
+layout = "default"
+title = "Product"
+
+[product]
+product = ":slug"
+variant = ":slug"
+redirectOnPropertyChange = 0
+currentVariantReviewsOnly = 0
+
+[viewBag]
+activeMenu = "shop"
+
+[spaghetti_products]
+
+[spaghetti_tickets]
+==
+{# SEO ASSETS #}
+{% put meta_title %}
+    {% if spaghetti_product.spaghetti_meta_title %}
+        {{ spaghetti_product.spaghetti_meta_title }} | Cottura Creativa
+    {% else %}
+        {{ item.name }} | Cottura Creativa
+    {% endif %}
+{% endput %}
+{% put og_meta_title %}
+    {% if spaghetti_product.spaghetti_meta_title %}
+        {{ spaghetti_product.spaghetti_meta_title }}
+    {% else %}
+        {{ item.name }}
+    {% endif %}
+{% endput %}
+{% put twitter_meta_title %}
+    {% if spaghetti_product.spaghetti_meta_title %}
+        {{ spaghetti_product.spaghetti_meta_title }}
+    {% else %}
+        {{ item.name }}
+    {% endif %}
+{% endput %}
+
+{% put meta_description %}
+    {% if spaghetti_product.spaghetti_meta_description %}
+        {{ spaghetti_product.spaghetti_meta_description }}
+    {% else %}
+        {{ default_meta_description }}
+    {% endif %}
+{% endput %}
+{% put og_meta_description %}
+    {% if spaghetti_product.spaghetti_meta_description %}
+        {{ spaghetti_product.spaghetti_meta_description }}
+    {% else %}
+        {{ default_meta_description }}
+    {% endif %}
+{% endput %}
+{% put twitter_meta_description %}
+    {% if spaghetti_product.spaghetti_meta_description %}
+        {{ spaghetti_product.spaghetti_meta_description }}
+    {% else %}
+        {{ default_meta_description }}
+    {% endif %}
+{% endput %}
+
+{% put meta_keywords %}
+    {% if spaghetti_product.spaghetti_keywords %}
+            {{ spaghetti_product.spaghetti_keywords }}
+    {% else %}
+        {{ default_keywords }}
+    {% endif %}
+{% endput %}
+
+{% put meta_cover %}
+    {% if spaghetti_product.seo_cover.path %}
+            {{ spaghetti_product.seo_cover.path }}
+    {% else %}
+        {{ seo_cover_placeholder_path }}
+    {% endif %}
+{% endput %}
+{% put twitter_meta_cover %}
+    {% if spaghetti_product.seo_cover.path %}
+            {{ spaghetti_product.seo_cover.path }}
+    {% else %}
+        {{ seo_cover_placeholder_path }}
+    {% endif %}
+{% endput %}
+
+
+
+<div class="q_spaghetti-container">
+    {% component 'product' %}
+</div>
+
+<section>
+    
+    {% if item.brand %}
+        {# Brand #}
+        <div class="q_spaghetti-container grid lg:grid-cols-2 grid-cols-1 lg:my-40 mt-3 mb-16">
+
+            <div>
+                <a href="{{ 'mall/products'|page({'filter': 'brand', 'filter_slug' : item.brand.slug })}}" class="hover:text-c-darkGray">
+                    <h3 class="lg:text-55 text-38 uppercase inline-block">{{ item.brand.name }}</h3>
+                </a>
+
+            </div>
+
+            {% if item.brand.description %}
+                <div class="lg:mt-0 mt-5">
+                    <div class="text-13">
+                        {{ item.brand.description | raw }}
+                    </div>
+                </div>
+            {% endif %}
+
+        </div>
+
+    {% elseif item.spaghetti_external.is_external %}
+    {# Artista esterno #}
+        <div class="q_spaghetti-container grid lg:grid-cols-2 grid-cols-1 lg:my-40 mt-3 mb-16">
+
+            <div>
+                {% if item.spaghetti_external.brand %}
+                    <h3 class="lg:text-55 text-38 uppercase inline-block">{{ item.spaghetti_external.brand }}</h3>
+                {% else %}
+                    <h3 class="lg:text-55 text-38 uppercase inline-block">{{ item.spaghetti_external.firstname }} <br class="lg:inline hidden">{{ item.spaghetti_external.lastname }}</h3>
+                {% endif %}
+
+                <h4 class="flex lg:space-x-8 space-x-20 text-13 lg:mt-2 mt-1">
+                    {% if item.spaghetti_external.birthdate %}<span>{{ item.spaghetti_external.birthdate|date('Y') }}</span>{% endif %}
+                    {% if item.spaghetti_external.birthplace_country %}<span>{{ item.spaghetti_external.birthplace_country }}</span>{% endif %}
+                </h4>
+            </div>
+
+            {% if item.spaghetti_external.bio %}
+                <div class="lg:mt-0 mt-5">
+                    <p class="text-13">
+                        {{ item.spaghetti_external.bio }}
+                    </p>
+                </div>
+            {% endif %}
+
+        </div>
+        {% elseif item.artists %}
+        {# Artista Roster #}
+            {% for artist in item.artists %}
+                <div class="q_spaghetti-container grid lg:grid-cols-2 grid-cols-1 lg:my-40 mt-3 mb-16">
+
+                    <div>
+                        <a href="{{ 'mall/products'|page({'filter': 'artists', 'filter_slug' : artist.slug })}}" class="hover:text-c-darkGray">
+                            <h3 class="lg:text-55 text-38 uppercase inline-block">{{ artist.firstname }} <br class="lg:inline hidden">{{ artist.lastname }}</h3>
+                        </a>
+
+                        <h4 class="flex lg:space-x-8 space-x-20 text-13 lg:mt-2 mt-1">
+                            {% if artist.birthdate %}<span>{{ artist.birthdate|date('Y') }}</span>{% endif %}
+                            {% if artist.birthplace_country %}<span>{{ artist.birthplace_country }}</span>{% endif %}
+                        </h4>
+                    </div>
+
+                    {% if artist.bio %}
+                        <div class="lg:mt-0 mt-5">
+                            <p class="text-13">
+                                {{ artist.bio }}
+                            </p>
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+    {% endif %}
+
+    {% if item.spaghetti_show_related and related_products|length > 0 or item.spaghetti_show_others and suggested_products|length > 0 %}
+        <div class="lg:pb-[110px] pb-[140px]">
+
+            {% if item.spaghetti_show_related and related_products|length > 0 %}
+                {% partial 'pages/shop/spaghetti_products/related-artist'
+                    results = related_products
+                    title="Opere dell’artista"
+                    cta_title='Vedi tutte'
+                    cta_url='mall/products'|page ~ '?artists[]=' ~ item.artists.0.id ~ '&h=1'
+                %} {# h=1 diventa poi $this->page['history_pushstate'] in spaghetti_products::onFilterProducts #}
+            {% endif %}
+            
+            {% if item.spaghetti_show_others and suggested_products|length > 0 %}
+                {% partial 'pages/shop/spaghetti_products/related-artist'
+                    results = suggested_products
+                    title="Altre opere consigliate"
+                    cta_title='Vedi tutte'
+                    cta_url='mall/products'|page
+                %}
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</section>

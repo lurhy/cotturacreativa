@@ -1,0 +1,10 @@
+<div class="flex">
+    {% partial 'pages/posts/posts_filter' %}
+    <div class="transition-transform duration-300" x-cloak :class="shown && ' bg-black bg-opacity-5 lg:pl-4 pl-2 translate-x-[530px]' ">
+        
+        <div class="overflow-hidden lg:gap-x-2.5 gap-x-1 lg:gap-y-20 gap-y-10 lg:py-4 py-2">
+            {% partial 'pages/artists/artists_list' %}
+        </div>
+        
+    </div>
+</div>

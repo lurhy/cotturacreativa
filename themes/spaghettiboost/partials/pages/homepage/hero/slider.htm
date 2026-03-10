@@ -1,0 +1,9 @@
+<div class="swiper lg:h-screen h-[65vh] pointer-events-none" x-data="SliderHomepage();">
+    <div class="swiper-wrapper">
+        {% for slide in homepage_hero_slider %}
+            <div class="swiper-slide !transform-none">
+                <img src="{{ slide.path }}" class="w-full h-full object-cover" alt="slide {{ loop.index }}">
+            </div>
+        {% endfor %}
+    </div>
+</div>

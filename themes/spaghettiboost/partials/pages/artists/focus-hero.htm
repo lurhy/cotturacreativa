@@ -1,0 +1,21 @@
+<section id="artist-bio">
+    
+    <div class="q_spaghetti-container mx-auto text-center max-w-2xl">
+        <h1 class="lg:text-80 text-38 uppercase lg:pt-12 lg:pb-24 pt-10 pb-14">{{ artist.nickname }}</h1>
+        <div class="text-13 lg:pb-24 pb-14">
+            <span>{{ artist.birthdate|date('Y') }}</span>
+            <br>
+            <span>{{ artist.birthplace_city }}{% if artist.birthplace_city %},{% endif %} {{ artist.birthplace_country }}</span>
+        </div>
+        <p class="inline-block lg:pb-5 pb-4">{{ artist.bio }}</p>
+    </div>
+
+    {% if artist.extra.video %}
+        {{ artist.extra.video|raw }}
+    {% else %}
+        {% if artist.cover.path %}
+            <img src="{{ artist.cover.path }}" alt="{{ artist.nickname }}" class="w-full">
+        {% endif %}
+    {% endif %}
+
+</section>

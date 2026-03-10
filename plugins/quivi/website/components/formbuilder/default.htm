@@ -1,0 +1,106 @@
+{# 
+
+    <div class="grid lg:grid-cols-2 grid-cols-1 gap-x-6 lg:gap-y-0 gap-y-6">
+        {% partial 'forms/text' name="firstname" placeholder="Nome*" required=true %}
+        {% partial 'forms/text' name="lastname" placeholder="Cognome" %}
+    </div>
+
+    {% partial 'forms/date' name="birthdate" %}
+    {% partial 'forms/email' name="email" placeholder="Indirizzo email" %}
+    {% partial 'forms/files' id="id_card" placeholder="Documento d'identità" %}
+    {% partial 'forms/files' id="cv" placeholder="CV" %}
+    {% partial 'forms/files' id="motivational_letter" placeholder="Lettera motivazionale" %}
+    {% partial 'forms/files' id="portfolio" placeholder="Portfolio" %}
+
+    <div class="q_custom-input lg:py-6 pt-2 pb-6 lg:space-y-6 space-y-2">
+
+        <div class="lg:text-18 text-13">
+            <input type="checkbox" id="privacy_policy" name="privacy_policy" class="hidden" @change="privacy = $el.checked">
+            <label class="cursor-pointer" for="privacy_policy">{{'Dichiaro di aver letto e compreso i termini di'|_}} <a class="underline" href="{{ 'privacy-policy'|page }}">privacy policy</a> {{'di Spaghetti Boost'|_}}.</label>
+        </div>
+
+        <div class="lg:text-18 text-13">
+            <input type="checkbox" name="newsletter" id="newsletter" class="hidden">
+            <label class="cursor-pointer" for="newsletter">{{ 'Accetto di iscrivermi alla community di Spaghetti Boost e autorizzo all\'invio di messaggi riguardanti le attività di questa e a scopo promozionale.'|_ }}</label>
+        </div>
+
+    </div>
+
+    <input x-bind:disabled="!privacy" type="submit" value="Invia application" @click="check = true" class="q_btn-white mr-auto cursor-pointer !bg-white border-white border hover:!bg-black hover:!text-white">
+
+</form> #}
+
+
+<form 
+    class="flex flex-col space-y-6 lg:text-34 text-26"
+    data-request="formbuilder::onFormSave"
+    data-request-files
+    enctype='multipart/form-data'
+    data-request-flash
+    data-request-success="closeModalOnSubmitEvent()" 
+    
+    x-data="isRequired()"
+    x-ref="form"
+    x-gdprconsent
+>
+
+    <input type="hidden" name="form{{ form.id }}[form_id]" value="{{ form.id }}">
+    <input type="hidden" name="form_key" value="{{ form.key }}">
+    <input type="hidden" name="form_name" value="form{{ form.id }}">
+
+    <ol class="space-y-6">
+
+        {% for field in form.fields %}
+
+            {% if partial('formbuilder::fields/' ~ field.field_type) %}
+                <li class="w-full" id="loop-{{loop.index}}">
+                    {% partial 'formbuilder::fields/' ~ field.field_type field=field %}
+                </li>
+            {# {% else %}
+                <!-- no field partial --> #}
+            {% endif %}
+
+        {% endfor %}
+            
+    </ol>
+
+    <div class="q_custom-input lg:py-6 pt-2 pb-6 lg:space-y-6 space-y-2">
+
+        <div class="lg:text-18 text-13">
+            <input type="checkbox" id="privacy" name="privacy" class="hidden" @change="privacy = $el.checked">
+            <label class="cursor-pointer" for="privacy">{{'Dichiaro di aver letto e compreso i termini di'|_}} <a class="underline" href="{{ 'privacy-policy'|page }}">privacy policy</a> {{'di Spaghetti Boost'|_}}.</label>
+        </div>
+
+        <div class="lg:text-18 text-13">
+            <input type="checkbox" name="newsletter" id="newsletter" class="hidden">
+            <label class="cursor-pointer" for="newsletter">
+                {{ 'Accetto di iscrivermi alla community di Spaghetti Boost e autorizzo all\'invio di messaggi riguardanti le attività di questa e a scopo promozionale.'|_ }}
+            </label>
+        </div>
+
+    </div>
+
+    <input 
+        x-bind:disabled="!privacy" 
+        type="submit" 
+        value="Invia application" 
+        @click="check = true" 
+        class="q_btn-white mr-auto cursor-pointer !bg-white border-white border hover:!bg-black hover:!text-white"
+    >
+
+</form>
+
+
+<script>
+    
+    function closeModalOnSubmitEvent(){          
+        document.querySelectorAll('[x-data="quiviModal()"]').forEach(el=>{
+            window.dispatchEvent(new CustomEvent('quivi:closeFormModal'));
+        })
+    }
+
+    function insertAfter(newNode, existingNode) {
+        existingNode.parentNode.insertBefore(newNode, existingNode.nextSibling);
+    }
+
+</script>

@@ -1,0 +1,11 @@
+posts:
+    label: Articoli
+    view:
+        list: $/quivi/spaghettiboost/models/post/columns.yaml
+        toolbarButtons: remove
+        emptyMessage: 'Nessun'' articolo'
+        recordUrl: /quivi/spaghettiboost/posts/update/:id
+    manage:
+        form: ~/plugins/quivi/spaghettiboost/models/post/fields.yaml
+        list: $/quivi/spaghettiboost/models/post/columns.yaml
+        showSearch: true

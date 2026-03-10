@@ -1,0 +1,19 @@
+<section>
+
+    <div class="py-4 q_spaghetti-container">
+        <h3 class="lg:text-80 text-38 lg:w-auto w-full uppercase">Art & Merch</h3>
+    </div>
+
+    <div class="lg:q_spaghetti-container lg:grid lg:grid-cols-4 lg:gap-2.5 flex flex-nowrap overflow-auto snap-x">
+        {% for item in results[1:4] %}
+            <div class="lg:pl-0 pl-2.5 lg:w-full w-1/4 min-w-[200px] lg:mb-5 mb-10 snap-center group {% if loop.last %}lg:mr-0 mr-2.5{% endif %}">
+                {% partial 'components/product' %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="q_spaghetti-container">
+        <a href="{{ 'mall/products' | page }}" class="q_btn-black lg:mt-[50px] mt-[40px] mb-[100px]">{{ 'Scopri shop'|_ }}</a>
+    </div>
+
+</section>

@@ -1,0 +1,31 @@
+
+<section>
+        
+    <div class="q_spaghetti-container">
+        <div class="flex flex-wrap justify-between items-center py-4">
+            <h3 class="lg:text-80 text-38 lg:w-auto w-full uppercase inline-block lg:py-1 pb-2">{{ 'Scientific unit'|_ }}</h3>
+            <p class="w-full max-w-[410px] lg:pb-0 pb-4">{{ 'Un Comitato Scientifico composto da esperti e personalità di spicco del mondo del business e delle imprese, delle culture, della musica e della filantropia.'|_ }}</p>
+        </div>
+    </div>
+
+    <div class="lg:q_spaghetti-container lg:grid lg:grid-cols-4 lg:gap-2.5 flex flex-nowrap overflow-auto snap-x ">
+        {% for member in highlight_members %}
+            <a href="{{ 'members/focus-member'|page({member_slug: member.slug}) }}" class="lg:pl-0 pl-2.5 lg:w-full w-1/4 min-w-[200px] lg:mb-5 mb-10 snap-center group {% if loop.last %}lg:mr-0 mr-2.5{% endif %}">
+                {% if member.cover.path %}
+                    <img src="{{ member.cover.path }}" alt="{{ member.firstname }} {{ member.lastname }} cover" class="aspect-[4/5] object-cover w-full grayscale group-hover:grayscale-0">
+                {% else %}
+                    <div class="aspect-[4/5] w-full object-cover bg-c-darkGray grid place-items-center text-center text-26 hover:bg-c-green">{{ member.firstname }}<br>{{ member.lastname}}</div>
+                {% endif %}
+                <div class="text-13 mt-1.5">
+                    <span class="block uppercase">{{ member.firstname }} {{ member.lastname }}</span>
+                    <span class="block">{{ member.role }}</span>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+
+    <div class="q_spaghetti-container">
+        <a href="{{ 'about'|page }}#members" class="q_btn-black lg:mt-[50px] mt-[40px] mb-[100px]">{{ 'Scopri tutti'|_ }}</a>
+    </div>
+
+</section>

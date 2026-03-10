@@ -1,0 +1,17 @@
+columns:
+    form_id:
+        label: "Form ID"
+        type: number
+    lastname:
+        label: Cognome
+        type: text
+        searchable: true
+        sortable: true
+    firstname:
+        label: Nome
+        type: text
+        searchable: true
+    email:
+        label: Email
+        type: text
+        searchable: true

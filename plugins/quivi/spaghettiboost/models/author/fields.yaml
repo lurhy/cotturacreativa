@@ -1,0 +1,54 @@
+fields:
+    firstname:
+        label: Nome
+        span: auto
+        type: text
+    lastname:
+        label: Cognome
+        span: auto
+        type: text
+    email:
+        label: email
+        span: auto
+        type: text
+    posts_link:
+        label: 'Link autore'
+        comment: 'Se valorizzato, il nome negli articoli è cliccabile e punta al link specificato'
+        span: auto
+        type: text
+tabs:
+    icons:
+        Contenuto: icon-cube
+        Magazine: icon-newspaper-o
+
+    fields:
+        description:
+            label: Descrizione
+            size: huge
+            span: full
+            toolbarButtons: paragraphFormat|formatUL|underline|superscript|insertLink
+            type: richeditor
+            tab: Contenuto
+        social:
+            label: Social
+            prompt: 'Aggiungi Social'
+            displayMode: accordion
+            span: full
+            type: repeater
+            tab: Contenuto
+            form:
+                fields:
+                    social_platform:
+                        label: Piattaforma
+                        showSearch: true
+                        span: auto
+                        type: text
+                    social_url:
+                        label: URL
+                        span: auto
+                        type: text
+        posts:
+            label: ''
+            path: ~/plugins/quivi/spaghettiboost/models/author/_posts.htm
+            type: partial
+            tab: Magazine

@@ -1,0 +1,377 @@
+tabs:
+  fields:
+
+
+
+###########################
+# CALL PANEL
+###########################
+
+    _call_panel:
+      label: ''
+      span: full
+      path: ~/plugins/quivi/spaghettiboost/models/settings/_call_panel_section.htm
+      type: partial
+      tab:  Panels (home)
+
+    call_panel_isEnabled:
+      label: Abilita
+      span: left
+      required: 1
+      default: 0
+      type: switch
+      tab:  Panels (home)
+      comment: Se abilitata la - L'ENGAGE BAR non verrà visualizzata
+
+    call_panel_type:
+      required: 1
+      span: left
+      options:
+        1: Bar
+        2: Sidebar sintetica
+        3: Sidebar completa
+      type: balloon-selector
+      tab:  Panels (home)
+
+    _tip1:
+      type: hint
+      mode: tip
+      comment: "Barra inferiore in vista desktop (superiore in vista mobile)"
+      trigger:
+        action: show
+        field: call_panel_type
+        condition: value[1]
+      tab:  Panels (home)
+    _tip2:
+      type: hint
+      mode: tip
+      comment: "Sidebar con titolo e descrizione"
+      trigger:
+        action: show
+        field: call_panel_type
+        condition: value[2]
+      tab:  Panels (home)
+    _tip3:
+      type: hint
+      mode: tip
+      comment: "Sidebar con titolo, descrizione e cover della call"
+      trigger:
+        action: show
+        field: call_panel_type
+        condition: value[3]
+      tab:  Panels (home)
+
+    call_panel_checkAvailable:
+      label: 'Verifica disponiblità'
+      comment: Se attivato, il pannello verrà mostrato solamente se la call non è scaduta
+      span: full
+      trigger:
+        action: show
+        field: call_panel_type
+        condition: value[1] value[2] value[3]
+      type: switch
+      tab:  Panels (home)
+    call_panel_bar_title:
+      label: Titolo
+      span: full
+      default: 'NUOVA CALL'
+      trigger:
+        action: show
+        field: call_panel_type
+        condition: value[1] value[3] 
+      type: text
+      tab:  Panels (home)
+    call_panel_bar_abstract:
+        label: Abstract
+        span: full
+        trigger:
+          action: show
+          field: call_panel_type
+          condition: value[3] value[2]
+        type: textarea
+        tab:  Panels (home)
+    call_panel_call_site_root_id:
+      label: Call
+      options: getCallsItOptions
+      placeholder: '== Selezionare Call =='
+      trigger:
+        action: show
+        field: call_panel_type
+        condition: value[1] value[2] value[3]
+      type: dropdown
+      tab:  Panels (home)
+
+
+
+###########################
+# ENGAGE BAR
+###########################
+
+    _engage_bar_section:
+      label: ''
+      span: full
+      path: ~/plugins/quivi/spaghettiboost/models/settings/_engage_bar_section.htm
+      type: partial
+      tab: Panels (home)
+      trigger:
+        action: hide
+        field: call_panel_isEnabled
+        condition: checked
+
+    engage_bar_isEnabled:
+      label: Abilita
+      span: left
+      required: 1
+      default: 0
+      type: switch
+      tab: Panels (home)
+      trigger:
+        action: hide
+        field: call_panel_isEnabled
+        condition: checked
+        
+    engage_bar_pages:
+      required: 1
+      span: full
+      options:
+        homepage: Homepage
+        artists: Artisti
+        join-us: Join Us
+      type: checkboxlist
+      tab: Panels (home)
+      trigger:
+        action: hide
+        field: call_panel_isEnabled
+        condition: checked
+
+    engage_bar_title:
+      label: Titolo
+      span: full
+      default: 'SEI UN ARTISTA?'
+      type: text
+      tab: Panels (home)
+      trigger:
+        action: hide
+        field: call_panel_isEnabled
+        condition: checked
+
+    engage_bar_subtitle:
+      label: Sottotitolo
+      span: full
+      default: 'Entra nella community di spaghetti boost, rimani aggiornato su call e eventi per boostare la tua carriera'
+      type: text
+      tab: Panels (home)
+      trigger:
+        action: hide
+        field: call_panel_isEnabled
+        condition: checked
+
+    engage_bar_link:
+      label: Link
+      span: full
+      placeholder: 'DISABILITA'
+      options:
+        join-us: Join Us
+        artists: Artisti
+      default: 'join-us'
+      type: dropdown
+      tab: Panels (home)
+      trigger:
+        action: hide
+        field: call_panel_isEnabled
+        condition: checked
+
+
+###########################
+# HIGHLIGHTS
+###########################
+
+    _tip4_:
+      type: hint
+      mode: tip
+      comment: Per una corretta visualizzazione, mantenere tra i 2 e i 4 elementi
+      tab: Highlights (home)
+
+    highlights:
+      span: full
+      label: 'Voci in evidenza'
+      type: repeater
+      maxItems: 4
+      tab: Highlights (home)
+      form:
+        fields:
+          type:
+            label: 'Tipologia'
+            options:
+              post: Post
+              call: Call
+            type: dropdown
+          call_site_root_id:
+            label: ''
+            span: full
+            placeholder: '== Seleziona una call =='
+            select: title
+            trigger:
+              action: show
+              field: type
+              condition: 'value[call]'
+            type: dropdown
+            options: getCallsItOptions
+          post_site_root_id:
+            label: ''
+            span: full
+            placeholder: '== Seleziona un articolo =='
+            select: title
+            trigger:
+              action: show
+              field: type
+              condition: 'value[post]'
+            type: dropdown
+            options: getPostsItOptions
+
+
+
+###########################
+# Hero
+###########################
+
+    homepage_hero_type:
+      label: Hero pagina principale
+      span: full
+      options:
+        1: Immagine
+        2: Video
+        3: Slider
+      type: balloon-selector
+      tab: Hero (home)
+
+    homepage_hero_image:
+      label: Immagine
+      span: full
+      trigger:
+        action: show
+        field: homepage_hero_type
+        condition: value[1]
+      mode: image
+      type: fileupload
+      tab: Hero (home)
+    homepage_hero_video:
+      label: ''
+      span: full
+      trigger:
+        action: show
+        field: homepage_hero_type
+        condition: value[2]
+      fileTypes: mp4,mov
+      type: fileupload
+      tab: Hero (home)
+
+    homepage_hero_slider:
+      label: ''
+      prompt: Aggiungi slide
+      span: full
+      trigger:
+        action: show
+        field: homepage_hero_type
+        condition: value[3]
+      type: fileupload
+      tab: Hero (home)
+
+###########################
+# HIGHLIGHTS
+###########################
+
+    call_placeholder:
+      label: 'Testo Call'
+      span: full
+      comment: 'Viene mostrato quando non sono presenti nuove call per artisti'
+      toolbarButtons: paragraphFormat|bold|italic|underline|superscript|insertLink|html|fullscreen
+      default: 'NESSUNA CALL IN CORSO.<br>ISCRIVITI ALLA NEWSLETTER PER RIMANERE AGGIORNATO SULLE CALL FUTURE'
+      type: richeditor
+      tab: Call
+
+###########################
+# HIGHLIGHTS
+###########################
+
+    services_logo:
+      label: 'Loghi pagina servizi'
+      span: full
+      type: repeater
+      tab: Servizi
+      form:
+        fields:
+          logo:
+            label: ''
+            span: full
+            mode: image
+            type: mediafinder
+
+###########################
+# SEO
+###########################
+
+    default_meta_title:
+          label: 'Meta title'
+          default: 'Spaghettiboost'
+          span: auto
+          type: text
+          tab: Seo
+    default_meta_description:
+        label: 'Meta description'
+        span: auto
+        type: textarea
+        tab: Seo
+    default_keywords:
+        label: 'Keywords'
+        span: auto
+        type: textarea
+        tab: Seo
+    default_seo_cover:
+        label: 'Immagine di preview'
+        span: auto
+        type: fileupload
+        tab: Seo
+
+###########################
+# Privacy Policy
+###########################
+
+    privacy_content:
+      label: ''
+      size: large
+      span: full
+      type: richeditor
+      tab: Privacy Policy
+
+###########################
+# Terms e condizioni
+###########################
+
+    terms_content:
+      label: ''
+      size: large
+      span: full
+      type: richeditor
+      tab: Terms e condizioni
+
+###########################
+# Informativa Cookie
+###########################
+
+    cookie_content:
+      label: ''
+      size: large
+      span: full
+      type: richeditor
+      tab: Informativa Cookie
+
+###########################
+# Informativa Cookie
+###########################
+
+    enable_artsy:
+      label: abilita Artsy
+      span: auto
+      type: switch
+      tab:  Artsy

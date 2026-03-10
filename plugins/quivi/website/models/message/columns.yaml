@@ -1,0 +1,15 @@
+columns:
+    id:
+        label: ID
+        type: number
+    send_at:
+        label: 'Data Invio'
+        type: datetime
+        sortable: true
+    subject:
+        label: Oggetto
+        type: text
+        searchable: true
+    status:
+        label: Status
+        type: text

@@ -1,0 +1,126 @@
+url = "/"
+layout = "default"
+title = "homepage"
+
+[spaghetti_members]
+
+[spaghetti_artists]
+
+[spaghetti_posts]
+
+[spaghetti_calls]
+
+[spaghetti_products]
+
+[viewBag]
+activeMenu = "homepage"
+
+[spaghetti_settings]
+==
+{% partial 'components/seo_assets' %}
+
+{% put panels %}
+    {% partial 'panels/call_panel' %}
+    {% partial 'header' panel=call_panel setAnimation="animateHeader();'" setIndexPage="isHomepage = true"  classHeaderLogo="lg:pt-3" %}
+{% endput %}
+
+{% put header %}{% endput %}
+
+{# Hero #}
+<section>
+    {% partial 'pages/homepage/hero' %}
+    <div class="q_spaghetti-container lg:pb-[160px] pb-[141px]">
+        <h1 class="text-13 uppercase lg:pt-4 pt-2 pb-1">
+            {{ "Innovatori del mondo dell'arte"|_ }}
+        </h1>
+
+        <h2 class="lg:text-34">
+            {{ "Cottura Creativa è un'art e media factory che facilita sinergie tra artisti e nuove committenze mediante l'attivazione di collaborazioni valoriali. La nostra missione è rendere l'arte accessibile a tutti. Cottura Creativa racconta creatività lenta e curata, dialogando con musei, fondazioni e brand internazionali, senza perdere accessibilità o ironia."|_ }}
+        </h2>
+
+        <a href="{{ 'about'|page }}" class="mt-[29px] q_btn-black">
+            {{ 'Scopri di più'|_ }}
+        </a>
+    </div>
+</section>
+
+
+{# Magazine / Call in evidenza #}
+{% partial 'pages/homepage/highlights' %}
+
+{# Servizi #}
+<section class="bg-c-lightGray pt-4">
+    <div class="q_spaghetti-container relative">
+        <h3 class="lg:text-80 text-38 lg:mb-[100px] mb-[60px] inline-block uppercase">{{'I nostri servizi'|_}}</h3>
+        <div class="grid lg:grid-cols-3 col-span-1 gap-y-5 gap-x-2.5 lg:pb-4">
+            <div>
+                <h4 class="text-13 uppercase inline-block mb-2.5">{{ 'Per gli artisti'|_ }}</h4>
+                <p>{{'Intercettare i nuovi mecenati dell’arte è uno dei principali obiettivi di Cottura Creativa. Operando nell\'intersezione tra arte e impresa, settore terziario avanzato e istituzioni, SB mira a creare un ecosistema, che si nutre di connessioni fra settori tradizionalmente separati, mettendo al centro l’artista e il suo lavoro. Pensiamo all’artista come ad un marchio da valorizzare e far crescere.'|_}}</p>
+            </div>
+            <div>
+                <h4 class="text-13 uppercase inline-block mb-2.5">{{ 'Per le imprese'|_ }}</h4>
+                <p>{{'Cottura Creativa supporta le imprese (i nuovi mecenati dell’arte), a realizzare collaborazioni valoriali con artisti e innalzare ad un livello aspirazionale marchio e prodotto, ponendosi come partner qualificati, a sostegno dei mondi artistici e culturali.'|_}}</p>
+            </div>
+            <div>
+                <h4 class="text-13 uppercase inline-block mb-2.5">{{ 'Terziario avanzato'|_ }}</h4>
+                <p>{{'Cottura Creativa, in quanto Società Benefit attiva sinergie anche con il settore terziario avanzato. Servizi di progettazioni e partnership che vanno dal mondo dello sport al turismo, ai servizi sociali alle banche e assicurazioni, fino ad arrivare alla ricerca scientifica e alle strutture ospedaliere.'|_}}</p>
+            </div>
+        </div>
+        <a href="{{'services'|page}}" class="lg:absolute q_btn-black text-13 lg:my-0 my-10 top-0 right-2.5">{{'Scopri di più'|_}}</a>
+    </div>
+    <img src="{{ 'assets/images/homepage/SPA_Homepage_02_Servizi.jpg'|theme }}" alt="{{'Servizi banner'|_}}" class="w-full lg:h-[75dvh] h-[70dvh] object-cover">
+</section>
+
+{# Roster #}
+<section class="lg:py-[200px] py-[100px]">
+    <div class="q_spaghetti-container text-center">
+        <span class="text-13 uppercase mb-2 inline-block">{{'il roster'|_}}</span>    
+        <div class="lg:mb-[50px] mb-[40px] max-w-5xl text-center mx-auto">
+            <p class="lg:text-55 text-38">{{'Cottura Creativa ispirandosi all’industria della musica definisce gli artisti con cui collabora il Roster. Individuando Featuring di grande valore per realizzare collaborazioni e progetti con grandi brand e istituzioni pubbliche e private.'|_}}</p>
+        </div>
+        <div class="flex flex-col lg:space-y-4 space-y-5">
+            <a href="{{ 'artists/artists'|page }}" class="q_btn-black w-max mx-auto">{{ 'Scopri tutti'|_}}</a>
+            <a href="{{ 'join-us'|page }}" class="inline-block underline-offset-2 underline uppercase text-13 hover:text-c-darkGray">{{ 'entra nella community'|_ }}</a>
+        </div>
+    </div>
+</section>
+
+{# Call per artisti #}
+<section class="bg-c-green">
+    <div class="q_spaghetti-container relative">
+        <h3 class="lg:text-80 text-38 inline-block lg:my-4 mt-4 uppercase">{{ 'call per artisti'|_}}</h3>
+        <p class="max-w-[620px]">{{'Entrare nel Roster di Cottura Creativa ti da l’opportunità di attivare collaborazioni di valore con aziende e istituzioni. Al Roster si può accedere su invito o tramite Open Call. Rimani aggiornato qui sulle ultime Call.'|_}}</p>
+        <div class="lg:absolute lg:-top-12 lg:right-0 lg:mt-0 mt-8" id="sketch-call-artisti">
+            {% partial 'svg/sketch-call-artisti' %}
+        </div>
+        <a href="{{ 'calls/calls'|page }}" class="lg:mt-[50px] mt-[66px] q_btn-black lg:mb-[101px] mb-[41px]">{{ 'Scopri le call'|_ }}</a>
+    </div>
+</section>
+
+{# Comitato scientifico #}
+{% if highlight_members| length > 0 %}
+    {% partial 'pages/homepage/scientific_units' members=highlight_members %}
+{% endif %}
+
+{# Merch #}
+{% partial 'pages/homepage/art_and_merch' %}
+
+{# Magazine #}
+{% partial 'pages/homepage/magazines' posts=spaghetti_posts.getPosts(3) %}
+
+{# Need a boost? #}
+<section class="c-marquee-container lg:h-[100dvh] h-[70dvh] relative bg-center bg-cover bg-no-repeat overflow-hidden" style="background-image:url({{'assets/images/homepage/SPA_Homepage_03_Need-a-boost.jpg'|theme}})">
+    {% if this.site.code == "en" %}
+        <div class="lg:text-18 text-13 uppercase flex overflow-hidden w-max mix-blend-difference text-white absolute my-auto top-0 left-0 bottom-0 h-max" x-data x-marquee data-words="Open Call, Event Exhibitions, Merchandising, Collaborations, Curatorship, Residencies, Artists, Brands, Institutions, Urban and Territorial Redevelopment, Values Cummunity, Roster, Scholarship, Newsletter"></div>
+    {% else %}
+        <div class="lg:text-18 text-13 uppercase flex overflow-hidden w-max mix-blend-difference text-white absolute my-auto top-0 left-0 bottom-0 h-max" x-data x-marquee data-words="Open Call, Mostre Evento, Merchandising, Collaborazioni, Curatela, Residenze, Artisti, Brand, Istituzioni, Riqualificazione urbana e territoriale, Cummunity valoriale, Roster, Scholarship, Newsletter"></div>
+    {% endif %}
+    {# <div class="h-full w-full absolute inset-0 z-[1] bg-black bg-opacity-20"></div> #}
+    <div class="z-[2] relative text-white flex flex-col justify-between lg:py-12 pt-2 pb-10 w-full h-full overflow-hidden">
+        <h6 class="lg:text-80 text-38 uppercase text-center">{{'need a boost?'|_}}</h6>
+        <a href="{{ 'join-us'|page }}" class="q_btn-white w-max mx-auto">{{'Entra nella community'|_}}</a>
+    </div>
+</section>
+
+{# Newsletter #}
+{% partial 'newsletter/form' %}

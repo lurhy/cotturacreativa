@@ -1,0 +1,6 @@
+<div class="grid grid-cols-4 lg:gap-x-2.5 lg:gap-y-[30px] gap-x-[6px] gap-y-[41px]">
+    {% for item in items %}
+        {% partial __SELF__ ~ '::item' item=item %}
+    {% endfor %}
+</div>
+

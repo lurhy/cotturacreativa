@@ -1,0 +1,50 @@
+title = "CALL SUB"
+url = "/calls/:call_slug/sub"
+layout = "default"
+
+[spaghetti_calls]
+call_slug = "{{ :call_slug }}"
+
+[viewBag]
+activeMenu=calls
+
+[formbuilder]
+call_slug = "{{ :call_slug }}"
+==
+
+{% put page_title %}
+    {{ call.name }} - SUB
+{% endput %}
+
+{# TODO - C'È IL CURSORE NERO SU SFONDO NERO #}
+
+{# Hero #}
+<div class="bg-black text-white lg:pt-0 pt-2">
+
+    <div class="q_spaghetti-container">
+        <div class="lg:max-w-3/4 flex justify-start">
+            <div>
+                <section class="">
+                    <section class=" lg:pt-4 lg:pb-12 pb-14">
+                        <h1 class="max-w-[833px] lg:text-80 text-38 uppercase">{{ 'form di partecipazione'|_ }}</h1>
+                        <h2 class="lg:text-34 text-26">{{ form.name }}</h2>
+                    </section>
+                </section>
+
+                <section class=" lg:pb-32 pb-36" id="q_forms" x-data="{ check : false , privacy : false}" :class="check && 'q_check' ">
+
+                    <span class="text-13 uppercase inline-block ">{{ 'Form di partecipazione'|_ }}</span>
+
+                    <div class="lg:-mt-3">{% component 'formbuilder' %}</div>
+
+                </section>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+{% put cursor %}
+    {% partial 'cursor' classCursor="q_cursor-white" %}
+{% endput %}

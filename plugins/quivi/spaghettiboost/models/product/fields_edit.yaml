@@ -1,0 +1,473 @@
+fields:
+    categories_&_is_virtual:
+        label: ''
+        path: '$/quivi/spaghettiboost/models/product/_product_header.htm'
+        type: partial
+
+    # FIELD STOCK MALL
+    # categories:
+    #     label: 'offline.mall::lang.common.categories'
+    #     oc.commentPosition: ''
+    #     nameFrom: name
+    #     descriptionFrom: description
+    #     span: right
+    #     type: relation
+    #     tab: 'offline.mall::lang.product.general'
+
+    name:
+        label: 'Nome'
+        oc.commentPosition: ''
+        span: auto
+        type: text
+        placeholder: 'Nome'
+    
+    spaghetti_sort_order:
+        label: Ordinamento prodotto
+        span: auto
+        type: number
+
+    _draft:
+        label: ''
+        span: auto
+        trigger:
+            action: show
+            field: published
+            condition: checked
+        path: ~/plugins/quivi/spaghettiboost/models/product/_draft.htm
+        type: partial
+
+    published:
+        label: 'Pubblicato'
+        span: auto
+        type: switch
+        comment: 'Questo prodotto è visibile sul sito'
+    spaghetti_hide_price:
+        label: 'Nascondi prezzo'
+        span: auto
+        comment: 'Se abilitato verrà nascosto il prezzo e mostrato il campo per richiedere informazioni'
+        type: switch
+tabs:
+    icons:
+        offline.mall::lang.product.general:  icon-cube
+        offline.mall::lang.product.description: icon-bars
+        offline.mall::lang.product.details:  icon-search
+        Artisti: icon-users 
+        Immagini: icon-image
+        Ordini: icon-cubes
+        Brand: icon-tag
+        Preorder: icon-star
+        Seo: icon-bar-chart
+
+    lazy:
+        - 'common.attachments'
+        - 'common.taxes'
+        - 'common.cart'
+        - 'common.accessories'
+        - 'common.reviews'
+        - 'Ordini'
+        - 'Brand'
+        - 'Preorder'
+        - 'Immagini'
+        - 'Seo'
+
+    fields:
+
+        _orders_list:
+            label: ''
+            span: full
+            type: partial
+            path: ~/plugins/quivi/spaghettiboost/models/product/_orders_list.htm
+            tab: Ordini
+
+        description_short:
+            label: 'Descrizione breve'
+            size: small
+            oc.commentPosition: ''
+            span: full
+            type: textarea
+            tab: 'offline.mall::lang.product.description'
+
+        # user_defined_id:
+        #     label: 'ID Prodotto'
+        #     oc.commentPosition: ''
+        #     span: auto
+        #     type: text
+        #     tab: 'offline.mall::lang.product.description'
+
+        description:
+            label: 'Descrizione'
+            size: giant
+            span: full
+            toolbarButtons: 'bold,underline,insertLink'
+            type: richeditor
+            tab: 'offline.mall::lang.product.description'
+
+        is_virtual:
+            label: 'Abilita form di contatto' # offline.mall::lang.product.is_virtual
+            span: auto
+            type: switch
+            comment: 'Se abilitato, il prodotto non sarà acquistabile e verrà mostrata la form di contatto'
+            trigger:
+                action: hide
+                field: categories
+                condition: 'value[2]'
+            tab: 'offline.mall::lang.product.details'
+        # meta_title:
+        #     label: 'offline.mall::lang.common.meta_title'
+        #     oc.commentPosition: ''
+        #     span: auto
+        #     type: text
+        #     tab: 'offline.mall::lang.common.seo'
+        # meta_keywords:
+        #     label: 'offline.mall::lang.common.meta_keywords'
+        #     oc.commentPosition: ''
+        #     span: auto
+        #     type: text
+        #     tab: 'offline.mall::lang.common.seo'
+        # meta_description:
+        #     label: 'offline.mall::lang.common.meta_description'
+        #     size: large
+        #     oc.commentPosition: ''
+        #     span: left
+        #     type: textarea
+        #     tab: 'offline.mall::lang.common.seo'
+
+        # gtin:
+        #     label: ' Numero di articolo commerciale globale (GTIN) '
+        #     oc.commentPosition: ''
+        #     span: auto
+        #     type: text
+        #     tab: 'offline.mall::lang.product.description'
+        # mpn:
+        #     label: ' Numero di articolo commerciale globale (GTIN) '
+        #     oc.commentPosition: ''
+        #     span: right
+        #     type: text
+        #     tab: 'offline.mall::lang.product.description'
+
+        allow_out_of_stock_purchases:
+            label: 'offline.mall::lang.product.allow_out_of_stock_purchases'
+            span: auto
+            type: switch
+            comment: 'Questo prodotto può essere ordinato anche quando è esaurito'
+            tab: 'offline.mall::lang.product.details'
+            trigger:
+                action: hide
+                field: inventory_management_method
+                condition: 'value[variant]'
+                
+        inventory_management_method:
+            label: ' Metodo di gestione dell''inventario'
+            oc.commentPosition: ''
+            span: auto
+            type: dropdown
+            tab: 'offline.mall::lang.product.details'
+            trigger:
+                action: hide
+                field: is_virtual
+                condition: 'checked'
+        group_by_property_id:
+            label: 'product.group_by_property'
+            oc.commentPosition: ''
+            span: auto
+            trigger:
+                action: show
+                field: inventory_management_method
+                condition: 'value[variant]'
+            type: dropdown
+            tab: 'offline.mall::lang.product.details'
+            dependsOn: categories
+        _table_trigger:
+            oc.commentPosition: ''
+            span: auto
+            type: partial
+            path: price_table_trigger
+            tab: 'offline.mall::lang.product.details'
+
+        #
+        # QUESTI SONO CAMPI RELATIVI AL PRODOTTO VIRTUALE ORIGINALE DI MALL. 
+        # IF IS_VIRTUAL ==> PRODOTTO DIGITALE CON POSSIBILITÀ DI VARIANTI
+        # QUI IL PRODOTTO VIRTUALE VIENE UTILIZZATO PER MOSTRARE O MENO LA FORM DI RICHIESTA INFORMAZIONI
+        #
+        # product_files_section:
+        #     label: 'offline.mall::lang.product.product_files'
+        #     span: full
+        #     type: section
+        #     comment: 'offline.mall::lang.product.product_files_section_comment'
+        #     tab: 'offline.mall::lang.product.general'
+        # file_session_required:
+        #     label: 'offline.mall::lang.product_file.session_required'
+        #     comment: 'offline.mall::lang.product_file.session_required_comment'
+        #     span: full
+        #     type: checkbox
+        #     tab: 'offline.mall::lang.product.general'
+        # file_expires_after_days:
+        #     label: 'offline.mall::lang.product_file.expires_after_days'
+        #     comment: 'offline.mall::lang.product_file.expires_after_days_comment'
+        #     span: auto
+        #     type: number
+        #     tab: 'offline.mall::lang.product.general'
+        # file_max_download_count:
+        #     label: 'offline.mall::lang.product_file.max_download_count'
+        #     comment: 'offline.mall::lang.product_file.max_download_count_comment'
+        #     span: auto
+        #     type: number
+        #     tab: 'offline.mall::lang.product.general'
+        # missing_file_hint:
+        #     span: full
+        #     type: partial
+        #     path: missing_file_hint
+        #     tab: 'offline.mall::lang.product.general'
+        # product_files:
+        #     span: full
+        #     path: product_files
+        #     type: partial
+        #     tab: 'offline.mall::lang.product.general'
+        # variants_section:
+        #     label: 'common.variants'
+        #     span: full
+        #     trigger:
+        #         action: show
+        #         field: inventory_management_method
+        #         condition: 'value[variant]'
+        #     type: section
+        #     comment: 'products.variants_comment'
+        #     tab: 'offline.mall::lang.product.general'
+        # variants:
+        #     span: full
+        #     path: variants
+        #     trigger:
+        #         action: hide
+        #         field: inventory_management_method
+        #         condition: 'value[single]'
+        #     type: partial
+        #     tab: 'offline.mall::lang.product.general'
+        #     dependsOn: categories
+
+
+        spaghetti_producted_at:
+            label: 'Anno di produzione'
+            span: auto
+            mode: date
+            comment: 'Verrà mostrato solamente l''anno selezionato'
+            type: datepicker
+            tab: 'offline.mall::lang.product.details'
+
+        spaghetti_show_others:
+            label: "Mostra elenco altre opere"
+            span: 'auto'
+            type: 'switch'
+            tab: 'offline.mall::lang.product.details'
+
+        format:
+            label: 'Medium'
+            span: full
+            placeholder:  "== seleziona medium =="
+            select: 'name'
+            type: relation
+            tab: 'offline.mall::lang.product.details'
+
+        materials:
+            label: 'Materiali'
+            span: full
+            path: '$/quivi/spaghettiboost/controllers/products/_materials.yaml'
+            type: partial
+            tab: 'offline.mall::lang.product.details'
+            
+        spaghetti_size_category:
+            label: 'Categoria dimensioni'
+            span: full
+            placeholder: "== seleziona una categoria dimensioni =="
+            type: dropdown
+            options:
+                0: 'Piccolo (< 40 cm)'
+                1: 'Medio (40-100 cm)'
+                2: 'Grande (> 100 cm)'
+            tab: 'offline.mall::lang.product.details'
+
+        slug:
+            label: 'Slug'
+            oc.commentPosition: ''
+            span: auto
+            type: text
+            placeholder: 'Slug'
+            preset:
+                field: name
+                type: slug
+            tab: 'offline.mall::lang.product.details'
+        
+        spaghetti_external[is_external]:
+            label: 'Artista / Etichetta testuale'
+            type: switch
+            tab: Artisti
+
+        artists:
+            label: 'Artisti'
+            span: full
+            path: '$/quivi/spaghettiboost/controllers/products/_artists.yaml'
+            trigger:
+                action: hide
+                field: spaghetti_external[is_external]
+                condition: checked
+            type: partial
+            tab: Artisti
+
+        spaghetti_show_related:
+            label: "Mostra elenco altre opere dell'artista"
+            span: 'full'
+            trigger:
+                action: hide
+                field: spaghetti_external[is_external]
+                condition: checked
+            type: 'switch'
+            tab: Artisti
+
+        brand:
+            span: full
+            path: brand
+            type: partial
+            tab: Brand
+            comment: Se valorizzato non verranno mostrati gli Artisti 
+
+        # vecchia gestione dei brand 12/2024
+        spaghetti_external[brand]:
+            label: Brand
+            span: full
+            comment: (Vecchia gestione del brand, adesso è obsoleta) - Se valorizzato verrà mostrato il nome del brand al posto del nome dell'artista
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked
+            type: text
+            tab: Artisti
+        spaghetti_external[firstname]:
+            label: 'Nome'
+            span: auto
+            type: text
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked
+            tab: Artisti
+        spaghetti_external[lastname]:
+            label: 'Cognome'
+            span: auto
+            type: text
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked
+            tab: Artisti
+        spaghetti_external[birthplace_city]:
+            label: Città di nascita
+            span: auto
+            type: text
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked
+            
+            tab: Artisti
+        spaghetti_external[email]:
+            label: Email
+            span: auto
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked
+            type: email
+            tab: Artisti
+        spaghetti_external[birthplace_country]:
+            label: Paese di nascita
+            span: auto
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked
+            type: text
+            tab: Artisti
+        spaghetti_external[birthdate]:
+            label: Data di nascita
+            span: auto
+            comment: 'Verrà mostrato solamente l''anno'
+            mode: date
+            type: datepicker
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked            
+            tab: Artisti
+
+        spaghetti_external[bio]:
+            label: Bio
+            span: full
+            type: textarea
+            trigger:
+                action: show
+                field: spaghetti_external[is_external]
+                condition: checked
+            tab: Artisti
+            
+        image_sets:
+            label: 'offline.mall::lang.common.images'
+            oc.commentPosition: ''
+            span: full
+            type: partial
+            path: image_sets
+            tab: 'Immagini'
+
+        spaghetti_is_preorder:
+            label: 'Prodotto in preordine'
+            span: auto
+            type: switch
+            comment: 'Questo prodotto è acquistabile in modalità Preorder'
+            tab: Preorder
+        spaghetti_preorder_deadline:
+            label: 'Deadline Preorder'
+            span: left
+            mode: date
+            comment: 'Data entro la quale è possibile preordinare il prodotto'
+            type: datepicker
+            tab: Preorder
+        spaghetti_preorder_delivery:
+            label: 'Consegna prevista'
+            span: right
+            type: text
+            tab: Preorder
+            comment: Es- 25 Marzo 2025
+        spaghetti_preorder_disclaimer:
+            label: 'Preorder Disclaimer'
+            size: small
+            span: auto
+            toolbarButtons: 'bold,underline,insertLink'
+            type: richeditor
+            tab: Preorder
+            comment: Se non valorizzato verrà visualizzato il testo generico
+        spaghetti_preorder_info:
+            label: 'Preorder Info'
+            size: small
+            span: auto
+            toolbarButtons: 'bold,underline,insertLink'
+            type: richeditor
+            tab: Preorder
+
+        spaghetti_meta_title:
+            label: 'Meta title'
+            span: auto
+            type: text
+            tab: Seo
+        spaghetti_meta_description:
+            label: 'Meta description'
+            span: auto
+            type: textarea
+            tab: Seo
+        spaghetti_keywords:
+            label: 'Keywords'
+            span: auto
+            type: textarea
+            tab: Seo
+        seo_cover:
+            label: 'Cover'
+            span: auto
+            type: fileupload
+            tab: Seo

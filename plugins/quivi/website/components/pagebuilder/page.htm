@@ -1,0 +1,21 @@
+{% for block in __SELF__.get_page(slug).blocks.sortBy('sort_order') %}
+
+    {% if block.info is not empty and block.info.partial  %}
+
+    <div class="block-wrapper {% if block.aspect.class %}{{ block.aspect.class }}{% endif %}" style="
+        {% if block.aspect.margins.top %}margin-top: {{ block.aspect.margins.top }}px;{% endif %}
+        {% if block.aspect.margins.right %}margin-right: {{ block.aspect.margins.right }}px;{% endif %}
+        {% if block.aspect.margins.bottom %}margin-bottom: {{ block.aspect.margins.bottom }}px;{% endif %}
+        {% if block.aspect.margins.left %}margin-left: {{ block.aspect.margins.left }}px;{% endif %}
+
+        {% if block.aspect.paddings.top %}padding-top: {{ block.aspect.paddings.top }}px;{% endif %}
+        {% if block.aspect.paddings.right %}padding-right: {{ block.aspect.paddings.right }}px;{% endif %}
+        {% if block.aspect.paddings.bottom %}padding-bottom: {{ block.aspect.paddings.bottom }}px;{% endif %}
+        {% if block.aspect.paddings.left %}padding-left: {{ block.aspect.paddings.left }}px;{% endif %}
+        ">
+        {% partial block.info.partial block=block.data %}
+    </div>
+
+    {% endif %}
+
+{% endfor %}

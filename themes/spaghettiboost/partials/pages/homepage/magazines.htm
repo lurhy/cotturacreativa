@@ -1,0 +1,37 @@
+<section class="bg-black lg:pb-0 pb-[100px] relative">
+    <div class="q_spaghetti-container">
+        <div class="flex flex-wrap justify-between items-center lg:py-4 pt-4 pb-2">
+            <h3 class="lg:text-80 text-38 lg:w-auto w-full uppercase text-white inline-block mt-1">The sauce</h3>
+            <a href="{{ 'posts/posts'|page }}" class="q_btn-white lg:static absolute bottom-12 left-3">{{ 'Scopri magazine'|_ }}</a>
+        </div>
+        <p class="block lg:mb-[50px] mb-[40px] max-w-[830px] lg:text-34 text-white">{{ 'THE SAUCE è un magazine multipiattaforma con una lente critica in modalità featuring. '|_ }}</p>
+        <p class="block lg:mb-[50px] mb-[40px] max-w-[830px] lg:text-34 text-white">{{'THE SAUCE è un luogo dove autorevoli punti di vista nazionali e internazionali si incontrano per parlare di arte e delle sue commistioni, sempre mantenendo l’artista al centro. '|_}}</p>
+        
+        <div class="swiper" x-data="SliderMainstream();" data-slide-desktop="3" data-slide-tablet="2.4" data-slide-mobile="1.4" id="q_slider-magazine">
+            <div class="swiper-wrapper">
+                {% for post in posts %}
+
+                    <div class="swiper-slide mt-auto">
+                        <a href="{{ 'posts/focus-post'|page({ post_slug: post.slug }) }}" class="lg:w-1/3 md:w-1/2 min-w-[264px] lg:mb-[100px] mb-[40px] snap-center pr-2.5 group">
+                            <div class="relative overflow-hidden">
+                                
+                    
+                                    {% if post.cover %}
+                                        <img src="{{ post.cover.path }}" alt="{{ post.title }} cover">
+                                        {% else %}
+                                        <div class="aspect-square w-full object-cover bg-c-green"></div>
+                                    {% endif %}
+                    
+                    
+                                <div class="w-full bg-white p-2 absolute bottom-0 left-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">
+                                    <h5 class="lg:text-34 uppercase">{{ post.title }}</h5>
+                                    <span class="text-13 capitalize">{{ post.category.name }}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+        </div>
+
+    </div>
+</section>

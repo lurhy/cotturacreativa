@@ -1,0 +1,11 @@
+<?php
+    echo "<button 
+            class='btn btn-default ' 
+                data-request='onSave'
+                data-request-data='redirect:0'
+            data-request-success='
+                window.open(`/qpanel/quivi/spaghettiboost/products/update/".$formModel->product_id."`)
+            '>
+                <span class='icon-eye'></span>&nbsp;<span> Vai al prodotto</span>
+            </button>";
+?>

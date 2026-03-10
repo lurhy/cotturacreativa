@@ -1,0 +1,151 @@
+title = "CALL"
+url = "/calls/:call_slug?"
+layout = "default"
+
+[spaghetti_calls]
+call_slug = "{{ :call_slug }}"
+
+[viewBag]
+[mailchimpSignup]
+activeMenu=calls
+==
+
+{% partial 'components/seo_assets' entry=call %}
+
+<div class="lg:mb-28 mb-[140px]">
+    <div class="lg:pt-0 pt-4 lg:mb-12">
+    
+        <section class="q_spaghetti-container mb-4">
+    
+            <div class="flex flex-col lg:mb-12 mb-2">
+                <h1 class="lg:text-80 text-38">{{ call.title }}</h1>
+                <div class="text-13 inline-block mt-2">
+                    {% for categoryEntry in call.categories %}
+                        <span class="pr-2">{{ categoryEntry.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+    
+            <div class="grid grid-cols-12 lg:gap-x-2.5 lg:gap-y-0 gap-y-7">
+    
+                <div class="lg:col-span-4 col-span-12">
+                    <div class="swiper group relative" x-data="SliderFocusCall();">
+
+                        <div class="swiper-wrapper">
+                            <img src="{{ call.cover.path }}" alt="{{ call.name }} cover" class="swiper-slide w-full aspect-[4/5] object-cover">
+                            {% if call.images|length > 0  %}
+                                {% for image in call.images %}
+                                    <img src="{{ image.path }}" alt="{{ call.name }} cover" class="swiper-slide w-full aspect-[4/5] object-cover">
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+
+
+                        <div class="group-hover:flex hidden absolute top-0 bottom-0 left-10 rotate-180 spaghetti-button-prev z-10 my-auto h-[26px] w-[26px] bg-white items-center justify-center hover:bg-opacity-50 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13.101" height="13.101" viewBox="0 0 13.101 13.101">
+                                <g id="Raggruppa_242" data-name="Raggruppa 242" transform="translate(0 0.425)" style="isolation: isolate">
+                                    <path id="Tracciato_67" data-name="Tracciato 67" d="M66.47.354l5.105,5.105L72.6,6.48,66.47,12.606" transform="translate(-60.343 -0.354)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                    <line id="Linea_5506" data-name="Linea 5506" x1="12.253" transform="translate(0 6.126)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                </g>
+                            </svg>                                      
+                        </div>
+                        <div class="group-hover:flex hidden absolute top-0 bottom-0 right-10 spaghetti-button-next z-10 my-auto h-[26px] w-[26px] bg-white items-center justify-center hover:bg-opacity-50 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13.101" height="13.101" viewBox="0 0 13.101 13.101">
+                                <g id="Raggruppa_242" data-name="Raggruppa 242" transform="translate(0 0.425)" style="isolation: isolate">
+                                    <path id="Tracciato_67" data-name="Tracciato 67" d="M66.47.354l5.105,5.105L72.6,6.48,66.47,12.606" transform="translate(-60.343 -0.354)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                    <line id="Linea_5506" data-name="Linea 5506" x1="12.253" transform="translate(0 6.126)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                </g>
+                            </svg>                                      
+                        </div>
+
+                    </div>
+                </div>
+    
+                <div class="lg:col-span-2 col-span-12">
+                    <div class="lg:sticky lg:top-[70px] space-y-5">
+                        <div>
+                            <span class="block uppercase text-13">deadline</span>
+                            <span class="lg:text-34 text-26 lg:tracking-[-0.02em] mt-2">
+                                {% if this.site.code == 'it' %}{{ carbon(call.date_to).formatLocalized('%d %B %Y')|ucfirst }}
+                                {% else %} {{ call.date_to|date('d F Y') }} 
+                                {% endif %}
+                            </span>
+                        </div>
+                        {# Candidatura #}
+                        <div class="divide-y divide-black text-13 border-b border-black">
+                            <span class="block uppercase pb-2">{{'candidatura'|_}}</span>
+                            {% if call.links.call.form_online %}
+                                <a href="{{ call.links.call.form_online}}" target="_blank" class="flex justify-between items-center group">
+                                    <span class="py-2 group-hover:text-c-darkGray">Form online</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13.101" height="13.101" viewBox="0 0 13.101 13.101">
+                                        <g id="Raggruppa_242" data-name="Raggruppa 242" transform="translate(0 0.424)" style="isolation: isolate">
+                                            <path class="group-hover:stroke-c-darkGray" id="Tracciato_67" data-name="Tracciato 67" d="M66.47.354l5.105,5.105L72.6,6.48,66.47,12.606" transform="translate(-60.344 -0.354)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                            <line class="group-hover:stroke-c-darkGray" id="Linea_5506" data-name="Linea 5506" x1="12.253" transform="translate(0 6.127)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                        </g>
+                                    </svg>
+                                </a>
+                            {% endif %}
+                            {% if call.links.call.email %}
+                                <a href="mailto:{{call.links.call.email}}" class="flex justify-between items-center group">
+                                    <span class="py-2 group-hover:text-c-darkGray">Email</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13.101" height="13.101" viewBox="0 0 13.101 13.101">
+                                        <g id="Raggruppa_242" data-name="Raggruppa 242" transform="translate(0 0.424)" style="isolation: isolate">
+                                            <path class="group-hover:stroke-c-darkGray" id="Tracciato_67" data-name="Tracciato 67" d="M66.47.354l5.105,5.105L72.6,6.48,66.47,12.606" transform="translate(-60.344 -0.354)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                            <line class="group-hover:stroke-c-darkGray" id="Linea_5506" data-name="Linea 5506" x1="12.253" transform="translate(0 6.127)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                        </g>
+                                    </svg>
+                                </a>
+                            {% endif %}
+                            {% for item in call.links.call.apply %}
+                                <a href="{{item.link}}" class="flex justify-between items-center group">
+                                    <span class="py-2 group-hover:text-c-darkGray">{{item.link}}</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13.101" height="13.101" viewBox="0 0 13.101 13.101">
+                                        <g id="Raggruppa_242" data-name="Raggruppa 242" transform="translate(0 0.424)" style="isolation: isolate">
+                                            <path class="group-hover:stroke-c-darkGray" id="Tracciato_67" data-name="Tracciato 67" d="M66.47.354l5.105,5.105L72.6,6.48,66.47,12.606" transform="translate(-60.344 -0.354)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                            <line class="group-hover:stroke-c-darkGray" id="Linea_5506" data-name="Linea 5506" x1="12.253" transform="translate(0 6.127)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                        </g>
+                                    </svg>
+                                </a>
+                            {% endfor %}
+                        </div>
+                        {# Altre informazioni #}
+                        {% if call.links.others|length > 0 %}
+                            <div class="divide-y divide-black text-13 border-b border-black">
+                                <span class="block uppercase pb-2">{{'Altre informazioni'|_}}</span>
+                                {% for item in call.links.others %}
+                                    <a href="{{item.link}}" target="_blank" class="flex justify-between items-center group">
+                                        <span class="py-2 group-hover:text-c-darkGray">{{item.label}}</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13.101" height="13.101" viewBox="0 0 13.101 13.101">
+                                            <g id="Raggruppa_242" data-name="Raggruppa 242" transform="translate(0 0.424)" style="isolation: isolate">
+                                                <path class="group-hover:stroke-c-darkGray" id="Tracciato_67" data-name="Tracciato 67" d="M66.47.354l5.105,5.105L72.6,6.48,66.47,12.606" transform="translate(-60.344 -0.354)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                                <line class="group-hover:stroke-c-darkGray" id="Linea_5506" data-name="Linea 5506" x1="12.253" transform="translate(0 6.127)" fill="none" stroke="#000" stroke-miterlimit="10" stroke-width="1.2"/>
+                                            </g>
+                                        </svg>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+    
+                {# Contents Boxes #}
+                {{ call.boxes_contents.render() | raw }}
+    
+            </div>
+    
+        </section>
+    </div>
+    
+    {% if call.links.call.form_online %}
+        <div class="lg:q_spaghetti-container grid lg:grid-cols-2 grid-cols-1 lg:static sticky w-full bottom-0 overflow-x-hidden">
+            <a class="lg:!text-13 !text-20 q_btn-green lg:pt-[9px] lg:pb-2.5 py-4 text-center lg:col-start-2 !text-black hover:!text-white w-full lg:rounded-full rounded-none lg:mx-auto" target="_blank" href="{{call.links.call.form_online}}">{{ 'Partecipa alla call'|_}}</a>
+        </div>
+    {% endif %}
+    
+    {% if call.links.call.email %}
+        <div class="lg:q_spaghetti-container text-13 grid lg:grid-cols-2 grid-cols-1 overflow-x-hidden">
+            <a class="lg:col-start-2 underline text-center py-2 hover:opacity-75 bg-white" href="mailto:{{call.links.call.email}}">{{'Candidatura tramite email'|_}}</a>
+        </div>
+    {% endif %}
+</div>
+

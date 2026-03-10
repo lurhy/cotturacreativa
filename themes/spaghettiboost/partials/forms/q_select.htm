@@ -1,0 +1,50 @@
+<div class="border-b border-[#9ca3af]" id="form-checkbox-color" x-data="{ shown : false, others : false, isOneChecked: [] }">
+    <span class="inline-block pb-3" :class="(isOneChecked.length > 0) ? 'text-white' : 'text-c-darkGray'" @click="shown = true">{{ 'Seleziona disciplina'|_ }}</span>
+
+    <div class="q_custom-input pb-4 pt-2 lg:text-18 text-20 space-y-2 text-c-darkGray">
+
+        {% if this.site.code == "en" %}
+            {% set disciplines = [
+                'Artist', 
+                'Creative', 
+                'Designer', 
+                'Critic', 
+                'Curator', 
+                'Writer', 
+                'Content creator', 
+                'Musicist', 
+                'Performer', 
+                'Multidisciplinary',
+            ] %}
+        {% else %}
+            {% set disciplines = [
+                'Artista',
+                'Creativo',
+                'Designer',
+                'Critico',
+                'Curatore',
+                'Scrittore',
+                'Content creator',
+                'Musicista',
+                'Performer',
+                'Multidisciplinare',
+            ] %}
+        {% endif %}
+
+        {% for discipline in disciplines %}
+            <div>
+                <input type="checkbox" id="{{ discipline|lower|replace({' ': '-'}) }}" name="attitudes[]" class="hidden" value="{{ discipline }}">
+                <label class="cursor-pointer" for="{{ discipline|lower|replace({' ': '-'}) }}">{{ discipline|_ }}</label>
+            </div>
+        {% endfor %}
+            <div>
+                <input type="checkbox" id="altro" name="attitudes[]" class="hidden" @change="others = $el.checked;" value="Altro">
+                <label class="cursor-pointer" for="altro">{{'Altro'|_ }}</label>
+            </div>
+        <template x-if="others">
+            <div>
+                <input type="text" name="attitudes[]" placeholder="{{    'Inserisci disciplina'|_ }}">
+            </div>
+        </template>
+    </div>
+</div>

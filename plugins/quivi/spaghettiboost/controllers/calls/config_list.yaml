@@ -1,0 +1,14 @@
+title: Calls
+list: $/quivi/spaghettiboost/models/call/columns.yaml
+modelClass: Quivi\Spaghettiboost\Models\Call
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'quivi/spaghettiboost/calls/update/:id'
+
+filter: $/quivi/spaghettiboost/models/call/scopes.yaml

@@ -1,0 +1,15 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+
+    prune_logs_period:
+        label: renatio.maillog::lang.settings.prune_logs_period
+        comment: renatio.maillog::lang.settings.prune_logs_period_comment
+        type: number
+
+    track_opens:
+        label: renatio.maillog::lang.settings.track_opens
+        comment: renatio.maillog::lang.settings.track_opens_comment
+        type: switch

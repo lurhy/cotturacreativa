@@ -1,0 +1,15 @@
+name: Modifica prodotto
+modelClass: Quivi\Spaghettiboost\Models\Product
+form: $/quivi/spaghettiboost/models/product/fields_edit.yaml
+defaultRedirect: /quivi/spaghettiboost/products
+create:
+    title: Crea nuovo prodotto
+    redirect: 'quivi/spaghettiboost/products/update/:id'
+    redirectClose: quivi/spaghettiboost/products
+    form: $/quivi/spaghettiboost/models/product/fields_create.yaml
+update:
+    title: Aggiorna prodotto
+    redirect: quivi/spaghettiboost/products
+    redirectClose: quivi/spaghettiboost/products
+preview:
+    title: 'offline.mall::lang.titles.products.preview'

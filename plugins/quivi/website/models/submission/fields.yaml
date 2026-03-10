@@ -1,0 +1,68 @@
+fields:
+    ip:
+        label: 'Indirizzo IP'
+        span: auto
+        type: text
+        context:
+            - update
+    created_at:
+        label: 'Data Inserimento'
+        mode: datetime
+        span: auto
+        type: datepicker
+        context:
+            - update
+tabs:
+    fields:
+        firstname:
+            label: Nome
+            span: auto
+            type: text
+            tab: Sottoscrittore
+        lastname:
+            label: Cognome
+            span: auto
+            type: text
+            tab: Sottoscrittore
+        email:
+            label: Email
+            span: auto
+            type: text
+            tab: Sottoscrittore
+        phone:
+            label: Telefono
+            span: auto
+            type: text
+            tab: Sottoscrittore
+        
+        newsletter:
+            label: Newsletter
+            span: auto
+            type: switch
+            context:
+                - update
+            tab: Sottoscrittore
+
+        privacy:
+            label: Privacy
+            span: auto
+            type: switch
+            default: 1
+            tab: Sottoscrittore
+
+        data_formatted:
+            label: 'Altri valori inseriti'
+            span: full
+            type: partial
+            tab: 'Altri dati'
+
+        uploads:
+            label: 'File caricati'
+            span: auto
+            mode: file
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            type: fileupload
+            tab: 'Altri dati'
